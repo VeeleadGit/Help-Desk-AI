@@ -89,7 +89,7 @@ export const aiAdminStrings = defineStrings('aiAdmin', {
   s3Create: 'Create in Azure',
   s3Running: 'Resource group {0}, started by {1}, {2}. You can close this window: Azure continues, and the app reads the result when you open the window again.',
   s3Done: 'The assistant is created and its addresses are saved: {0}',
-  s3Existing: 'The assistant was already installed for this site, for example before "Disconnect"?',
+  s3Existing: 'Already installed with the direct Azure link, or before "Disconnect"?',
   s3Find: 'Use the existing installation',
   s3Finding: 'Looking in Azure',
   s3NotFound: 'No finished installation for this site was found in the subscriptions that you can see.',

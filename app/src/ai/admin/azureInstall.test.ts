@@ -175,6 +175,19 @@ describe('installation that exists already', () => {
     expect(world.db.tables.appSettings.ResourceGroup).toBe('rg-second');
   });
 
+  it('takes an installation from the direct link, which names the SharePoint and no site', async () => {
+    const NONE = '00000000-0000-0000-0000-000000000000';
+    const forAll = (host: string): { siteId: string; libraryId: string } => ({ siteId: `${host},${NONE},${NONE}`, libraryId: NONE });
+    const { world, azure, admin } = await prepare();
+    azure.finish(azure.start(forAll('fabrikam.sharepoint.com'), 'rg-other-company'));
+    expect(await admin.findInstallation()).toBe('none');
+    const own = forAll(PLACE.siteId.split(',')[0]);
+    azure.finish(azure.start(own, 'rg-direct'), world.backend.createConnectionCode({ ...own, resourceGroup: 'rg-direct' }));
+    expect(await admin.findInstallation()).toBe('done');
+    // The settings name this site, so the check at every page load stays as strict as before.
+    expect(world.db.tables.aiConnection.connection).toMatchObject({ code: { siteId: PLACE.siteId, libraryId: PLACE.libraryId } });
+  });
+
 });
 
 describe('protection', () => {

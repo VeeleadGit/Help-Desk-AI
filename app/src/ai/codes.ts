@@ -71,16 +71,29 @@ export function createInstallCode(place: IExpectedPlace, appId: string): string 
 
 /** Tells whether a run of the template belongs to this place. */
 export function readInstallCode(text: string, place: IExpectedPlace): IInstallCode {
-  const value = decode('HDIN1', text) as unknown as IInstallCode;
+  const value = forThisSite(decode('HDIN1', text) as unknown as IInstallCode, place);
   checkInstallFields(value, place);
   return value;
 }
 
 /** Checks 1 to 3 of the design. The first failure stops; nothing is sent anywhere. */
 export function readConnectionCode(text: string, place: IExpectedPlace): IConnectionCode {
-  const value = decode('HDAI1', text) as unknown as IConnectionCode;
+  const value = forThisSite(decode('HDAI1', text) as unknown as IConnectionCode, place);
   checkConnectionFields(value, place);
   return value;
+}
+
+const NONE = '00000000-0000-0000-0000-000000000000';
+
+/**
+ * An installation from the direct link (azure/infra/direct.bicep) serves every helpdesk site of one SharePoint and names zeros
+ * instead of a site and a library. It gets the values of this site, but only when the SharePoint host is the same; tenant,
+ * application and address are checked afterwards as always. The stored row never holds zeros, so there they stay an error.
+ */
+function forThisSite<T extends IInstallCode | IConnectionCode>(value: T, place: IExpectedPlace): T {
+  const anySite = `${place.siteId.split(',')[0]},${NONE},${NONE}`;
+  const isForAll = typeof value.siteId === 'string' && same(value.siteId, anySite) && value.libraryId === NONE;
+  return isForAll ? { ...value, siteId: place.siteId, libraryId: place.libraryId } : value;
 }
 
 /** The same checks for the stored row, which a site owner can edit. They run at every page load. */
