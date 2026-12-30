@@ -150,7 +150,7 @@ test('the code update changes the code and nothing else', () => {
 
 // ---------- Direct link ----------
 
-const link = { sharePointAddress: ' https://Contoso.sharepoint.com/sites/Helpdesk ', region: 'southindia' };
+const link = { sharePointAddress: ' https://Contoso.sharepoint.com/sites/Helpdesk ', aiServicesRegion: 'southindia' };
 
 test('the direct link creates the same resources as the app, for every site of the SharePoint', () => {
   const direct = evaluate('direct.bicep', { ...link, alertEmail: 'admin@contoso.com', monthlyBudget: 100 });
@@ -173,6 +173,6 @@ test('the direct link refuses an address that is not a SharePoint of a company',
 test('the form of the direct link offers exactly the regions of the data zones, and uses the files of this version', () => {
   const { parameters } = readJson('generated/azuredeploy.direct.json');
   const zones = Object.values(readJson('regions.json').chatModels['gpt-6-luna'].dataZone).flat();
-  assert.deepEqual([...parameters.region.allowedValues].sort(), zones.sort());
+  assert.deepEqual([...parameters.aiServicesRegion.allowedValues].sort(), zones.sort());
   assert.ok(readJson('direct.json').filesUrl.endsWith(`/${readJson('backend.json').backendVersion}/`));
 });

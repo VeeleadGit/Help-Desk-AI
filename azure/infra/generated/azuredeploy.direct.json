@@ -6,7 +6,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.50.24.23643",
-      "templateHash": "2432517846728359540"
+      "templateHash": "5721379593496833066"
     }
   },
   "parameters": {
@@ -17,7 +17,7 @@
         "description": "Address of your SharePoint, for example https://contoso.sharepoint.com. The address of the helpdesk site works too."
       }
     },
-    "region": {
+    "aiServicesRegion": {
       "type": "string",
       "allowedValues": [
         "australiaeast",
@@ -104,10 +104,10 @@
             "value": "[format('HDIN1.{0}.{1}', variables('installData'), length(variables('installData')))]"
           },
           "location": {
-            "value": "[parameters('region')]"
+            "value": "[parameters('aiServicesRegion')]"
           },
           "modelLocation": {
-            "value": "[parameters('region')]"
+            "value": "[parameters('aiServicesRegion')]"
           },
           "processingScope": {
             "value": "DataZoneStandard"

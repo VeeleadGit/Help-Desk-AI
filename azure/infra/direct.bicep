@@ -30,7 +30,7 @@ param sharePointAddress string
   'westus'
   'westus3'
 ])
-param region string
+param aiServicesRegion string
 
 @description('Largest number of questions per month. It limits the cost of the AI model.')
 @minValue(0)
@@ -71,8 +71,8 @@ module installation 'main.bicep' = {
     // The compiler cannot know the length of the encoded text; it is always about 300 characters.
     #disable-next-line BCP334
     installCode: 'HDIN1.${installData}.${length(installData)}'
-    location: region
-    modelLocation: region
+    location: aiServicesRegion
+    modelLocation: aiServicesRegion
     processingScope: 'DataZoneStandard'
     monthlyQuestionCeiling: questionsPerMonth
     alertEmail: trim(alertEmail)
