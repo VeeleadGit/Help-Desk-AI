@@ -147,3 +147,32 @@ test('the code update changes the code and nothing else', () => {
   const [app] = ofType(fresh, 'Microsoft.Web/sites');
   assert.equal(update.predictedResources[0].name, `${app.name}/onedeploy`, 'it finds the app of the installation without any input');
 });
+
+// ---------- Direct link ----------
+
+const link = { sharePointAddress: ' https://Contoso.sharepoint.com/sites/Helpdesk ', region: 'southindia' };
+
+test('the direct link creates the same resources as the app, for every site of the SharePoint', () => {
+  const direct = evaluate('direct.bicep', { ...link, alertEmail: 'admin@contoso.com', monthlyBudget: 100 });
+  const types = (result) => result.predictedResources.map(({ type }) => type).filter((type) => type !== 'Microsoft.Resources/deployments').sort();
+  assert.deepEqual(types(direct), types(fresh));
+  const { apiAppId } = readJson('direct.json');
+  const settings = settingsOf(direct);
+  assert.equal(settings.HELPDESK_API_APP_ID, apiAppId);
+  assert.equal(settings.HELPDESK_SHAREPOINT_ORIGIN, 'https://contoso.sharepoint.com');
+  assert.deepEqual(ofType(direct, 'Microsoft.Web/sites')[0].properties.siteConfig.cors.allowedOrigins, ['https://contoso.sharepoint.com']);
+  assert.equal(ofType(direct, 'Microsoft.CognitiveServices/accounts')[0].location, 'southindia');
+});
+
+test('the direct link refuses an address that is not a SharePoint of a company', () => {
+  for (const sharePointAddress of ['https://contoso.example.com', 'https://contoso-admin.sharepoint.com', 'https://sharepoint.com.evil.example', 'http://contoso.sharepoint.com', 'https://a.b.sharepoint.com']) {
+    assert.throws(() => evaluate('direct.bicep', { ...link, sharePointAddress }), /SharePoint address is not valid/, sharePointAddress);
+  }
+});
+
+test('the form of the direct link offers exactly the regions of the data zones, and uses the files of this version', () => {
+  const { parameters } = readJson('generated/azuredeploy.direct.json');
+  const zones = Object.values(readJson('regions.json').chatModels['gpt-6-luna'].dataZone).flat();
+  assert.deepEqual([...parameters.region.allowedValues].sort(), zones.sort());
+  assert.ok(readJson('direct.json').filesUrl.endsWith(`/${readJson('backend.json').backendVersion}/`));
+});

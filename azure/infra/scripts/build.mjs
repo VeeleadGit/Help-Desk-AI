@@ -42,6 +42,8 @@ sourcesAgree();
 const results = {
   'azuredeploy.json': compile('main.bicep'),
   'azuredeploy.update.json': compile('update.bicep'),
+  // For the direct link only; not part of the signed release, because the app never loads it.
+  'azuredeploy.direct.json': compile('direct.bicep'),
 };
 
 let outOfDate = false;
