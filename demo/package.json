@@ -1,0 +1,17 @@
+{
+  "name": "helpdesk-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The real helpdesk app on fictional in-memory data. Uses the packages in ../app/node_modules; nothing to install. Never part of the SharePoint package.",
+  "scripts": {
+    "prepare-packages": "node tools/prepare.mjs",
+    "prebuild": "npm run prepare-packages",
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "typecheck": "node ../app/node_modules/typescript/bin/tsc --noEmit -p .",
+    "pretest": "npm run prepare-packages",
+    "test": "node --experimental-transform-types --test data/tests/data.test.mjs checks/texts.test.mjs checks/stored-texts.test.mjs",
+    "check:texts": "node checks/texts.mjs",
+    "check:screens": "node checks/screens.mjs"
+  }
+}

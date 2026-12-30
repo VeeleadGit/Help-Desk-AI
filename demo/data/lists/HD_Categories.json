@@ -1,0 +1,315 @@
+[
+  {
+    "Id": 1,
+    "Title": "Network",
+    "CategoryName": "Network",
+    "CategoryDescription": "VPN, Wi-Fi, cable, internet, connection",
+    "IconName": "NetworkTower",
+    "SortOrder": 10,
+    "IsActive": true,
+    "DefaultAgentId": 31,
+    "Stage": 1,
+    "SubCategoryId": [
+      1,
+      2,
+      3
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 2,
+    "Title": "Network",
+    "CategoryName": "Network",
+    "CategoryDescription": "VPN, Wi-Fi, cable, internet, connection",
+    "IconName": "NetworkTower",
+    "SortOrder": 11,
+    "IsActive": true,
+    "DefaultAgentId": 32,
+    "Stage": 2,
+    "SubCategoryId": [
+      1,
+      2,
+      3
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 3,
+    "Title": "Network",
+    "CategoryName": "Network",
+    "CategoryDescription": "VPN, Wi-Fi, cable, internet, connection",
+    "IconName": "NetworkTower",
+    "SortOrder": 12,
+    "IsActive": true,
+    "DefaultAgentId": 34,
+    "Stage": 3,
+    "SubCategoryId": [
+      1,
+      2,
+      3
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 4,
+    "Title": "Accounts and Access",
+    "CategoryName": "Accounts and Access",
+    "CategoryDescription": "password, sign-in, authenticator, shared folder, permission",
+    "IconName": "Permissions",
+    "SortOrder": 20,
+    "IsActive": true,
+    "DefaultAgentId": 33,
+    "Stage": 1,
+    "SubCategoryId": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 5,
+    "Title": "Accounts and Access",
+    "CategoryName": "Accounts and Access",
+    "CategoryDescription": "password, sign-in, authenticator, shared folder, permission",
+    "IconName": "Permissions",
+    "SortOrder": 21,
+    "IsActive": true,
+    "DefaultAgentId": 32,
+    "Stage": 2,
+    "SubCategoryId": [
+      6,
+      7
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 6,
+    "Title": "Hardware",
+    "CategoryName": "Hardware",
+    "CategoryDescription": "laptop, monitor, dock, keyboard, headset",
+    "IconName": "Devices3",
+    "SortOrder": 30,
+    "IsActive": true,
+    "DefaultAgentId": 34,
+    "Stage": 1,
+    "SubCategoryId": [
+      8,
+      9,
+      10
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 7,
+    "Title": "Hardware",
+    "CategoryName": "Hardware",
+    "CategoryDescription": "laptop, monitor, dock, keyboard, headset",
+    "IconName": "Devices3",
+    "SortOrder": 31,
+    "IsActive": true,
+    "DefaultAgentId": 35,
+    "Stage": 2,
+    "SubCategoryId": [
+      8,
+      9,
+      10
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 8,
+    "Title": "Software",
+    "CategoryName": "Software",
+    "CategoryDescription": "install, licence, update, crash, spreadsheet",
+    "IconName": "AppIconDefault",
+    "SortOrder": 40,
+    "IsActive": true,
+    "DefaultAgentId": 32,
+    "Stage": 1,
+    "SubCategoryId": [
+      11,
+      12,
+      13
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 9,
+    "Title": "Software",
+    "CategoryName": "Software",
+    "CategoryDescription": "install, licence, update, crash, spreadsheet",
+    "IconName": "AppIconDefault",
+    "SortOrder": 41,
+    "IsActive": true,
+    "DefaultAgentId": 33,
+    "Stage": 2,
+    "SubCategoryId": [
+      11,
+      12,
+      13
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 10,
+    "Title": "Email and Calendar",
+    "CategoryName": "Email and Calendar",
+    "CategoryDescription": "mailbox, calendar, distribution list, invitation",
+    "IconName": "Mail",
+    "SortOrder": 50,
+    "IsActive": true,
+    "DefaultAgentId": 33,
+    "Stage": 1,
+    "SubCategoryId": [
+      14,
+      15,
+      16
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 11,
+    "Title": "Email and Calendar",
+    "CategoryName": "Email and Calendar",
+    "CategoryDescription": "mailbox, calendar, distribution list, invitation",
+    "IconName": "Mail",
+    "SortOrder": 51,
+    "IsActive": true,
+    "DefaultAgentId": 31,
+    "Stage": 2,
+    "SubCategoryId": [
+      14,
+      15,
+      16
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 12,
+    "Title": "Printing",
+    "CategoryName": "Printing",
+    "CategoryDescription": "printer, scanner, toner, paper jam",
+    "IconName": "Print",
+    "SortOrder": 60,
+    "IsActive": true,
+    "DefaultAgentId": 35,
+    "Stage": 1,
+    "SubCategoryId": [
+      17,
+      18
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 13,
+    "Title": "Printing",
+    "CategoryName": "Printing",
+    "CategoryDescription": "printer, scanner, toner, paper jam",
+    "IconName": "Print",
+    "SortOrder": 61,
+    "IsActive": true,
+    "DefaultAgentId": 34,
+    "Stage": 2,
+    "SubCategoryId": [
+      17,
+      18
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 14,
+    "Title": "Meeting Rooms",
+    "CategoryName": "Meeting Rooms",
+    "CategoryDescription": "room, projector, camera, booking",
+    "IconName": "Room",
+    "SortOrder": 70,
+    "IsActive": true,
+    "DefaultAgentId": 31,
+    "Stage": 1,
+    "SubCategoryId": [
+      19,
+      20
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 15,
+    "Title": "Other",
+    "CategoryName": "Other",
+    "CategoryDescription": "everything else",
+    "IconName": "Help",
+    "SortOrder": 80,
+    "IsActive": true,
+    "DefaultAgentId": null,
+    "Stage": 1,
+    "SubCategoryId": [
+      21
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 16,
+    "Title": "Fax Services",
+    "CategoryName": "Fax Services",
+    "CategoryDescription": "fax, retired service",
+    "IconName": "Fax",
+    "SortOrder": 90,
+    "IsActive": false,
+    "DefaultAgentId": null,
+    "Stage": 1,
+    "SubCategoryId": [
+      22
+    ],
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,4 @@
+Network: Office
+Signal: excellent
+IPv4 address: 169.254.17.40 (no answer from the address server)
+Default gateway: none

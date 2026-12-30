@@ -1,0 +1,18 @@
+node_modules
+lib
+lib-commonjs
+lib-dts
+dist
+temp
+jest-output
+coverage
+*.pem
+*.key
+.env*
+local.settings.json
+
+# Lock files of open Office documents
+~$*
+
+# Shows real names and addresses of one organization. It stays out of the repository.
+docs/Helpdesk-Hub-Installation-Step-by-Step.docx

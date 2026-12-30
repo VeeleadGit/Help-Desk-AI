@@ -1,0 +1,130 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "languageVersion": "2.0",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.50.24.23643",
+      "templateHash": "541733688301905252"
+    },
+    "name": "Helpdesk AI backend: code update",
+    "description": "Replaces the code of an existing helpdesk AI backend. The previous version of this file is the way back."
+  },
+  "parameters": {
+    "nameSuffix": {
+      "type": "string",
+      "defaultValue": "",
+      "maxLength": 6,
+      "metadata": {
+        "description": "Leave empty, unless a name suffix was entered at the first installation. Then enter the same text."
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": {
+        "description": "Region of the resource group. Not used for new resources; code updates create none."
+      }
+    },
+    "_artifactsLocation": {
+      "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
+      "metadata": {
+        "description": "Base address of this release. Leave the default."
+      }
+    },
+    "_artifactsLocationSasToken": {
+      "type": "securestring",
+      "defaultValue": "",
+      "metadata": {
+        "description": "Access token for the base address, if it needs one. Leave empty."
+      }
+    }
+  },
+  "variables": {
+    "$fxv#0": {
+      "comment": "Technical values shared by the templates and the release build. Names, publisher and addresses come from app/src/product.json, the one place for them. backendVersion must equal azure/backend/package.json.",
+      "backendVersion": "2.0.0",
+      "contractVersion": "2.0",
+      "resourcePrefix": "helpdesk",
+      "productTag": "helpdesk-ai-backend",
+      "allowedClientIds": [
+        "08e18876-6177-487e-b8b5-cf950c1e598c"
+      ],
+      "chatModels": {
+        "gpt-6-luna": "2026-09-22",
+        "gpt-5-mini": "2025-08-07"
+      }
+    },
+    "backend": "[variables('$fxv#0')]",
+    "nameToken": "[uniqueString(subscription().id, resourceGroup().id, parameters('nameSuffix'))]"
+  },
+  "resources": {
+    "code": {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('code-{0}', uniqueString('code', deployment().name))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "functionAppName": {
+            "value": "[format('func-{0}-{1}', variables('backend').resourcePrefix, variables('nameToken'))]"
+          },
+          "packageUri": {
+            "value": "[uri(parameters('_artifactsLocation'), format('released-package.zip{0}', parameters('_artifactsLocationSasToken')))]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.50.24.23643",
+              "templateHash": "1541539412926614102"
+            }
+          },
+          "parameters": {
+            "functionAppName": {
+              "type": "string",
+              "metadata": {
+                "description": "Name of the function app."
+              }
+            },
+            "packageUri": {
+              "type": "securestring",
+              "metadata": {
+                "description": "Address of released-package.zip. Secure, because it can carry an access token."
+              }
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Web/sites/extensions",
+              "apiVersion": "2025-03-01",
+              "name": "[format('{0}/{1}', parameters('functionAppName'), 'onedeploy')]",
+              "properties": {
+                "packageUri": "[parameters('packageUri')]",
+                "remoteBuild": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "outputs": {
+    "backendVersion": {
+      "type": "string",
+      "value": "[variables('backend').backendVersion]"
+    },
+    "region": {
+      "type": "string",
+      "value": "[parameters('location')]"
+    }
+  }
+}

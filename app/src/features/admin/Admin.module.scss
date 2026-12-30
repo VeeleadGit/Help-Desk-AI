@@ -1,0 +1,456 @@
+@mixin focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+}
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  // Beside the box, below its name.
+  > :global(.ms-Button) {
+    margin-top: 28px;
+  }
+  > :first-child {
+    flex: 0 1 460px;
+    min-width: min(240px, 100%);
+    margin-bottom: 0;
+  }
+}
+.remove {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--hd-danger);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  @include focusRing;
+}
+.note {
+  margin: 0 0 16px;
+  max-width: 90ch;
+  color: var(--hd-text-subtle);
+}
+.link {
+  color: var(--hd-link);
+}
+/* Error log */
+.errorCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.errorPage {
+  overflow-wrap: anywhere;
+}
+.screenshot {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--hd-border);
+  border-radius: 8px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ==== Dashboard: the service first, then work, roles and the other pages ==== */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  > section,
+  > div {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  &.overview > section,
+  &.overview > div {
+    margin-bottom: 0;
+  }
+}
+@container (min-width: 760px) {
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+@container (min-width: 1160px) {
+  .overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    > :first-child {
+      grid-column: span 2;
+    }
+    > :last-child {
+      grid-column: auto;
+    }
+  }
+}
+.serviceRing {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 10px;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--hd-info-bg);
+    color: var(--hd-text);
+    font-size: 12px;
+    line-height: 16px;
+    text-decoration: none;
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--hd-marker-border);
+    }
+    @include focusRing;
+  }
+  a[data-tone='warning'] {
+    background: var(--hd-warning-bg);
+  }
+  a[data-tone='danger'] {
+    background: var(--hd-danger-bg);
+  }
+  b {
+    display: block;
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+.tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--hd-border);
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+  li > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+}
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 10px;
+    border: 1px solid var(--hd-border);
+    border-radius: 12px;
+    color: var(--hd-text);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    > :last-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    &:hover {
+      border-color: var(--hd-marker-border);
+      box-shadow: 0 6px 16px rgb(15 23 42 / 9%);
+      transform: translateY(-2px);
+    }
+    @include focusRing;
+  }
+}
+/* ==== Users and roles: a card for each role, then its members ==== */
+.roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--hd-border);
+    border-radius: 12px;
+    background: var(--hd-bg);
+    color: var(--hd-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+    > :first-child {
+      width: 32px;
+      height: 32px;
+    }
+    > b {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    &:hover {
+      box-shadow: 0 6px 18px rgb(15 23 42 / 9%);
+    }
+    &[aria-pressed='true'] {
+      border-color: var(--hd-accent);
+      background: var(--hd-marker-bg);
+      box-shadow: inset 0 0 0 1px var(--hd-accent);
+    }
+    @include focusRing;
+  }
+}
+@container (max-width: 980px) {
+  .roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 400px) {
+  .roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.roleText {
+  flex: 1 1 auto;
+  min-width: 0;
+  strong {
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+  }
+}
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border: 1px solid var(--hd-border);
+    border-radius: 10px;
+    &:hover {
+      border-color: var(--hd-marker-border);
+      background: var(--hd-list-even);
+    }
+    > :first-child {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+    > div {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+}
+/* The form that adds something: a mild panel, so that it is seen as the place to start. */
+.add {
+  padding: 14px 16px;
+  border: 1px solid var(--hd-marker-border);
+  border-radius: 12px;
+  background: var(--hd-marker-bg);
+}
+.quota {
+  display: grid;
+  gap: 5px;
+  min-width: 120px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  > span {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--hd-bg-hover);
+  }
+  i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--hd-accent);
+  }
+}
+/* ==== Error log: the picture first ==== */
+.errors {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px;
+    border: 1px solid var(--hd-border);
+    border-radius: 14px;
+    &:hover {
+      border-color: var(--hd-marker-border);
+    }
+  }
+  strong {
+    font-weight: 600;
+  }
+}
+.shot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hd-border);
+  border-radius: 10px;
+  background: var(--hd-list-even);
+  color: var(--hd-text-subtle);
+  font: inherit;
+  font-size: 12px;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+  img + span {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--hd-accent);
+    color: var(--hd-accent-text);
+    font-weight: 600;
+  }
+}
+button.shot {
+  cursor: pointer;
+  @include focusRing;
+}
+.errorFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+}
+@container (max-width: 560px) {
+  .errors li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.remove.remove {
+  color: var(--hd-danger);
+}
+// On the mild panel a button that waits for a value needs a ground of its own.
+.add :global(.ms-Button.is-disabled) {
+  background: var(--hd-bg);
+  color: var(--hd-text-subtle);
+}
+
+/* ==== Knowledge sources: what is added on the left, what is there on the right ==== */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  &.split > section {
+    margin-bottom: 0;
+  }
+  // The cards share the whole line, however few there are.
+  > :last-child > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  }
+}
+@container (min-width: 900px) {
+  .split {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+  .split .add {
+    display: block;
+    > * {
+      margin: 0 0 10px;
+    }
+    > :last-child {
+      width: 100%;
+      margin: 4px 0 0;
+    }
+  }
+}
+.howTitle {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    gap: 12px;
+  }
+  strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}

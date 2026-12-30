@@ -1,0 +1,23 @@
+{
+  "name": "Helpdesk Hub",
+  "nameIsPlaceholder": true,
+  "shortDescription": "Ticketing and knowledge base for internal service teams, inside your own Microsoft 365 site.",
+  "longDescription": "<p>A complete helpdesk inside your own Microsoft 365 site: employees raise and follow tickets, agents work through queues with due dates, and supervisors manage assignment, categories and reports. Tickets, articles and settings are stored in lists and libraries of your SharePoint site.</p><p>The package contains a <b>web part</b> with the complete helpdesk, for a SharePoint page, a full page or a Teams tab, and a <b>library component</b> that lets another web part or chatbot of your organization create and show a person's own tickets.</p><p>Optional: an assistant that answers from your approved knowledge articles. It runs in your own Azure subscription, and Microsoft bills you for those Azure resources. The app finds the articles with the rights of the person who asks and keeps no copy of them in Azure. Questions, the last answers of the conversation and matching article text go to an AI model there; depending on the area you choose, Microsoft may process this text in other countries of that area. The helpdesk works fully without the assistant.</p>",
+  "apiName": "Helpdesk Hub AI API",
+  "apiScope": "Helpdesk.Use",
+  "apiAppId": null,
+  "publisher": {
+    "name": "PLACEHOLDER Publisher name",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms",
+    "supportUrl": "https://example.com/support",
+    "mpnId": "PLACEHOLDER-PARTNER-ID"
+  },
+  "fillsWindow": true,
+  "costEstimateUrl": null,
+  "releaseBaseUrl": "https://example.com/releases",
+  "releasePublicKeyJwk": null,
+  "minimumBackendVersion": "2.0.0",
+  "contractVersion": "2.0"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "Id": 1,
+    "Title": "pins",
+    "StateValue": "{\"agent\":[61]}",
+    "AuthorId": 33,
+    "Created": "2026-12-22T08:00:00.000Z",
+    "Modified": "2026-12-23T08:30:00.000Z",
+    "UserRef": 33
+  },
+  {
+    "Id": 2,
+    "Title": "pins",
+    "StateValue": "{\"supervisor\":[53,54]}",
+    "AuthorId": 41,
+    "Created": "2026-12-22T08:00:00.000Z",
+    "Modified": "2026-12-23T08:30:00.000Z",
+    "UserRef": 41
+  },
+  {
+    "Id": 3,
+    "Title": "pins",
+    "StateValue": "{\"requester\":[52]}",
+    "AuthorId": 18,
+    "Created": "2026-12-22T08:00:00.000Z",
+    "Modified": "2026-12-23T08:30:00.000Z",
+    "UserRef": 18
+  },
+  {
+    "Id": 4,
+    "Title": "bell",
+    "StateValue": "{\"lastReadAt\":{\"supervisor\":\"2026-12-22T17:30:00.000Z\"},\"readIds\":[]}",
+    "AuthorId": 41,
+    "Created": "2026-12-22T08:00:00.000Z",
+    "Modified": "2026-12-23T08:30:00.000Z",
+    "UserRef": 41
+  },
+  {
+    "Id": 5,
+    "Title": "bell",
+    "StateValue": "{\"lastReadAt\":{\"requester\":\"2026-12-21T17:00:00.000Z\"},\"readIds\":[]}",
+    "AuthorId": 13,
+    "Created": "2026-12-22T08:00:00.000Z",
+    "Modified": "2026-12-23T08:30:00.000Z",
+    "UserRef": 13
+  },
+  {
+    "Id": 6,
+    "Title": "view",
+    "StateValue": "{\"lastRole\":\"supervisor\"}",
+    "AuthorId": 42,
+    "Created": "2026-12-22T08:00:00.000Z",
+    "Modified": "2026-12-23T08:30:00.000Z",
+    "UserRef": 42
+  }
+]

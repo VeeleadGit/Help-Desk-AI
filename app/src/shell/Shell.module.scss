@@ -1,0 +1,800 @@
+@mixin focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+}
+
+.root {
+  // Everything stays inside this element: the web part never styles the page around it.
+  position: relative;
+  box-sizing: border-box;
+  min-height: var(--hd-app-height, 480px);
+  background: var(--hd-page);
+  color: var(--hd-text);
+  font-size: 14px;
+  line-height: 20px;
+  container-type: inline-size;
+}
+/* Every link follows the theme; parts with an own colour win, because this rule has the lowest weight. */
+:where(.root) a {
+  color: var(--hd-link);
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--hd-bg);
+  color: var(--hd-link);
+  border: 1px solid var(--hd-link);
+  // Out of sight in place: a position above the app would cover the SharePoint page around it.
+  &:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.frame {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--hd-app-height, 480px);
+}
+.filled {
+  height: var(--hd-app-height);
+  min-height: 0;
+  overflow: hidden;
+  .frame {
+    height: 100%;
+    min-height: 0;
+  }
+}
+.fullWindow {
+  // Above the bars of SharePoint (the top bar lies at 9999), under its dialogs and those of the app (1000000), which are drawn at the end of the page.
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: auto;
+  &.filled {
+    overflow: hidden;
+  }
+}
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--hd-space-s) var(--hd-space-m);
+  min-height: 64px;
+  box-sizing: border-box;
+  padding: 12px var(--hd-space-xl);
+  border-bottom: 1px solid var(--hd-border);
+  background: var(--hd-bg);
+}
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 64px;
+  padding: 0 20px;
+  color: var(--hd-text);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: -4px;
+  }
+}
+.brandName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logo {
+  max-height: 32px;
+  max-width: 120px;
+}
+.search {
+  flex: 1 1 240px;
+  max-width: 440px;
+  min-width: 160px;
+}
+.headerEnd {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--hd-space-s);
+  margin-left: auto;
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--hd-space-s);
+  min-height: 40px;
+  padding: 0 var(--hd-space-xs);
+  border: 0;
+  border-radius: var(--hd-radius-s);
+  background: none;
+  color: var(--hd-text);
+  font: inherit;
+  text-align: left;
+}
+button.account {
+  cursor: pointer;
+  &:hover {
+    background: var(--hd-bg-hover);
+  }
+  @include focusRing;
+}
+.accountText {
+  display: block;
+  max-width: 180px;
+}
+.accountName,
+.accountView {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accountName {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.accountView {
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+.accountArrow {
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+}
+.menuButton {
+  display: none;
+}
+/* Header and content, beside the menu. */
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  .filled & {
+    min-height: 0;
+  }
+}
+/* The part that scrolls when the app fills the page. */
+.scroller {
+  // Texts for screen readers are placed inside it, so that they cannot make the app itself scroll.
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  .filled & {
+    min-height: 0;
+    overflow: auto;
+    // Pages with and without a scroll bar have the same right edge.
+    scrollbar-gutter: stable;
+    // A wheel turned at the end of the list does not move the page around the app.
+    overscroll-behavior: contain;
+  }
+}
+.nav {
+  display: flex;
+  flex: 0 0 248px;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  border-right: 1px solid var(--hd-border);
+  background: var(--hd-bg);
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+.navIcons {
+  flex-basis: 72px;
+}
+.navScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 12px var(--hd-space-s);
+  .filled & {
+    overflow-y: auto;
+  }
+}
+.navIcons .navGroup + .navGroup {
+  margin-top: var(--hd-space-s);
+  padding-top: var(--hd-space-s);
+  border-top: 1px solid var(--hd-border);
+}
+.navHeading {
+  padding: var(--hd-space-m) 12px 6px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: var(--hd-space-s) 12px;
+  border: 0;
+  border-radius: var(--hd-radius-s);
+  background: none;
+  color: var(--hd-text-subtle);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  &:hover {
+    background: var(--hd-bg-hover);
+    color: var(--hd-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: -2px;
+  }
+}
+.navIcon {
+  flex: none;
+  width: 20px;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: center;
+}
+.navText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.navCount {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--hd-bg-selected);
+  color: var(--hd-link);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.navIcons .navLink {
+  justify-content: center;
+  padding: var(--hd-space-s) 0;
+}
+.navIcons .brand {
+  justify-content: center;
+  padding: 0;
+}
+.navCurrent {
+  background: var(--hd-bg-selected);
+  box-shadow: inset 3px 0 0 var(--hd-marker);
+  color: var(--hd-link);
+  font-weight: 600;
+  &:hover {
+    background: var(--hd-bg-selected);
+    color: var(--hd-link);
+  }
+  .navCount {
+    background: var(--hd-bg);
+  }
+}
+.hiddenText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.main {
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 1680px;
+  padding: 0 var(--hd-space-xl);
+  &:focus {
+    outline: none;
+  }
+}
+.notices:not(:empty) {
+  padding-top: var(--hd-space-m);
+}
+.footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--hd-space-xs) var(--hd-space-m);
+  padding: var(--hd-space-m) var(--hd-space-xl);
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+  a {
+    color: var(--hd-link);
+    @include focusRing;
+  }
+}
+.fill {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: var(--hd-app-height, 480px);
+  min-width: 0;
+}
+.licence {
+  border-bottom: 1px solid var(--hd-border);
+  summary {
+    padding: var(--hd-space-s) 0;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    @include focusRing;
+  }
+  pre {
+    margin: 0 0 var(--hd-space-m);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+}
+
+/* Forced colours take away the orange line and the fill. */
+@media (forced-colors: active) {
+  .navCurrent {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* The width of the web part decides, not the window: it can sit in a narrow column. The limit is NARROW_WIDTH in useAppLayout.ts. */
+@container (max-width: 940px) {
+  .menuButton {
+    display: inline-flex;
+  }
+  .header {
+    position: relative;
+    flex-wrap: wrap;
+    z-index: 6;
+    padding: var(--hd-space-s);
+  }
+  .header .brand {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 0;
+  }
+  .brandName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .search {
+    order: 1;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding-bottom: var(--hd-space-s);
+    border-right: 0;
+    border-bottom: 1px solid var(--hd-border-strong);
+    box-shadow: 0 18px 50px rgb(17 22 48 / 18%);
+  }
+  .navOpen {
+    display: flex;
+  }
+  .main,
+  .footer {
+    padding-left: var(--hd-space-m);
+    padding-right: var(--hd-space-m);
+  }
+}
+@container (max-width: 680px) {
+  .accountText,
+  .accountArrow {
+    display: none;
+  }
+  .main,
+  .footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+/* The name of the helpdesk goes before the word on the button, which keeps its accessible name. */
+@container (max-width: 400px) {
+  .headerEnd :global(.ms-Button-textContainer) {
+    display: none;
+  }
+  .headerEnd :global(.ms-Button--default) {
+    min-width: 40px;
+    padding: 0;
+  }
+}
+/* All entries of the longest menu fit into a small laptop window. */
+@media (max-height: 820px) {
+  .filled {
+    .navLink {
+      min-height: 36px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    .navHeading {
+      padding-top: 10px;
+      padding-bottom: 4px;
+    }
+  }
+}
+/* On a low window, for example at a zoom of 400 percent, everything scrolls. */
+@media (min-height: 600px) {
+  @container (max-width: 940px) {
+    .header {
+      position: sticky;
+      top: 0;
+    }
+    .main {
+      --hd-sticky-top: 103px;
+      :focus {
+        scroll-margin-top: 111px;
+      }
+    }
+  }
+}
+
+@media print {
+  .filled,
+  .filled .frame,
+  .filled .scroller {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .header,
+  .nav,
+  .footer {
+    display: none;
+  }
+}
+
+/* ==== Top bar across the app, a rail of icons with names, content in a centred column ==== */
+.frame {
+  flex-direction: column;
+}
+.shellRow {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  .filled & {
+    min-height: 0;
+  }
+}
+.header {
+  min-height: 56px;
+  padding: 8px 16px 8px 0;
+}
+.brand {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.brandSite {
+  padding-left: 12px;
+  border-left: 1px solid var(--hd-border);
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.search :global(.ms-SearchBox) {
+  background: var(--hd-bg-subtle);
+  border-color: var(--hd-border);
+  border-radius: 10px;
+}
+.account {
+  min-height: 40px;
+  padding: 2px 12px 2px 3px;
+  border: 1px solid var(--hd-border);
+  border-radius: 999px;
+}
+.main,
+.footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+.nav {
+  flex-basis: 232px;
+}
+.navIcons {
+  flex-basis: 64px;
+}
+@container (min-width: 941px) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 480px) minmax(220px, 1fr);
+    gap: 16px;
+  }
+  .header .menuButton {
+    display: none;
+  }
+  .search {
+    width: 100%;
+    max-width: 480px;
+  }
+  .headerEnd {
+    justify-self: end;
+  }
+}
+@container (max-width: 940px) {
+  .header {
+    padding: var(--hd-space-s);
+  }
+  .brand {
+    padding: 0 4px;
+  }
+}
+@container (max-width: 680px) {
+  .main,
+  .footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+/* ==== Sidebar and top bar ==== */
+.nav {
+  flex-basis: 240px;
+  background: var(--hd-bg);
+}
+.navIcons {
+  flex-basis: 68px;
+}
+.navScroll {
+  padding: 12px;
+}
+.navHeading {
+  padding: 18px 10px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.navGroup:first-child .navHeading {
+  padding-top: 4px;
+}
+.navLink {
+  gap: 10px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.navIcon {
+  width: 20px;
+  font-size: 18px;
+}
+.navCurrent,
+.navCurrent:hover {
+  background: var(--hd-bg-selected);
+  box-shadow: none;
+  color: var(--hd-link);
+  font-weight: 600;
+}
+.navCount {
+  min-width: 20px;
+  padding: 1px 6px;
+  background: var(--hd-bg-hover);
+  color: var(--hd-text-subtle);
+  text-align: center;
+}
+.navCurrent .navCount {
+  background: var(--hd-accent);
+  color: var(--hd-accent-text);
+}
+.header {
+  min-height: 60px;
+  background: var(--hd-bg);
+}
+.brand {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.search :global(.ms-SearchBox) {
+  height: 38px;
+}
+.account {
+  border-color: transparent;
+  &:hover {
+    border-color: var(--hd-border);
+  }
+}
+/* The name of the product comes first; the name of the site only where there is room for both. */
+@container (max-width: 1180px) {
+  .brandSite {
+    display: none;
+  }
+}
+/* The roles of the person, side by side in the top bar. */
+.roles {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--hd-border);
+  border-radius: 10px;
+  background: var(--hd-bg-subtle);
+}
+.roleTab {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--hd-text-subtle);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover {
+    color: var(--hd-text);
+  }
+  &[aria-pressed='true'] {
+    background: var(--hd-bg);
+    box-shadow: 0 1px 3px rgb(15 23 42 / 18%);
+    color: var(--hd-link);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+}
+@container (min-width: 941px) {
+  .header {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .search {
+    flex: 0 1 420px;
+    min-width: 140px;
+    margin-left: auto;
+  }
+  .headerEnd {
+    flex: none;
+    margin-left: 0;
+  }
+}
+/* On a phone the roles take a line of their own. */
+@container (max-width: 940px) {
+  .roles {
+    order: 5;
+    flex: 1 1 100%;
+  }
+  .roleTab {
+    flex: 1 1 0;
+    padding: 0 4px;
+  }
+}
+@media (forced-colors: active) {
+  .roleTab[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* ==== Slim menu. Its button stands on the edge, half way down. ==== */
+.nav {
+  position: relative;
+  flex-basis: 184px;
+}
+.navIcons {
+  flex-basis: 60px;
+}
+.navScroll {
+  padding: 10px 8px;
+}
+.navLink {
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.navHeading {
+  padding-left: 10px;
+}
+/* The chosen entry: a line and the colour of the word, no filled box. */
+.navCurrent,
+.navCurrent:hover {
+  background: var(--hd-bg-selected);
+  box-shadow: inset 3px 0 0 var(--hd-accent);
+}
+.navCurrent .navCount {
+  background: var(--hd-bg);
+  color: var(--hd-link);
+}
+.navEdge {
+  position: absolute;
+  z-index: 5;
+  top: min(50%, 45vh);
+  right: -12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--hd-border);
+  border-radius: 50%;
+  background: var(--hd-bg);
+  box-shadow: 0 1px 4px rgb(15 23 42 / 16%);
+  color: var(--hd-text-subtle);
+  font-size: 11px;
+  cursor: pointer;
+  &:hover {
+    border-color: var(--hd-accent);
+    color: var(--hd-link);
+  }
+  @include focusRing;
+}
+@container (max-width: 940px) {
+  .nav {
+    position: absolute;
+  }
+}
+
+/* A page may use the height that is left. */
+.main {
+  display: flex;
+  flex-direction: column;
+  > * {
+    flex: none;
+  }
+  > :last-child {
+    flex: 1 0 auto;
+  }
+}
+
+/* ==== The icons stand under the middle of the logo, closed and open. The chosen one has a light colour and no bar. ==== */
+.navIcons {
+  flex-basis: 66px;
+}
+.navLink {
+  min-height: 38px;
+  padding-left: 15px;
+  border-radius: 10px;
+}
+.navHeading {
+  padding-left: 15px;
+}
+.navIcons .navLink {
+  width: 40px;
+  min-height: 40px;
+  margin: 0 auto;
+  padding: 0;
+}
+.navCurrent,
+.navCurrent:hover {
+  background: color-mix(in srgb, var(--hd-accent) 9%, transparent);
+  box-shadow: none;
+  color: var(--hd-link);
+}

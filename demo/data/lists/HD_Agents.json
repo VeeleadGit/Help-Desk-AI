@@ -1,0 +1,80 @@
+[
+  {
+    "Id": 1,
+    "Title": "Maya Thornbury",
+    "AgentId": 31,
+    "AvailabilityStatus": "Available",
+    "Specializations": "Network, Email and Calendar, Meeting Rooms",
+    "MaxOpenTickets": 12,
+    "IsActive": true,
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 2,
+    "Title": "Daniel Okafor",
+    "AgentId": 32,
+    "AvailabilityStatus": "Available",
+    "Specializations": "Software, Accounts and Access, Network",
+    "MaxOpenTickets": 15,
+    "IsActive": true,
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 3,
+    "Title": "Ingrid Solheim",
+    "AgentId": 33,
+    "AvailabilityStatus": "Available",
+    "Specializations": "Accounts and Access, Email and Calendar, Software",
+    "MaxOpenTickets": 15,
+    "IsActive": true,
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 4,
+    "Title": "Rafael Costa",
+    "AgentId": 34,
+    "AvailabilityStatus": "Busy",
+    "Specializations": "Hardware, Printing, Network",
+    "MaxOpenTickets": 10,
+    "IsActive": true,
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 5,
+    "Title": "Yuki Tanabe",
+    "AgentId": 35,
+    "AvailabilityStatus": "Unavailable",
+    "Specializations": "Hardware, Printing",
+    "MaxOpenTickets": 10,
+    "IsActive": true,
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 6,
+    "Title": "Peter Gallant",
+    "AgentId": 36,
+    "AvailabilityStatus": "Unavailable",
+    "Specializations": "Software",
+    "MaxOpenTickets": 10,
+    "IsActive": false,
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  }
+]

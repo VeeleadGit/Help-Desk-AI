@@ -1,0 +1,58 @@
+[
+  {
+    "Id": 1,
+    "Title": "HD-24 merge",
+    "ExpectedPersonId": null,
+    "LinkedAt": "2026-10-05T09:42:00.000Z",
+    "CopiedUntil": "2026-10-05T09:42:00.000Z",
+    "MirroredStatus": "Merged",
+    "IsOpen": false,
+    "PrimaryTicketId": 24,
+    "LinkedTicketId": 25,
+    "Kind": "merge",
+    "AuthorId": 31,
+    "Created": "2026-10-05T09:42:00.000Z"
+  },
+  {
+    "Id": 2,
+    "Title": "HD-41 raisedFor",
+    "ExpectedPersonId": 13,
+    "LinkedAt": "2026-11-18T15:22:00.000Z",
+    "CopiedUntil": null,
+    "MirroredStatus": "Merged",
+    "IsOpen": false,
+    "PrimaryTicketId": 41,
+    "LinkedTicketId": 42,
+    "Kind": "raisedFor",
+    "AuthorId": 33,
+    "Created": "2026-11-18T14:10:00.000Z"
+  },
+  {
+    "Id": 3,
+    "Title": "HD-57 merge",
+    "ExpectedPersonId": null,
+    "LinkedAt": "2026-12-21T11:42:00.000Z",
+    "CopiedUntil": "2026-12-21T11:42:00.000Z",
+    "MirroredStatus": "Resolved",
+    "IsOpen": true,
+    "PrimaryTicketId": 57,
+    "LinkedTicketId": 58,
+    "Kind": "merge",
+    "AuthorId": 32,
+    "Created": "2026-12-21T11:42:00.000Z"
+  },
+  {
+    "Id": 4,
+    "Title": "HD-57 merge",
+    "ExpectedPersonId": null,
+    "LinkedAt": "2026-12-21T11:42:00.000Z",
+    "CopiedUntil": "2026-12-21T11:42:00.000Z",
+    "MirroredStatus": "Resolved",
+    "IsOpen": true,
+    "PrimaryTicketId": 57,
+    "LinkedTicketId": 59,
+    "Kind": "merge",
+    "AuthorId": 32,
+    "Created": "2026-12-21T11:42:00.000Z"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-library-manifest.schema.json",
+  "id": "f2e53c5f-f54f-4363-94fd-fdc6ee8d5218",
+  "alias": "HelpdeskModule",
+  "componentType": "Library",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false
+}

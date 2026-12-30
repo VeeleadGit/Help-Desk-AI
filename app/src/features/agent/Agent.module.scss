@@ -1,0 +1,62 @@
+.bulkBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-s);
+  padding: var(--hd-space-s) var(--hd-space-m);
+  margin-bottom: var(--hd-space-m);
+  border: 1px solid var(--hd-accent);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+  position: sticky;
+  // Under the header of the app, where that one stays in view.
+  top: var(--hd-sticky-top, 0);
+  z-index: 4;
+}
+.failures {
+  margin: var(--hd-space-xs) 0 0;
+  padding-left: var(--hd-space-m);
+  a {
+    color: var(--hd-link);
+  }
+}
+.ticketName {
+  min-width: 200px;
+  overflow-wrap: anywhere;
+}
+.subtle {
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0 12px;
+}
+.form {
+  max-width: 760px;
+}
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 0 var(--hd-space-m);
+}
+.feedback {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: var(--hd-space-s) 0;
+    border-bottom: 1px solid var(--hd-border);
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: var(--hd-link);
+  }
+}
+
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

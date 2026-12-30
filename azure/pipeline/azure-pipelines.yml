@@ -1,0 +1,124 @@
+# Build, test, package and publish. All checks live in ci.sh, so a developer runs exactly what the pipeline runs.
+#
+# Before first use (README.md, section "Pipeline"):
+#   - variable group "helpdesk-release": releaseVault, releaseKey, releaseAccount, releaseFilesUrl,
+#     signingEndpoint, signingAccount, signingProfile, forbiddenWords. None is a secret; access is by service connection.
+#   - service connections "helpdesk-signing" and "helpdesk-publish" with workload identity federation, no passwords
+#   - environment "helpdesk-release" with two required approvers, who cannot approve their own run
+#   - the Artifact Signing extension of Microsoft; confirm its task version in your organisation
+#
+# This definition has been checked for syntax only. It has never run in an organisation.
+
+name: $(Date:yyyyMMdd)$(Rev:.r)
+
+trigger:
+  branches: { include: [main, release/*] }
+pr:
+  branches: { include: [main, release/*] }
+schedules:
+  - cron: '17 4 * * 1'
+    displayName: Weekly check of regions and known weaknesses
+    branches: { include: [main] }
+    always: true
+
+parameters:
+  - name: publish
+    displayName: Publish a release after approval
+    type: boolean
+    default: false
+  - name: sequence
+    displayName: Number of this release, higher than the last one
+    type: number
+    default: 0
+
+pool:
+  vmImage: ubuntu-24.04
+
+variables:
+  nodeVersion: 24.x
+  TOOLS: $(Pipeline.Workspace)/tools
+
+stages:
+  - stage: check
+    displayName: Build and test
+    jobs:
+      - job: area
+        displayName: Check
+        timeoutInMinutes: 40
+        strategy:
+          matrix:
+            app: { area: app }
+            backend: { area: backend }
+            templates: { area: infra }
+            packaging: { area: release }
+            demo: { area: demo }
+            security: { area: security }
+        steps:
+          - checkout: self
+            fetchDepth: 1
+            persistCredentials: false
+          - task: UseNode@1
+            inputs: { version: $(nodeVersion) }
+          - bash: bash azure/pipeline/tools.sh "$TOOLS"
+            displayName: Get tools in fixed versions
+            condition: and(succeeded(), eq(variables['area'], 'infra'))
+          - bash: |
+              if [ "$AREA" = security ]; then
+                (cd app && npm ci --ignore-scripts --no-fund --no-audit)
+                (cd azure/backend && npm ci --ignore-scripts --no-fund --no-audit)
+              fi
+              bash azure/pipeline/ci.sh "$AREA"
+            displayName: Run checks
+            env:
+              AREA: $(area)
+              APP_OUTPUT: $(Build.ArtifactStagingDirectory)/app
+          - publish: $(Build.ArtifactStagingDirectory)/app
+            artifact: app-package
+            displayName: Keep the app package
+            condition: and(succeeded(), eq(variables['area'], 'app'))
+          - publish: azure/backend/out
+            artifact: backend-package
+            displayName: Keep the backend package
+            condition: and(succeeded(), eq(variables['area'], 'backend'))
+
+      - job: regions
+        displayName: Compare region tables with Microsoft Learn
+        condition: and(succeeded(), eq(variables['Build.Reason'], 'Schedule'))
+        steps:
+          - checkout: self
+            persistCredentials: false
+          - task: UseNode@1
+            inputs: { version: $(nodeVersion) }
+          - bash: bash azure/pipeline/ci.sh online
+
+  - ${{ if and(eq(parameters.publish, true), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/'))) }}:
+      - stage: publish
+        displayName: Publish after two approvals
+        dependsOn: check
+        variables:
+          - group: helpdesk-release
+        jobs:
+          - deployment: files
+            environment: helpdesk-release
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: self
+                      persistCredentials: false
+                    - task: UseNode@1
+                      inputs: { version: $(nodeVersion) }
+                    - task: AzureCLI@2
+                      displayName: Package, sign, upload, check
+                      env:
+                        SEQUENCE: ${{ parameters.sequence }}
+                        FILES_URL: $(releaseFilesUrl)
+                        ACCOUNT: $(releaseAccount)
+                        VAULT: $(releaseVault)
+                        KEY: $(releaseKey)
+                        FORBIDDEN_WORDS: $(forbiddenWords)
+                      inputs:
+                        azureSubscription: helpdesk-publish
+                        scriptType: bash
+                        scriptLocation: inlineScript
+                        inlineScript: bash azure/pipeline/publish.sh

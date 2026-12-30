@@ -1,0 +1,15 @@
+{
+  // For Jest only: CommonJS output, no type check (that is "npm run typecheck").
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2020",
+    "rootDir": "..",
+    "allowJs": true,
+    "declaration": false,
+    "declarationMap": false,
+    "importHelpers": false,
+    "isolatedModules": true
+  },
+  "include": ["../src/**/*.ts", "../src/**/*.tsx"]
+}

@@ -1,0 +1,6 @@
+release/
+backend/node_modules/
+backend/dist/
+backend/out/
+backend/coverage/
+infra/tests/.tmp-*

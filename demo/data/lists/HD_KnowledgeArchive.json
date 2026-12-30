@@ -1,0 +1,43 @@
+[
+  {
+    "Id": 1,
+    "FileLeafRef": "install-the-old-vpn-client.html",
+    "FileRef": "/sites/it-helpdesk/HD_KnowledgeArchive/install-the-old-vpn-client.html",
+    "ArticleTitle": "Install the old VPN client",
+    "Summary": "This guide describes the previous VPN client. Open the software centre. Search for the old VPN client. Select Install .",
+    "ArticleStatus": "Withdrawn",
+    "KBCategoryId": 1,
+    "KBSubCategoryId": 1,
+    "Tags": "VPN, install, old client",
+    "PublishDate": "2026-03-18T10:00:00.000Z",
+    "ApprovedById": 41,
+    "SourceTicketID": null,
+    "AttachmentUrl": "",
+    "RejectionReason": "",
+    "ArticleKey": "10000000-0000-4000-8000-a00000000001",
+    "AuthorId": 36,
+    "EditorId": 42,
+    "Created": "2026-03-18T10:00:00.000Z",
+    "Modified": "2026-09-18T09:00:00.000Z",
+    "Version": "2.0",
+    "Versions": [
+      {
+        "VersionLabel": "1.0",
+        "ArticleStatus": "Published",
+        "EditorId": 41,
+        "Created": "2026-03-18T10:00:00.000Z",
+        "CheckInComment": "",
+        "Html": "<p>This guide describes the previous VPN client.</p><ol><li>Open the software centre.</li><li>Search for the old VPN client.</li><li>Select <strong>Install</strong>.</li></ol>"
+      },
+      {
+        "VersionLabel": "2.0",
+        "ArticleStatus": "Withdrawn",
+        "EditorId": 42,
+        "Created": "2026-09-18T09:00:00.000Z",
+        "CheckInComment": "The old client is no longer allowed",
+        "Html": "<p>This guide describes the previous VPN client.</p><ol><li>Open the software centre.</li><li>Search for the old VPN client.</li><li>Select <strong>Install</strong>.</li></ol>"
+      }
+    ],
+    "ReadableBy": null
+  }
+]

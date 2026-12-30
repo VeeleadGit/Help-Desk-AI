@@ -1,0 +1,16 @@
+{
+  "extends": "./node_modules/@microsoft/spfx-web-build-rig/profiles/default/tsconfig-base.json",
+  "compilerOptions": {
+    // The rig defaults to ES5. Microsoft 365 supports evergreen browsers only, so newer output is smaller and safe.
+    "target": "es2019",
+    "lib": ["dom", "dom.iterable", "es2020"],
+    "noUnusedLocals": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "isolatedModules": true
+  },
+  "watchOptions": {
+    "excludeDirectories": ["**/teams", "**/temp/copilot"]
+  }
+}

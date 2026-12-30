@@ -1,0 +1,6 @@
+Hello,
+
+your meeting invitations use an old time zone setting and arrive one hour too early.
+Please open the calendar settings and check the time zone.
+
+Thank you.

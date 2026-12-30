@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "helpdesk-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/helpdesk/HelpdeskWebPart.js",
+          "manifest": "./src/webparts/helpdesk/HelpdeskWebPart.manifest.json"
+        }
+      ]
+    },
+    "helpdesk-module": {
+      "components": [
+        {
+          "entrypoint": "./lib/libraries/helpdeskModule/HelpdeskModule.js",
+          "manifest": "./src/libraries/helpdeskModule/HelpdeskModule.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "HelpdeskWebPartStrings": "lib/webparts/helpdesk/loc/{locale}.js"
+  }
+}

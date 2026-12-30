@@ -1,0 +1,3 @@
+Your message could not be delivered.
+Recipient: tomas.varga@example.com
+Reason: 552 5.2.2 The mailbox is full.

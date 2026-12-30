@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+coverage/
+.azurite/
+local.settings.json
+
+# Settings and keys of one computer. They never belong into the project.
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx

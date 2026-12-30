@@ -1,0 +1,16 @@
+{
+  "extends": "../app/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "..",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "checkJs": false,
+    // The demo has no packages of its own.
+    "typeRoots": ["../app/node_modules/@types"],
+    "types": ["node", "webpack-env"],
+    "paths": { "*": ["../app/node_modules/*", "../app/node_modules/@types/*"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "data/to-seed.ts", "../app/src/types/assets.d.ts"]
+}

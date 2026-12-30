@@ -1,0 +1,320 @@
+.tabPanel :global(.ms-ChoiceFieldGroup) {
+  margin-bottom: 14px;
+}
+.tabPanel > :last-child {
+  margin-bottom: 0;
+}
+.form {
+  max-width: 960px;
+  &:has(.events),
+  &:has(.look) {
+    max-width: none;
+  }
+}
+.fields {
+  max-width: 480px;
+}
+.hint {
+  max-width: 80ch;
+  margin: 0 0 var(--hd-space-m);
+  color: var(--hd-text-subtle);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 0 var(--hd-space-m);
+  align-items: start;
+}
+.saveBar {
+  margin-top: var(--hd-space-m);
+  padding-top: var(--hd-space-s);
+  border-top: 1px solid var(--hd-border);
+}
+.unsaved {
+  align-self: center;
+  color: var(--hd-text-subtle);
+}
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--hd-text);
+    outline-offset: 2px;
+  }
+}
+.rowActions {
+  display: flex;
+  gap: 4px;
+}
+.name {
+  min-width: 120px;
+  overflow-wrap: anywhere;
+}
+.subtle {
+  display: block;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+}
+.group {
+  margin: 0 0 var(--hd-space-m);
+  padding: 0;
+  border: 0;
+  legend {
+    padding: 5px 0;
+    font-weight: 600;
+  }
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-s) var(--hd-space-m);
+}
+.error {
+  margin-top: var(--hd-space-xs);
+  color: var(--hd-danger);
+  font-size: 12px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-xs) var(--hd-space-s);
+  margin: 0 0 var(--hd-space-m);
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    padding-left: var(--hd-space-s);
+    border: 1px solid var(--hd-border);
+    border-radius: var(--hd-radius);
+  }
+}
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hd-space-s);
+  margin-bottom: var(--hd-space-m);
+  > * {
+    margin-bottom: 0;
+  }
+}
+.agents {
+  margin: 0 0 var(--hd-space-m);
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--hd-space-xs) var(--hd-space-s);
+    padding: var(--hd-space-s) 0;
+    border-bottom: 1px solid var(--hd-border);
+  }
+}
+.plainList {
+  // The number stands inside, so that it starts where the header starts.
+  list-style-position: inside;
+  margin: 0;
+  padding: 0;
+}
+.preview {
+  margin: var(--hd-space-xs) 0 var(--hd-space-m);
+  padding: var(--hd-space-s) var(--hd-space-m);
+  border-left: 3px solid var(--hd-border-strong);
+  background: var(--hd-bg-subtle);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.logo {
+  display: block;
+  max-width: 240px;
+  max-height: 64px;
+}
+
+.targetRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 0 24px;
+  margin: 0 0 12px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--hd-border);
+  legend {
+    padding: 0;
+    font-weight: 700;
+  }
+}
+.target {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+.targets {
+  margin-bottom: var(--hd-space-s);
+}
+
+/* Branding: the fields, and beside them how it will look. */
+.look {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+  align-items: start;
+  gap: 20px 40px;
+}
+.lookPreview {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hd-border);
+  border-radius: 16px;
+  background: var(--hd-page);
+  figcaption {
+    padding: 8px 16px;
+    background: var(--hd-list-head);
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+.lookHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hd-border);
+  background: var(--hd-bg);
+  overflow-wrap: anywhere;
+  img {
+    max-width: 110px;
+    max-height: 32px;
+  }
+}
+.lookBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 18px;
+  padding: 18px 12px;
+  border-radius: 12px;
+  background: var(--hd-bg);
+  text-align: center;
+  overflow-wrap: anywhere;
+  span {
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+  }
+}
+@container (max-width: 760px) {
+  .look {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* E-mail beside the events; each event is one row. */
+.messages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 32px;
+  align-items: start;
+}
+.mail {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--hd-list-even);
+  &.mail > section {
+    margin: 0;
+    background: none;
+  }
+}
+@container (min-width: 900px) {
+  .messages {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .mail {
+    position: sticky;
+    top: 12px;
+  }
+}
+.events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 150px auto;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--hd-border);
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+}
+@container (max-width: 560px) {
+  .events li {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    > .eventText {
+      grid-row: 2;
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+}
+.rowsTitle {
+  margin: 22px 0 2px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  &:first-child {
+    margin-top: 0;
+  }
+}
+.eventOff {
+  > :first-child {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+}
+.eventText {
+  text-align: right;
+  :global(.ms-Button) {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+.lookBody i {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--hd-border);
+  border-radius: 12px;
+  color: var(--hd-text-subtle);
+  font-size: 13px;
+  font-style: normal;
+  b {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--hd-accent);
+  }
+}
+.lookPreview {
+  position: sticky;
+  top: 12px;
+}

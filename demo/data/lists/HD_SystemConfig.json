@@ -1,0 +1,128 @@
+[
+  {
+    "Id": 1,
+    "Title": "sla_config",
+    "ConfigValue": "{\"workStart\":\"09:00\",\"workEnd\":\"18:00\",\"workingDays\":[1,2,3,4,5],\"holidays\":[\"2026-08-31\",\"2026-12-25\",\"2026-12-28\",\"2027-01-01\"]}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 2,
+    "Title": "sla_days",
+    "ConfigValue": "{\"Critical\":1,\"High\":2,\"Medium\":3,\"Low\":5}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 3,
+    "Title": "escalation",
+    "ConfigValue": "{\"requesterCanEscalate\":{\"Critical\":true,\"High\":true,\"Medium\":false,\"Low\":false},\"rescheduleDays\":1}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 4,
+    "Title": "notification_rules",
+    "ConfigValue": "{\"rules\":{\"UnAssigned\":{\"active\":true,\"message\":\"Ticket [Ticket ID] has no agent yet.\"},\"Assigned\":{\"active\":true,\"message\":\"Ticket [Ticket ID] is assigned to you.\"},\"Reply\":{\"active\":true,\"message\":\"New reply on ticket [Ticket ID] from [Display Name].\"},\"Attachment\":{\"active\":true,\"message\":\"A file was added to ticket [Ticket ID].\"},\"Internal Note\":{\"active\":true,\"message\":\"New internal note on ticket [Ticket ID].\"},\"In Progress\":{\"active\":true,\"message\":\"\"},\"Pending Info\":{\"active\":true,\"message\":\"\"},\"Resolved\":{\"active\":true,\"message\":\"\"},\"Closed\":{\"active\":true,\"message\":\"\"},\"Merged\":{\"active\":true,\"message\":\"Ticket [Ticket ID] was merged with another ticket about the same problem.\"},\"Reopened\":{\"active\":true,\"message\":\"Ticket [Ticket ID] was reopened by [Display Name].\"},\"Escalated\":{\"active\":true,\"message\":\"Ticket [Ticket ID] was escalated.\"},\"SLA Warning\":{\"active\":true,\"message\":\"Ticket [Ticket ID] is close to its due date.\"},\"SLA Breached\":{\"active\":true,\"message\":\"Ticket [Ticket ID] has passed its due date.\"},\"Draft Created\":{\"active\":false,\"message\":\"Article [KB Article Title] was saved as a draft.\"},\"Submitted for Approval\":{\"active\":true,\"message\":\"Article [KB Article Title] by [Author Name] waits for approval.\"},\"Resubmitted\":{\"active\":true,\"message\":\"Article [KB Article Title] was changed and waits for approval again.\"},\"Approved / Published\":{\"active\":true,\"message\":\"Article [KB Article Title] was published by [Approver Name].\"},\"Rejected / Returned\":{\"active\":true,\"message\":\"Article [KB Article Title] was returned with a comment.\"},\"Withdrawn\":{\"active\":true,\"message\":\"Article [KB Article Title] was withdrawn.\"},\"AI answer reported\":{\"active\":true,\"message\":\"A user reported an AI answer. Please review it.\"}}}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 5,
+    "Title": "auto_assignment",
+    "ConfigValue": "{\"enabled\":true,\"maxTicketsPerAgent\":15,\"fallback\":\"Unassigned\",\"fallbackSupervisors\":[]}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 6,
+    "Title": "merge_settings",
+    "ConfigValue": "{\"enabled\":true,\"maxPerGroup\":10}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 7,
+    "Title": "pending_user",
+    "ConfigValue": "{\"enabled\":true,\"autoCloseHours\":120,\"reminder1Hours\":24,\"reminder2Hours\":72}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 8,
+    "Title": "aibot_settings",
+    "ConfigValue": "{\"fileUploadLimit\":5,\"storeQuestions\":false,\"storeQuestionsDays\":30}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 9,
+    "Title": "ai_pause",
+    "ConfigValue": "{\"paused\":false}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 10,
+    "Title": "index_cleanup",
+    "ConfigValue": "{\"itemIds\":[]}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 11,
+    "Title": "ai_text_cleanup",
+    "ConfigValue": "{\"removed\":0}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 12,
+    "Title": "branding",
+    "ConfigValue": "{\"productTitle\":\"\",\"logoUrl\":\"\",\"assistantName\":\"\"}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 13,
+    "Title": "assistant_texts",
+    "ConfigValue": "{\"loading\":[\"Looking through the articles you can open\",\"Writing a short answer\"]}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  },
+  {
+    "Id": 14,
+    "Title": "schemaVersion",
+    "ConfigValue": "{\"version\":1,\"lastRunAt\":\"2026-05-04T08:00:00.000Z\",\"by\":\"Nadia Kowalczyk\"}",
+    "AuthorId": 51,
+    "EditorId": 51,
+    "Created": "2026-05-04T08:00:00.000Z",
+    "Modified": "2026-05-04T08:00:00.000Z"
+  }
+]

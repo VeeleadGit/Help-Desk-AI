@@ -1,0 +1,53 @@
+[
+  {
+    "Id": 5,
+    "Title": "HD-Requesters",
+    "members": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22
+    ],
+    "viaEntraGroup": [
+      21
+    ]
+  },
+  {
+    "Id": 6,
+    "Title": "HD-Agents",
+    "members": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      42
+    ],
+    "viaEntraGroup": []
+  },
+  {
+    "Id": 7,
+    "Title": "HD-Supervisors",
+    "members": [
+      41,
+      42,
+      51
+    ],
+    "viaEntraGroup": []
+  },
+  {
+    "Id": 3,
+    "Title": "Site Owners",
+    "members": [
+      51
+    ],
+    "viaEntraGroup": []
+  }
+]

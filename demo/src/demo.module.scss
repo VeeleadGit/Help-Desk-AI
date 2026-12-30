@@ -1,0 +1,32 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  border-bottom: 3px solid #8a5a00;
+  background: #fff8e1;
+  color: #242424;
+  font: 13px 'Segoe UI', system-ui, sans-serif;
+  label {
+    display: grid;
+    gap: 2px;
+  }
+  select, button {
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1px solid #616161;
+    border-radius: 4px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    max-width: calc(100vw - 32px);
+    &:focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
+  }
+  details[open] { flex-basis: 100%; }
+  summary { min-height: 32px; line-height: 32px; cursor: pointer; }
+}
+.banner { flex: 1 1 280px; margin: 0; align-self: center; }
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; padding: 8px 0; }
+.clock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.message { flex-basis: 100%; margin: 0; }

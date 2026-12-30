@@ -1,0 +1,76 @@
+# 4. Status and next steps (in the source: 2.2.1)
+
+**AI running on Helpdesk Hub Live, 2026-12-30:** created from the pop-up in `rg-helpdesk-ai`, South India (list: `deployment/AZURE-RESOURCES.md`); on for administrators only. Four sample documents restored without "test" in their names: `vpn-error-809.html`, `printer-error-0x00000709.html` (HD_KnowledgeDocuments), `reset-password.txt`, `docking-station-ds-40.docx` (Documents). Checked: password and docking station questions, a VPN screenshot.
+
+**2.2.1, 2026-12-30, installed on Helpdesk Hub Live:** same code as 2.2.0 with new AI values. The signed setup files (backend 2.0.0, list number 6) are published for permanent use: storage account `helpdeskhubsetup`, resource group `rg-helpdesk-hub-setup-files`, Azure Learning, Central India, public read. Signed with the live key `HelpDeskAI/helpdesk-signing-key/release-signing-key.pem` (outside the project, never copy it into it; no second copy exists unless the owner made one). Publish again with `azure/pipeline/publish-setup-files.sh`; the next list needs number 7 or higher. The row `ReleaseBaseUrl` in HD_AppSettings kept the old address, because setup fills only missing rows; it was corrected by hand on Helpdesk Hub Live. 
+
+**2.2.0, 2026-12-30, installed on Helpdesk Hub Live:** no "test" wording on the screens ("Verify connection", "Send sample e-mail"); the outline of the app covers the loading page of SharePoint (`webparts/helpdesk/openingCover.ts`), the app file is requested earlier and the start calls run at once; the live page uses the layout `SingleWebPartAppPage`. Folders renamed: `02-design` to `design`, `05-plan/marketplace` to `marketplace`, `tenant-test` to `deployment`; unused files are in the archive folder. The file in the app catalog is now `HelpdeskHub.sppkg`. Type check, lint of the changed folders and build passed; the unit tests were NOT run again, at the user's request. Still placeholders in the package: publisher name, website, privacy, terms and support addresses. The AI values pointed to the deleted storage; corrected in 2.2.1.
+
+**Azure test services deleted, 2026-12-30** (log: archive folder, `tenant-test/AZURE-TEST-LOG.md`). The setup pop-up of the installed 2.1.2 cannot create AI again until signed setup files are published: the package points to the deleted test storage `hdtestcb16439ceb6c`. Small fault, open: after Disconnect, an open tab shows the assistant on the Employee page until it is refreshed.
+
+**Documents for 2.1.2, 2026-12-30** (folder `docs`): user manual (41 pages, new pictures from the local demo), technical design (19), AI and Azure functions (16), installation step by step (40, pictures show the real tenant and names), security and Marketplace review (9). Final checks: 1,034 app tests and 253 backend tests passed, no known vulnerability in the product packages.
+
+**2.1.1 and 2.1.2, 2026-12-30:** corrections of the second live test: answers to greetings and more questions about the app (`rules/appHelp.ts`; greetings are answered without AI, questions about the app after the AI found no article), article search without filler words, report cards in low windows, open questions close when the page changes, the AI page shows "paused". Documents in `docs/`: technical design, AI and Azure Functions, user manual, review, installation step by step.
+
+**2.1.0, 2026-12-30:** review of the whole code for the Marketplace (D40), corrections of the full test of 2.0.0, chat layout of the assistant. Report: `docs/Helpdesk-Hub-Security-and-Marketplace-Review.docx`. State of the installation: `tenant-test/AZURE-TEST-LOG.md`.
+
+**2.0.0, 2026-12-30, installed on the site Helpdesk Hub Live:** the AI setup without codes and without a script (D39) ran in the user's Azure subscription without errors. All four roles, e-mail, AI answers with pictures and documents were tested there with one administrator account.
+
+Before a release for customers:
+1. Values of the publisher in `app/.env` (list: `app/.env.example`); `npm run release-check` names what is missing.
+2. One multi-tenant app registration of the publisher, a permanent address and a production key for the release files.
+3. Decisions: final name, whether the first Marketplace version has AI (Azure Resource Manager permission), see `marketplace/SUBMISSION-STEPS.md`.
+
+Known limits: any signed-in person of the tenant who gets a token can send own text to the backend, within the question limits. The article search is a word search. SharePoint can need some minutes until a new document is found. PDF files are not read. Not tested: a colleague with only one role, many users at once, Teams.
+
+`azure/identity/connect.ps1` belongs to 1.x only; it stays because an old registration can be removed with it. The browser journeys `04-quality/e2e` and other old folders are in the archive beside the project (`helpdesk-archive-2026-12-30`); older text below still names them.
+
+**1.5.0, 2026-12-29, not installed anywhere:** the app reads the result of the Bicep template from Azure and fills `HD_AppSettings` (D38, `ai/admin/AzureReader.ts`, tests in `azureReturn.test.ts`, simulated Azure in `ai/fake/FakeAzure.ts`). Tested with a simulated Azure only. Open: approval of the Azure request in the tenant, new release files, one real run. The Azure test services were deleted; see `tenant-test/AZURE-TEST-LOG.md`.
+
+**Update of 2026-12-29:** 1.4.1 is installed on IT Helpdesk Hub and Helpdesk Hub Test. New since 1.3.2: the app fills the SharePoint window (button beside the bell, switch in the web part settings), staff only read articles and cannot delete tickets (data structure 6), built-in answers about the helpdesk, sources open in the app. The Azure AI services were created and tested; their state is in `tenant-test/AZURE-TEST-LOG.md`. Next version: distance above the update notice (already in the code).
+
+## Tested in a real tenant (December 29, 2026)
+Two test sites on the user's company tenant, one signed-in account that is site owner and holds all roles.
+
+| Area | Result |
+|---|---|
+| Setup, roles, list permissions, own-items-only on tickets, comments, logs | Works; read from SharePoint |
+| Employee, Agent, Supervisor, Admin: every menu page and action | Works, faults found are fixed up to 1.4.1 |
+| Navigation (role is kept, back, forward, refresh, e-mail link) | Works |
+| E-mail through Microsoft Graph, with a link on the ticket number | Arrives; `Mail.Send` answers on this tenant |
+| Error log with screenshot | Works; typed text is left out |
+
+## Not verified
+- What a colleague with only one role sees (needs a second signed-in person).
+- Azure setup, AI answers, analysis of images: only simulated in the local demo. The templates and the backend 1.1.0 are compiled, signed with the test key (release number 4) and published to the test storage account on 2026-12-29; a copy is in `tenant-test/azure-test-files-1.1.0-backend.zip`. Nothing has been deployed from them yet.
+- The new site has no published article, and articles are no longer written in the app. Until item 2 is built, the assistant can answer only from documents in the helpdesk's own library.
+- Knowledge sources can be added, but the backend does not read them yet (item 2 below).
+- `demo/checks/` and `04-quality/e2e` were not updated for the redesign.
+- The older text below describes 1.1.0.
+
+## Version 1.1.0: verified in the cloud session
+| Check | Result | When |
+|---|---|---|
+| App unit tests | 902 passed | After the last app logic change |
+| Browser journeys (`04-quality/e2e`, demo data) | 96 passed | After the screen changes |
+| Built `.sppkg` on a simulated SharePoint (`npm run check-package`) | Passed | 1.1.0 build |
+| Guided demo tour | Ran without errors | 1.1.0 |
+| Clean unzip of the handover package: `npm ci`, type check, lint, 902 app tests, 343 backend tests, demo build, package build | Passed | When this package was made |
+| Script (`connect.ps1`), infrastructure and packaging tests | Passed before the redesign; that code has not changed since | Older |
+
+## Version 1.1.0: not verified
+- `demo/checks/` (accessibility and text checks of every screen) were **not** updated or rerun for the new supervisor, admin, setup and AI screens. Expect failures at renamed screens.
+- `app/docs/*.md` and `app/README.md` describe the old screens in parts ("Configuration", "AI and Azure", "Setup and health", 48 hours). `SCHEMA.md` lacks `FirstReplyDue` and `FirstReplyDate`.
+- `release/` is the older 1.0.0 build.
+- A first reply is recorded when staff answer or resolve from the app; replies typed directly into SharePoint lists are not counted.
+
+## Next items, in this order
+### 1. Test with colleagues who have one role each (user)
+Follow `deployment/INSTALLATION-GUIDE.md`.
+
+### 2. Points of the release for customers
+See the top of this file.
+
+### 3. Optional Power Automate reminder template (R12)
+### 4. Refresh the guides and `demo/checks`
+### 5. Marketplace: publisher details, final name, listing, submission (`marketplace/`)

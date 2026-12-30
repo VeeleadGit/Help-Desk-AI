@@ -1,0 +1,52 @@
+import { defineStrings } from './define';
+
+/** Texts of the helper library for a separate chatbot. Owner: tl. */
+export const helpdeskModuleStrings = defineStrings('helpdeskModule', {
+  noTitle: 'A short summary of the problem is required to create a ticket.',
+  noAccess: 'You do not have access to the helpdesk. Ask your helpdesk administrator.',
+  unknownCategory: '"{0}" is not a category of the helpdesk. Ask for a category with getFieldOptions first.',
+  unknownSubCategory: '"{0}" is not a sub-category of "{1}".',
+  categoryFirst: 'Sub-categories depend on the category: pass it as dependsOn.department.',
+  noCategories: 'The helpdesk has no active categories yet.',
+  unknownField: 'There is no list of choices for "{0}". Possible fields: department, subCategory, ticketType, priority.',
+  noReference: 'No ticket number was given.',
+  notYourTicket: 'Ticket {0} was not found, or it is not one of your tickets.',
+  fileUnreadable: '{0}: the content could not be read.',
+  filesLeft: 'The ticket was created, but these files could not be added: {0}. You can add them in the helpdesk.',
+  questionLength: 'A question needs 3 to 2,000 characters.',
+
+  answerNotFound: 'The knowledge articles do not answer this question.',
+  answerArticles: 'These articles may help: {0}',
+  answerNoArticles: 'No matching article was found. You can create a ticket.',
+  answerSearchFailed: 'The search is not available at the moment. You can create a ticket.',
+
+  fieldReference: 'Reference',
+  fieldStatus: 'Status',
+  fieldPriority: 'Priority',
+  fieldType: 'Type',
+  fieldCategory: 'Category',
+  fieldSubCategory: 'Sub-category',
+  fieldDescription: 'Description',
+  fieldAgent: 'Assigned to',
+  fieldCreated: 'Created on',
+  fieldChanged: 'Last updated',
+  fieldDue: 'Due',
+  fieldDueState: 'Due state',
+  fieldResolved: 'Resolved on',
+  fieldSolution: 'Solution',
+  fieldEscalated: 'Escalated',
+
+  stepSubmitted: 'Submitted',
+  stepAssigned: 'Assigned',
+  stepInProgress: 'In progress',
+  stepResolved: 'Resolved',
+  stepClosed: 'Closed',
+  nextTriage: 'The helpdesk assigns the ticket',
+  nextWork: 'Work starts',
+  nextSolution: 'Solution',
+  nextClose: 'You confirm the solution',
+  reasonNoAgent: 'No agent was assigned',
+  reasonNoSolution: 'Closed without a separate solution',
+  reasonSpam: 'Marked as spam',
+  reasonMerged: 'Handled together with another ticket about the same problem'
+});

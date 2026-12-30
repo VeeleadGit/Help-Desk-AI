@@ -1,0 +1,4 @@
+Battery report
+Design capacity: 57000 mWh
+Full charge capacity: 19800 mWh
+Charge cycles: 612

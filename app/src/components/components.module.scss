@@ -1,0 +1,3246 @@
+/* Shared parts. Colours and spacing come from the variables in theme.ts. */
+@mixin focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page {
+  padding: 28px 0 var(--hd-space-l);
+}
+.back {
+  margin-bottom: var(--hd-space-s);
+  a {
+    color: var(--hd-link);
+    @include focusRing;
+  }
+}
+.pageHeader,
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px var(--hd-space-m);
+  margin-bottom: var(--hd-space-l);
+}
+.sectionHeader {
+  align-items: center;
+  margin-bottom: 12px;
+}
+/* Start page of a role: a short welcome with the main button, so that the work begins near the top. */
+.welcome {
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 84px;
+  margin-bottom: 12px;
+  padding: 14px 20px;
+  border: 1px solid var(--hd-marker-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-marker-bg);
+  .pageTitle {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+  .pageSubtitle {
+    margin-top: 0;
+  }
+}
+.pageTitle {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  &:focus {
+    outline: none;
+  }
+}
+.pageSubtitle {
+  margin-top: 2px;
+  color: var(--hd-text-subtle);
+  line-height: 20px;
+}
+.commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-s);
+}
+.section {
+  margin-bottom: var(--hd-space-m);
+}
+/* A part of a page is a white card. Parts inside a part, and parts of dialogs and menus, are not. */
+.surface,
+.taskBody .section,
+.page .section {
+  overflow: clip;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+  box-shadow: var(--hd-shadow);
+}
+.page .surface .section,
+.page .section .section {
+  margin-bottom: var(--hd-space-m);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sectionTitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  // The title can take the focus when the control that had it is gone. It is no control itself.
+  &:focus {
+    outline: none;
+  }
+}
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: var(--hd-space-m);
+  > * {
+    min-width: min(180px, 100%);
+  }
+  .field,
+  :global(.ms-TextField),
+  :global(.ms-Dropdown-container) {
+    margin-bottom: 0;
+  }
+}
+
+.messages {
+  position: sticky;
+  top: 0;
+  // Above the header of a narrow app, which stays in view too.
+  z-index: 7;
+}
+.inlineMessage {
+  margin-bottom: var(--hd-space-m);
+  // The link colour of the theme is too weak on the coloured background of a message.
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+.messageDetails {
+  color: var(--hd-text-subtle);
+}
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hd-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  @include focusRing;
+}
+
+.loading {
+  padding: var(--hd-space-l);
+}
+.empty {
+  padding: 20px 20px 24px;
+  text-align: center;
+}
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--hd-radius-s);
+  background: var(--hd-bg-selected);
+  color: var(--hd-link);
+  font-size: 18px;
+}
+.emptyTitle {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  &:focus {
+    outline: none;
+  }
+}
+.emptyText {
+  max-width: 480px;
+  margin: var(--hd-space-xs) auto 0;
+  color: var(--hd-text-subtle);
+}
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hd-space-s);
+  margin-top: var(--hd-space-m);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badgeDot::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* Text of the due state in a table: weight and colour only, the words say the rest. */
+
+.dueText {
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+}
+.dueDanger { color: var(--hd-danger); font-weight: 700; }
+.dueWarning { color: var(--hd-warning); font-weight: 700; }
+.initials {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--hd-accent-soft);
+  color: var(--hd-link);
+  font-size: 12px;
+  font-weight: 600;
+}
+.initialsStrong {
+  width: 34px;
+  height: 34px;
+  background: var(--hd-accent);
+  color: var(--hd-accent-text);
+}
+.toneNeutral { color: var(--hd-neutral); background: var(--hd-neutral-bg); }
+.toneInfo { color: var(--hd-info); background: var(--hd-info-bg); }
+.toneSuccess { color: var(--hd-success); background: var(--hd-success-bg); }
+.toneWarning { color: var(--hd-warning); background: var(--hd-warning-bg); }
+.toneDanger { color: var(--hd-danger); background: var(--hd-danger-bg); }
+
+.tableCard {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+  box-shadow: var(--hd-shadow);
+}
+/* In a card the table reaches its edges. */
+/* Tabs at the top of a card reach its edges. */
+/* Filters alone in a card need no space below. */
+.surface > .filterBar:last-child {
+  margin-bottom: 0;
+}
+.surface > div:first-child > :global(.ms-Pivot) {
+  margin: -8px -20px 12px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--hd-border);
+}
+.surface .tableCard,
+.section .tableCard {
+  margin: 0 -20px -20px;
+  border: 0;
+  border-top: 1px solid var(--hd-border);
+  border-radius: 0 0 var(--hd-radius) var(--hd-radius);
+  box-shadow: none;
+}
+.tableScroll {
+  overflow-x: auto;
+  @include focusRing;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 18px;
+  th,
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--hd-border);
+    text-align: left;
+    vertical-align: middle;
+    font-weight: 400;
+  }
+  th:first-child,
+  td:first-child {
+    padding-left: 20px;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 20px;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  // One long word, for example a file path as the subject, must not push the other columns out of view.
+  tbody th {
+    min-width: 160px;
+    overflow-wrap: anywhere;
+  }
+  tbody td {
+    overflow-wrap: break-word;
+  }
+  tbody .shortCell {
+    min-width: 0;
+    white-space: nowrap;
+  }
+  tbody tr:hover {
+    background: var(--hd-bg-subtle);
+  }
+  a {
+    color: var(--hd-link);
+    @include focusRing;
+  }
+  // The name of a row opens it. Its place and weight say so, the line appears under the pointer.
+  tbody th > a,
+  tbody th > div > a:first-child {
+    color: var(--hd-text);
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      color: var(--hd-link);
+      text-decoration: underline;
+    }
+  }
+}
+/* Narrow tables: values of optional columns under their row. They stay in view while the table scrolls sideways. */
+.withBelow {
+  container-type: inline-size;
+}
+.table .hasBelow > * {
+  border-bottom: 0;
+}
+.table tbody .belowCell {
+  padding: 0;
+}
+/* A value that is not there needs no name either. */
+.below > div:has(> dd:empty) {
+  display: none;
+}
+.below {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 100vw;
+  max-width: 100cqi;
+  width: fit-content;
+  margin: 0;
+  padding: 0 20px 10px;
+  div {
+    display: flex;
+    gap: var(--hd-space-s);
+  }
+  dt {
+    flex: none;
+    max-width: 50%;
+    color: var(--hd-text-subtle);
+  }
+  dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    // Cells may ask for a width that suits a column only.
+    > * {
+      min-width: 0;
+    }
+  }
+}
+.sortBelow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--hd-space-m);
+  padding: var(--hd-space-s) 20px;
+  font-size: 13px;
+}
+.checkCell {
+  width: 36px;
+}
+.checkbox {
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+  accent-color: var(--hd-accent);
+  cursor: pointer;
+  @include focusRing;
+}
+.sortButton {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+  @include focusRing;
+}
+.selectedRow {
+  background: var(--hd-bg-selected);
+}
+.highlightedRow > :first-child {
+  background: linear-gradient(var(--hd-danger), var(--hd-danger)) left / 3px 100% no-repeat;
+}
+.paging {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--hd-space-s);
+  padding: var(--hd-space-s) 20px;
+  border-top: 1px solid var(--hd-border);
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+.fieldLabel {
+  display: block;
+  padding: 5px 0;
+  font-weight: 600;
+}
+.requiredMark,
+.fieldError {
+  color: var(--hd-danger);
+}
+.fieldHint {
+  margin-top: 4px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  font-weight: 400;
+}
+.fieldError {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.nativeInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--hd-border-strong);
+  border-radius: var(--hd-radius-s);
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  font: inherit;
+  @include focusRing;
+}
+.formButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-s);
+  margin-top: var(--hd-space-m);
+}
+.dialogButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--hd-space-s);
+}
+.task {
+  display: flex;
+  width: min(968px, 94vw);
+  max-height: 92vh;
+  border-radius: 14px;
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  overflow: hidden;
+}
+.taskFrame {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 92vh;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+}
+.taskHeader {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hd-border);
+  h1 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    outline: none;
+  }
+}
+.taskTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.taskSteps {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--hd-border);
+  list-style: none;
+  color: var(--hd-text-subtle);
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--hd-link);
+    font: inherit;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
+    @include focusRing;
+  }
+  li > span[aria-hidden] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--hd-neutral-bg);
+    color: var(--hd-neutral);
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+.taskSteps .taskStepCurrent {
+  color: var(--hd-text);
+  font-weight: 700;
+  > span[aria-hidden] {
+    background: var(--hd-accent);
+    color: var(--hd-accent-text);
+  }
+}
+.taskSteps .taskStepDone > span[aria-hidden] {
+  background: var(--hd-success-bg);
+  color: var(--hd-success);
+}
+.taskBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px 20px;
+  container-type: inline-size;
+  @include focusRing;
+}
+.taskFooter {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--hd-border);
+  background: var(--hd-bg-subtle);
+}
+.taskStatus {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--hd-text-subtle);
+  font-size: 13px;
+}
+.dangerButton {
+  background-color: #c50f1f;
+  border-color: #c50f1f;
+  color: #fff;
+}
+.fileList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--hd-space-s);
+    overflow-wrap: anywhere;
+  }
+}
+
+.editor {
+  border: 1px solid var(--hd-border-strong);
+  border-radius: var(--hd-radius-s);
+}
+.editorToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--hd-border);
+}
+.editorLink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hd-space-s);
+  padding: var(--hd-space-s);
+  border-bottom: 1px solid var(--hd-border);
+}
+.editorBody {
+  padding: var(--hd-space-s) 12px;
+  max-height: 50vh;
+  overflow-y: auto;
+  @include focusRing;
+}
+.richText {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  pre {
+    overflow-x: auto;
+    padding: var(--hd-space-s);
+    background: var(--hd-bg-subtle);
+  }
+  a {
+    color: var(--hd-link);
+  }
+  table {
+    border-collapse: collapse;
+  }
+  td,
+  th {
+    border: 1px solid var(--hd-border);
+    padding: 4px 8px;
+  }
+}
+
+.cardGrid {
+  display: grid;
+  // At most four in a row, so that eight cards fill two rows on every wide screen. One in a row on a phone.
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(200px, 22%)), 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+/* A wide main column and a narrow one beside it, or one under the other. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 0 12px;
+  // Also when it holds only an empty live region, which has to stay for screen readers.
+  &:has(> :last-child:empty),
+  &:has(> :last-child > [aria-live]:empty:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.page {
+  container-type: inline-size;
+}
+/* Side by side only where a table beside the side card still shows all its columns (NARROW in DataTable.tsx). */
+@container (max-width: 1060px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--hd-border);
+  border-left: 4px solid var(--hd-accent);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+  box-shadow: var(--hd-shadow);
+  color: var(--hd-text);
+  text-decoration: none;
+  @include focusRing;
+}
+.cardText {
+  min-width: 0;
+}
+/* The square behind an icon. */
+.tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--hd-radius-s);
+  background: var(--hd-bg-selected);
+  color: var(--hd-link);
+  font-size: 18px;
+}
+.tileMarker { background: var(--hd-marker-bg); color: var(--hd-marker-text); }
+.tileInfo { background: var(--hd-info-bg); color: var(--hd-info); }
+.tileSuccess { background: var(--hd-success-bg); color: var(--hd-success); }
+.tileWarning { background: var(--hd-warning-bg); color: var(--hd-warning); }
+.tileDanger { background: var(--hd-danger-bg); color: var(--hd-danger); }
+.cardMarker { border-left-color: var(--hd-marker); }
+.cardInfo { border-left-color: var(--hd-info); }
+a.card:hover {
+  background: var(--hd-bg-hover);
+}
+.cardDanger { border-left-color: var(--hd-danger); }
+.cardWarning { border-left-color: var(--hd-warning); }
+.cardSuccess { border-left-color: var(--hd-success); }
+.cardValue,
+.cardLabel,
+.cardHint {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.cardValue {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.cardLabel {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.cardHint {
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+.panel {
+  padding: 16px 20px;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  margin-bottom: 12px;
+  background: var(--hd-bg);
+}
+.valueList {
+  width: 100%;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hd-border);
+  }
+  tr:last-child > * {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  th {
+    padding-right: 12px;
+    text-align: left;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  td {
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-s);
+  margin-bottom: 12px;
+}
+.chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--hd-border-strong);
+  border-radius: 999px;
+  background: var(--hd-bg);
+  color: var(--hd-text-subtle);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background: var(--hd-bg-hover);
+  }
+  @include focusRing;
+}
+.chipOn,
+.chipOn:hover {
+  border-color: var(--hd-accent);
+  background: var(--hd-accent);
+  color: var(--hd-accent-text);
+}
+/* Rows of a card: a name, a line below it, and something at the end. */
+.rows {
+  margin: 0 -20px -20px;
+  padding: 0;
+  list-style: none;
+  > li {
+    border-top: 1px solid var(--hd-border);
+  }
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-s) 12px;
+  padding: 12px 20px;
+  color: var(--hd-text);
+  text-decoration: none;
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: -2px;
+  }
+}
+/* Rows that are the whole card. */
+.surface > .rows:first-child {
+  margin-top: -16px;
+  > li:first-child {
+    border-top: 0;
+  }
+}
+.rowCurrent {
+  background: var(--hd-bg-selected);
+  box-shadow: inset 3px 0 0 var(--hd-marker);
+}
+a.row:not(.rowCurrent):hover {
+  background: var(--hd-bg-subtle);
+}
+.rowText {
+  flex: 1 1 110px;
+  min-width: 0;
+}
+.rowTitle {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.caption {
+  display: block;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==== Look of the parts, after the sample screens ==== */
+.page {
+  padding-top: 24px;
+}
+.pageTitle {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+.pageSubtitle {
+  font-size: 13px;
+  line-height: 18px;
+}
+.welcome {
+  min-height: 0;
+  margin-bottom: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  .pageTitle {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+  }
+}
+.surface,
+.taskBody .section,
+.page .section {
+  box-shadow: none;
+}
+.page .surface .section,
+.page .section .section {
+  box-shadow: none;
+}
+.card {
+  border-left: 1px solid var(--hd-border);
+  box-shadow: none;
+}
+.cardMarker,
+.cardInfo,
+.cardDanger,
+.cardWarning,
+.cardSuccess {
+  border-left-color: var(--hd-border);
+}
+.cardDanger .cardValue { color: var(--hd-danger); }
+.cardWarning .cardValue { color: var(--hd-warning); }
+.tile {
+  border-radius: 10px;
+}
+.table {
+  thead th {
+    background: var(--hd-bg-subtle);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  tbody th,
+  tbody td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+.badge::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge {
+  font-weight: 600;
+}
+/* Choices of a list are underlined tabs with their count. */
+.chips {
+  gap: 4px 20px;
+  border-bottom: 1px solid var(--hd-border);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-bottom: -1px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  &:hover {
+    background: none;
+    color: var(--hd-text);
+  }
+}
+.chipOn,
+.chipOn:hover {
+  border-color: transparent;
+  border-bottom-color: var(--hd-accent);
+  background: none;
+  color: var(--hd-text);
+}
+.chipCount {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--hd-bg-hover);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+.chipOn .chipCount {
+  background: var(--hd-bg-selected);
+  color: var(--hd-link);
+}
+/* A heading that sorts looks like every other heading. */
+.table thead .sortButton {
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+/* Two and two on a narrow app, so that no card stands alone. */
+@container (max-width: 860px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 480px) {
+  .cardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==== Ticket row: kind, number, title and a line about it ==== */
+.ticketName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ticketIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--hd-bg-selected);
+  color: var(--hd-link);
+  font-size: 15px;
+}
+.ticketIncident {
+  background: var(--hd-marker-bg);
+  color: var(--hd-marker-text);
+}
+.ticketText {
+  display: block;
+  min-width: 0;
+}
+.ticketLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  a {
+    color: var(--hd-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      color: var(--hd-link);
+      text-decoration: underline;
+    }
+    @include focusRing;
+  }
+}
+.ticketNumber {
+  color: var(--hd-link);
+  font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The figures of a page are one strip with lines between them, not separate boxes. */
+.cardGrid {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-border);
+}
+.cardGrid .card {
+  border: 0;
+  border-radius: 0;
+}
+.cardValue {
+  font-size: 24px;
+  line-height: 30px;
+}
+/* The number stays in front of a long title. */
+.ticketLine {
+  display: block;
+  .ticketNumber {
+    margin-right: 8px;
+  }
+  > span:not(.ticketNumber) {
+    margin-left: 6px;
+  }
+}
+.ticketLine + .caption {
+  margin-top: 2px;
+}
+
+/* ==== Type, surfaces and tables of the new look ==== */
+.pageTitle,
+.welcome .pageTitle,
+.cardValue,
+.sectionTitle {
+  letter-spacing: -0.01em;
+}
+.pageTitle {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+.sectionTitle {
+  font-size: 15px;
+}
+.table {
+  thead th {
+    background: transparent;
+    color: var(--hd-text-subtle);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  tbody tr:hover {
+    background: var(--hd-bg-subtle);
+  }
+}
+.tile {
+  border-radius: 10px;
+}
+.ticketIncident {
+  background: var(--hd-warning-bg);
+  color: var(--hd-warning);
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.initials {
+  background: var(--hd-bg-hover);
+  color: var(--hd-text);
+}
+.initialsStrong {
+  background: var(--hd-accent);
+  color: var(--hd-accent-text);
+}
+.table {
+  thead th {
+    font-weight: 600;
+  }
+  tbody td {
+    font-size: 14px;
+  }
+}
+/* The link of a card stays on the line of its title. */
+.sectionHeader > :first-child {
+  flex: 1 1 110px;
+  min-width: 0;
+}
+/* Values that left their column: one quiet line under the name of the row. */
+.below {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-bottom: 14px;
+  font-size: 13px;
+  div {
+    align-items: center;
+  }
+}
+
+/* ==== The line above a list: search, filters on request, buttons ==== */
+.listToolbar {
+  margin-bottom: 14px;
+}
+.toolbarLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  // The names of these fields are read by screen readers; the values and placeholders say enough in one line.
+  :global(.ms-TextField .ms-Label),
+  :global(.ms-Dropdown-container .ms-Label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  :global(.ms-TextField),
+  :global(.ms-Dropdown-container) {
+    position: relative;
+    min-width: 170px;
+    margin-bottom: 0;
+  }
+}
+.toolbarSearch {
+  flex: 0 1 320px;
+  min-width: min(220px, 100%);
+}
+.toolbarActions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+/* Turnaround time: state, then used and target time. */
+.tat {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ==== Work starts near the top: low page header and one line of numbers ==== */
+.page {
+  padding-top: 18px;
+}
+.pageHeader {
+  margin-bottom: 14px;
+}
+.cardGrid .card {
+  gap: 10px;
+  padding: 10px 14px;
+}
+.cardGrid .tile {
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+}
+.cardValue {
+  font-size: 20px;
+  line-height: 24px;
+}
+.cardGridCompact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  .card {
+    padding: 7px 14px;
+  }
+  .tile {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 14px;
+  }
+  .cardText {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+  }
+  .cardValue {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .cardLabel {
+    color: var(--hd-text-subtle);
+    font-weight: 500;
+  }
+  .cardHint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+@container (max-width: 640px) {
+  .cardGridCompact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Lines between the numbers come from the cards, so that a row that is not full stays empty. */
+.cardGrid {
+  background: var(--hd-bg);
+}
+.cardGrid .card {
+  box-shadow: 0 0 0 1px var(--hd-border);
+}
+.below dt,
+.below dd {
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* The tabs of a card and the way to the whole list. */
+.tabbedHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 4px;
+  > div {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+  a {
+    color: var(--hd-link);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+/* The way to more, in the head of a card: the same in every role. */
+.sectionHeader .commands a {
+  color: var(--hd-link);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+/* As many numbers as the page has, side by side. */
+.cardGridCompact {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none;
+}
+@container (max-width: 640px) {
+  .cardGridCompact {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==== Lists as in the case management app: number, title, line about it; numbers to the right; one height for all rows ==== */
+.table {
+  th,
+  td {
+    padding: 9px 12px;
+  }
+  thead th {
+    height: 34px;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: var(--hd-bg-subtle);
+    border-top: 1px solid var(--hd-border);
+    vertical-align: middle;
+  }
+  tbody td,
+  tbody th {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .numberCell {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .sortButton {
+    padding: 0;
+    white-space: nowrap;
+  }
+  .caption {
+    display: block;
+  }
+}
+.checkCell {
+  padding-right: 0 !important;
+  line-height: 0 !important;
+}
+.checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 4px 0;
+}
+.ticketName {
+  display: block;
+}
+.ticketId {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+.ticketTitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 1px;
+  a {
+    color: var(--hd-text);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      color: var(--hd-link);
+      text-decoration: underline;
+    }
+    @include focusRing;
+  }
+}
+.ticketName .caption {
+  margin-top: 1px;
+}
+.table tr:has(.checkCell) + tr .below {
+  padding-left: 48px;
+}
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  svg {
+    flex: none;
+  }
+  rect {
+    fill: currentColor;
+  }
+  .priorityOff {
+    fill: var(--hd-border);
+  }
+}
+.priorityCritical { color: var(--hd-danger); }
+.priorityHigh { color: var(--hd-warning); }
+.priorityMedium { color: var(--hd-link); }
+.priorityLow { color: var(--hd-text-subtle); }
+.personCell {
+  display: block;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.personNone {
+  color: var(--hd-warning);
+  font-weight: 600;
+}
+.when {
+  white-space: nowrap;
+}
+.table .rowMenu {
+  width: 32px;
+  height: 32px;
+}
+
+/* ==== Waiting: the outline of what is coming, or a moving line ==== */
+@keyframes hdSheen {
+  from { background-position: 180% 0; }
+  to { background-position: -80% 0; }
+}
+@keyframes hdSlide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+@keyframes hdAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.bone,
+.boneChart i {
+  background: var(--hd-bone) linear-gradient(100deg, transparent 30%, var(--hd-bone-light) 50%, transparent 70%) 180% 0 / 200% 100% no-repeat;
+  animation: hdSheen 1.5s ease-in-out infinite;
+}
+.bone {
+  display: block;
+  height: 9px;
+  border-radius: 999px;
+}
+.boneTall {
+  height: 13px;
+}
+.boneStack,
+.skeletonShape,
+.bonePanel,
+.boneCards > span {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.skeleton,
+.table .skeletonRow {
+  // A quick answer shows no outline at all.
+  animation: hdAppear 0.25s ease-out 0.12s both;
+}
+.table .skeletonRow:hover {
+  background: none;
+}
+.skeleton {
+  padding: 12px 0;
+}
+.boneCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+  > span {
+    padding: 14px;
+    border-left: 1px solid var(--hd-border);
+  }
+  > span:first-child {
+    border-left: 0;
+  }
+}
+.bonePanel {
+  margin-top: 5px;
+  padding: 18px;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+}
+.boneChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4%;
+  height: 130px;
+  margin-top: 8px;
+  i {
+    flex: 1 1 0;
+    max-width: 24px;
+    border-radius: 4px 4px 0 0;
+  }
+}
+.loadingLine {
+  position: relative;
+  display: block;
+  width: 132px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--hd-bone);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    border-radius: 3px;
+    background: var(--hd-marker);
+    animation: hdSlide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+.loadingNote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  color: var(--hd-text-subtle);
+  font-size: 13px;
+}
+/* The empty frame of the app while it starts: same place and height as the header of the shell. */
+.loadingStart {
+  min-height: 320px;
+}
+.loadingHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 64px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--hd-border);
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+}
+/* Reading again while the old rows stay: a line at the top edge, only when it takes a moment. */
+.reading {
+  position: relative;
+  > .loadingLine {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 2px;
+    animation: hdAppear 0.2s linear 0.4s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bone,
+  .boneChart i,
+  .loadingLine::after {
+    animation: none;
+  }
+  .loadingLine::after {
+    width: 100%;
+    opacity: 0.4;
+  }
+}
+
+/* ==== Charts ==== */
+.chartNew { --mark: var(--hd-chart-new); }
+.chartDone { --mark: var(--hd-chart-done); }
+.chartLate { --mark: var(--hd-chart-late); }
+.chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: 14px;
+  color: var(--hd-text-subtle);
+  font-size: 13px;
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  b {
+    color: var(--hd-text);
+    font-variant-numeric: tabular-nums;
+  }
+}
+.chartKey {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--mark);
+}
+.chartPlotArea {
+  position: relative;
+  padding: 6px 0 26px 40px;
+}
+.chartPlot {
+  position: relative;
+  height: 190px;
+}
+.chartScale {
+  position: absolute;
+  top: 6px;
+  bottom: 26px;
+  left: 0;
+  width: 32px;
+  color: var(--hd-text-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  span {
+    position: absolute;
+    right: 0;
+    transform: translateY(50%);
+  }
+}
+.chartLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--hd-border);
+}
+.chartLabels {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 40px;
+  height: 18px;
+  color: var(--hd-text-subtle);
+  font-size: 11px;
+  span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+.chartColumns,
+.chartHits {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+.chartGroup {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+  span {
+    flex: 0 1 16px;
+    min-width: 2px;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: var(--mark);
+  }
+}
+.chartStack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  span {
+    box-sizing: border-box;
+    width: min(24px, 70%);
+    min-height: 2px;
+    // The gap between two parts has the colour of the card.
+    border-top: 2px solid var(--hd-bg);
+    background: var(--mark);
+  }
+  span:last-child {
+    border-top: 0;
+    border-radius: 4px 4px 0 0;
+  }
+}
+.chartHits > span {
+  border-radius: 4px;
+}
+.chartHits .chartHitOn {
+  background: var(--hd-text);
+  opacity: 0.05;
+}
+.chartSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chartArea {
+  fill: var(--mark);
+  opacity: 0.1;
+}
+.chartCurve {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.chartDot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--hd-bg);
+  border-radius: 50%;
+  background: var(--mark);
+  transform: translate(-50%, 50%);
+}
+.chartTip {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+  padding: 9px 11px;
+  border: 1px solid var(--hd-border);
+  border-radius: 8px;
+  background: var(--hd-bg);
+  box-shadow: 0 6px 20px rgb(15 23 42 / 14%);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--hd-text-subtle);
+  }
+  b {
+    margin-left: auto;
+    padding-left: 14px;
+    color: var(--hd-text);
+    font-variant-numeric: tabular-nums;
+  }
+}
+.chartData {
+  margin-top: 12px;
+  font-size: 13px;
+  summary {
+    width: fit-content;
+    color: var(--hd-link);
+    font-weight: 600;
+    cursor: pointer;
+    @include focusRing;
+  }
+  > :last-child {
+    margin-top: 8px;
+  }
+}
+.valueList {
+  th,
+  td,
+  tr:last-child > * {
+    padding: 6px 0;
+    border: 0;
+    font-size: 13px;
+    line-height: 18px;
+    vertical-align: middle;
+  }
+  th {
+    width: 34%;
+    padding-right: 12px;
+  }
+  td {
+    width: 1%;
+  }
+  .valueBar,
+  tr:last-child > .valueBar {
+    width: auto;
+    padding-right: 12px;
+  }
+}
+.valueBar span {
+  display: block;
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  background: var(--hd-chart-new);
+}
+.slaGood { color: var(--hd-success); }
+.slaFair { color: var(--hd-warning); }
+.slaPoor { color: var(--hd-danger); }
+.ringBlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.ring {
+  position: relative;
+  flex: none;
+  width: 132px;
+  height: 132px;
+  svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  circle {
+    fill: none;
+    stroke-width: 3px;
+  }
+}
+.ringTrack {
+  stroke: var(--hd-bone);
+}
+.ringValue {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.ringText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--hd-text-subtle);
+  font-size: 11px;
+  strong {
+    color: var(--hd-text);
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+.ringSide {
+  flex: 1 1 180px;
+}
+
+/* A few choices of which one is on, for example the period of a report. */
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--hd-bg-hover);
+  button {
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--hd-text-subtle);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    &:hover {
+      color: var(--hd-text);
+    }
+    @include focusRing;
+  }
+  button[aria-pressed='true'] {
+    background: var(--hd-bg);
+    color: var(--hd-text);
+    box-shadow: 0 1px 3px rgb(15 23 42 / 16%);
+  }
+}
+
+/* Numbers of a page: always full rows, without an empty place at the end. */
+.cardGrid:not(.cardGridCompact) {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  &:has(> :nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  &:has(> :nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (max-width: 640px) {
+  .cardGrid:not(.cardGridCompact),
+  .cardGrid:not(.cardGridCompact):has(> :nth-child(6)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Values below a row stand on one line. */
+.table .below {
+  padding-bottom: 9px;
+  font-size: 12px;
+  .caption {
+    display: inline;
+    margin-left: 6px;
+  }
+  * {
+    white-space: normal;
+  }
+}
+
+/* One line per column: the header and every value under it start at the same place. So nothing stands before the first word:
+   a state is a coloured word without a frame, the bars of a priority follow it, and an action is a plain link. */
+table td .badge,
+dl dd .badge {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  line-height: 18px;
+  &::before {
+    display: none;
+  }
+}
+.table {
+  .checkCell {
+    // Without the 20 pixels in front of it.
+    width: 16px;
+    min-width: 16px;
+  }
+  .priority {
+    flex-direction: row-reverse;
+  }
+  .rowMenu path {
+    stroke-width: 3px;
+  }
+  // The picture of a button without text stands 8 pixels inside it.
+  td :global(.ms-Button--icon):first-child {
+    margin-left: -8px;
+  }
+  td :global(.ms-Button--default) {
+    min-width: 0;
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    color: var(--hd-link);
+    &:hover {
+      text-decoration: underline;
+    }
+    :global(.ms-Button-label) {
+      margin: 0;
+    }
+  }
+}
+
+/* ==== Mild colours, so that a page of figures and lists is not only white ==== */
+.tintAccent,
+.tintMarker { --tint: var(--hd-marker-bg); --tint-text: var(--hd-marker-text); }
+.tintInfo { --tint: var(--hd-info-bg); --tint-text: var(--hd-info); }
+.tintDanger { --tint: var(--hd-danger-bg); --tint-text: var(--hd-danger); }
+.tintWarning { --tint: var(--hd-warning-bg); --tint-text: var(--hd-warning); }
+.tintSuccess { --tint: var(--hd-success-bg); --tint-text: var(--hd-success); }
+/* Numbers are cards of their own again, each on its colour. */
+.cardGrid {
+  gap: 10px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.cardGrid .card {
+  border: 1px solid var(--hd-border);
+  border-color: color-mix(in srgb, var(--tint-text) 22%, transparent);
+  border-radius: var(--hd-radius);
+  background: var(--tint);
+  box-shadow: none;
+}
+.cardGrid a.card:hover {
+  border-color: var(--tint-text);
+  background: var(--tint);
+}
+.cardGrid .tile {
+  background: var(--hd-bg);
+  color: var(--tint-text);
+}
+/* Tabs of a list: words in one colour, a line under the chosen one. */
+.chips {
+  gap: 0 22px;
+  margin-bottom: 12px;
+  padding: 0;
+  border-bottom: 1px solid var(--hd-border);
+}
+.tabbedHead {
+  border-bottom: 1px solid var(--hd-border);
+}
+.chip {
+  min-height: 36px;
+  margin: 0 0 -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--hd-text-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  &:hover {
+    background: none;
+    color: var(--hd-text);
+  }
+}
+.chipOn,
+.chipOn:hover {
+  border-bottom-color: var(--hd-accent);
+  background: none;
+  color: var(--hd-link);
+}
+.chip .chipCount,
+.chipOn .chipCount {
+  background: var(--hd-bg-hover);
+  color: inherit;
+}
+/* Rows of a list. */
+.table {
+  thead th {
+    background: var(--hd-list-head);
+    color: var(--hd-text);
+  }
+  .evenRow {
+    background: var(--hd-list-even);
+  }
+  .highlightedRow {
+    background: var(--hd-list-late);
+  }
+  .selectedRow {
+    background: var(--hd-bg-selected);
+  }
+}
+/* The way back is a small button. The arrow is drawn, so that a screen reader reads the words only. */
+.back {
+  margin-bottom: 10px;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 0 14px 0 12px;
+    border: 1px solid var(--hd-border);
+    border-radius: 8px;
+    background: var(--hd-bg);
+    color: var(--hd-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border: solid currentColor;
+      border-width: 0 0 2px 2px;
+      transform: translateX(2px) rotate(45deg);
+    }
+    &:hover {
+      border-color: var(--hd-accent);
+      color: var(--hd-link);
+    }
+  }
+}
+
+/* Names and values: every value starts on the same line, as in a table. */
+dl dd .priority {
+  flex-direction: row-reverse;
+}
+
+/* ==== Same lines and same distances everywhere ==== */
+/* A part inside a card must not cut the table that reaches the edges of the card. */
+.page .surface .section,
+.page .section .section {
+  overflow: visible;
+}
+.page .surface .section .tableCard,
+.page .section .section .tableCard {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+/* Text after a table stands below it, not behind it. */
+.surface .tableCard:not(:last-child),
+.section .tableCard:not(:last-child) {
+  margin-bottom: 12px;
+  border-radius: 0;
+}
+/* The last thing in a card ends where its padding starts. */
+.surface > :last-child:not(.tableCard),
+.page .section > :last-child:not(.tableCard) {
+  margin-bottom: 0;
+}
+.tabbedHead {
+  margin-bottom: 14px;
+}
+/* Numbers side by side stand on one line, however many lines their names have. */
+.cardGrid:not(.cardGridCompact) .card {
+  align-items: flex-start;
+}
+.cardGridCompact .cardText {
+  align-items: center;
+}
+.selectField {
+  margin-bottom: 12px;
+  :global(.ms-Dropdown-container) {
+    margin-bottom: 0;
+  }
+}
+.filterBar .selectField {
+  margin-bottom: 0;
+}
+/* Four numbers stay in one row, and two by two where that is too narrow. */
+.cardGrid:not(.cardGridCompact):has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@container (max-width: 760px) {
+  .cardGrid:not(.cardGridCompact):has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==== One slim line above every list. The filters open in the same line, each as small as its value. ==== */
+.toolbarLine {
+  gap: 8px;
+  :global(.ms-TextField-fieldGroup),
+  :global(.ms-Dropdown-title),
+  :global(.ms-Button:not(.ms-Button--icon)) {
+    height: 32px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  :global(.ms-Dropdown-title) {
+    line-height: 30px;
+  }
+  :global(.ms-Dropdown-caretDownWrapper) {
+    height: 32px;
+    line-height: 32px;
+  }
+  :global(.ms-Button:not(.ms-Button--icon)) {
+    min-width: 0;
+    padding: 0 12px;
+  }
+  :global(.ms-TextField-fieldGroup),
+  :global(.ms-Dropdown-title) {
+    border-color: var(--hd-border);
+  }
+  :global(.ms-TextField-field) {
+    font-size: 13px;
+  }
+  :global(.ms-Dropdown-container) {
+    width: auto;
+    min-width: 0;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .fieldLabel {
+    padding: 0;
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .nativeInput {
+    width: 128px;
+    height: 32px;
+    border-color: var(--hd-border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+}
+.toolbarSearch {
+  flex: 0 1 220px;
+  min-width: min(160px, 100%);
+}
+/* Search and buttons keep the first line; the open filters have the next one. */
+.filterPills {
+  order: 9;
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  > * {
+    margin: 0;
+  }
+  :global(.ms-Toggle) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+  :global(.ms-Toggle .ms-Label) {
+    padding: 0;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  // The word beside the switch says the same as its position.
+  :global(.ms-Toggle-stateText) {
+    display: none;
+  }
+}
+.pillName {
+  color: var(--hd-text-subtle);
+}
+
+.tatShort {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tatLate {
+  color: var(--hd-danger);
+  font-weight: 600;
+}
+.tatSoon {
+  color: var(--hd-warning);
+  font-weight: 600;
+}
+
+/* A field in a box that has a frame already, for example the reply. */
+.fieldBare {
+  margin: 0;
+  > .fieldLabel,
+  > .fieldHint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .editor {
+    border: 0;
+    border-radius: 0;
+  }
+  .editorToolbar {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--hd-border);
+    :global(.ms-Button) {
+      width: 30px;
+      height: 28px;
+      font-size: 13px;
+    }
+  }
+  .editorBody {
+    padding: 8px 14px;
+    &:focus-visible {
+      outline: none;
+    }
+  }
+  :global(.ms-Button--action) {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--hd-border);
+    border-radius: 999px;
+    font-size: 13px;
+  }
+}
+
+/* Choices as tiles or as small buttons. */
+.tiles,
+.pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 76px;
+    padding: 10px 8px;
+    border: 1px solid var(--hd-border);
+    border-radius: 12px;
+    background: var(--hd-bg);
+    font-size: 13px;
+    line-height: 17px;
+    font-weight: 500;
+    text-align: center;
+  }
+  i {
+    color: var(--hd-link);
+    font-size: 20px;
+  }
+  label:hover span {
+    border-color: var(--hd-accent);
+  }
+  input:checked + span {
+    border-color: var(--hd-accent);
+    background: var(--hd-bg-selected);
+    box-shadow: inset 0 0 0 1px var(--hd-accent);
+    color: var(--hd-link);
+    font-weight: 600;
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+  input:disabled + span {
+    opacity: 0.6;
+  }
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  span {
+    min-height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+  }
+}
+.tiles[data-invalid='true'] span,
+.pills[data-invalid='true'] span {
+  border-color: var(--hd-danger);
+}
+.dropArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px;
+  border: 1.5px dashed var(--hd-border-strong);
+  border-radius: 12px;
+  background: var(--hd-list-even);
+}
+.dropAreaOver {
+  border-color: var(--hd-accent);
+  background: var(--hd-bg-selected);
+}
+
+/* ==== Parts of a page: one line of tabs, as in the lists ==== */
+.sideSections {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--hd-border);
+  :global(.ms-Pivot) {
+    gap: 0 24px;
+  }
+  :global(.ms-Pivot-link) {
+    height: 38px;
+    margin: 0 0 -1px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--hd-text-subtle);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 36px;
+    &::before {
+      display: none;
+    }
+    &:hover {
+      background: none;
+      color: var(--hd-text);
+    }
+    &[aria-selected='true'] {
+      border-bottom-color: var(--hd-accent);
+      color: var(--hd-link);
+    }
+    // Picture and name on one line.
+    > span,
+    :global(.ms-Pivot-linkContent) {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    span {
+      margin: 0;
+    }
+  }
+  :global(.ms-Pivot-icon) {
+    display: inline-flex;
+    font-size: 15px;
+  }
+}
+.sideEnd {
+  margin-bottom: 6px;
+}
+
+/* ==== A page as high as the window: numbers in one row, charts share the rest ==== */
+.pageFill {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding-bottom: 6px;
+  .sideLayout,
+  .sideLayout > :last-child,
+  .reading {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .reading > *,
+  .sideLayout > :last-child > * {
+    flex: none;
+  }
+  .sideLayout > :last-child > .reading,
+  .reading > .chartGrid {
+    flex: 1 1 auto;
+  }
+  .reading > .loadingLine {
+    display: block;
+  }
+}
+.chartGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(230px, 1fr);
+  gap: 12px;
+  // A long list keeps its full height: one scroll bar for the page is better than one inside a card.
+  &:has(tr:nth-child(10)) {
+    grid-auto-rows: minmax(min-content, 1fr);
+  }
+  > .section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    padding: 12px 16px 12px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  .sectionHeader {
+    margin-bottom: 8px;
+  }
+  .sectionTitle {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .chartLegend {
+    margin-bottom: 8px;
+  }
+  .chart,
+  .chartPlotArea {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .chartPlot {
+    flex: 1 1 90px;
+    height: auto;
+    // More than this would push the names under the axis onto the lines in a low window.
+    min-height: 64px;
+  }
+  .chartData {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .ringBlock {
+    flex-direction: column;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .ring {
+    width: 112px;
+    height: 112px;
+  }
+  .ringSide {
+    flex: none;
+    width: 100%;
+    font-size: 13px;
+    text-align: center;
+  }
+  .valueList {
+    th,
+    td,
+    tr:last-child > * {
+      padding-top: 4px;
+      padding-bottom: 4px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    th {
+      width: 47%;
+    }
+    .valueBar span {
+      height: 8px;
+    }
+  }
+}
+@container (min-width: 620px) {
+  .chartGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    &:has(> :nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+@container (min-width: 1000px) {
+  .chartGrid {
+    &:has(> :nth-child(4)) {
+      grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr));
+    }
+    &:has(> :nth-child(3):last-child) {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+  }
+}
+/* Small numbers above charts. */
+.cardStrip {
+  gap: 8px;
+  .card {
+    padding: 7px 12px;
+    border-radius: 10px;
+  }
+  .cardText {
+    display: block;
+  }
+  .cardValue {
+    font-size: 17px;
+    line-height: 22px;
+  }
+  .cardLabel {
+    font-size: 12px;
+    line-height: 15px;
+  }
+}
+@container (max-width: 1000px) {
+  .cardStrip {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+/* Six numbers stand in one line or in two equal ones. */
+@container (max-width: 1000px) {
+  .cardStrip:has(> :nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 480px) {
+  .cardStrip:has(> :nth-child(6):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* An open table takes the place of its chart: there is no room for both. */
+.section:has(.chartData[open]) .chart {
+  display: none;
+}
+@container (max-width: 1000px) {
+  .chartGrid > .section:has(.chartData[open]) {
+    grid-column: 1 / -1;
+  }
+  .chartGrid:has(> :nth-child(3):last-child):has(.chartData[open]) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .pageFill .reading > .chartGrid:has(.chartData[open]) {
+    flex: none;
+    grid-auto-rows: minmax(230px, auto);
+  }
+}
+
+/* The ring has the calm colours of the charts. */
+.ring {
+  &.slaGood .ringValue { stroke: var(--hd-chart-done); }
+  &.slaFair .ringValue { stroke: #e0a100; }
+  &.slaPoor .ringValue { stroke: var(--hd-chart-late); }
+}
+/* The charts take what is left, whatever they hold. */
+.pageFill .reading > .chartGrid {
+  flex: 1 1 230px;
+  min-height: 230px;
+  // A long list is never cut: it would lie under the text below the cards.
+  &:has(tr:nth-child(10)) {
+    flex: 1 0 auto;
+    min-height: auto;
+  }
+}
+@container (max-width: 1000px) {
+  .pageFill .reading > .chartGrid:has(> :nth-child(4)) {
+    flex-basis: 512px;
+    min-height: 512px;
+  }
+}
+@container (max-width: 620px) {
+  .pageFill .reading > .chartGrid,
+  .pageFill .reading > .chartGrid:has(> :nth-child(4)) {
+    flex: none;
+  }
+}
+
+/* ==== Settings as cards ==== */
+.itemCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.itemCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--hd-border);
+  border-radius: 12px;
+  background: var(--hd-bg);
+  &:hover {
+    border-color: var(--hd-marker-border);
+    box-shadow: 0 4px 14px rgb(15 23 42 / 7%);
+  }
+}
+.itemCardOn {
+  border-color: var(--hd-accent);
+}
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  > :nth-child(2) {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  strong {
+    display: block;
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: 600;
+  }
+  .badge {
+    padding: 0;
+    background: none;
+    font-size: 12px;
+  }
+  .rowMenu {
+    width: 30px;
+    height: 30px;
+  }
+}
+.itemText {
+  flex: 1 1 auto;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 17px;
+  overflow-wrap: anywhere;
+}
+.itemTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  span {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--hd-bg-hover);
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+.itemFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hd-border);
+  font-size: 12px;
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--hd-link);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
+    @include focusRing;
+  }
+}
+/* The last line of every card stands at its end. */
+.itemFoot {
+  margin-top: auto;
+}
+@container (max-width: 1000px) {
+  .cardStrip:has(> :nth-child(8)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  // Two rows of charts: the ring stands beside its figures.
+  .chartGrid:has(> :nth-child(4)) .ringBlock {
+    flex-direction: row;
+    gap: 18px;
+  }
+  .chartGrid:has(> :nth-child(4)) .ring {
+    width: 100px;
+    height: 100px;
+  }
+  .chartGrid:has(> :nth-child(4)) .ringSide {
+    flex: 1 1 0;
+    width: auto;
+    text-align: left;
+  }
+}
+@container (max-width: 640px) {
+  .cardStrip:has(> :nth-child(8)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The assistant blinks now and then. */
+@keyframes hdBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+.robot,
+.robotHead {
+  display: block;
+  flex: none;
+  user-select: none;
+}
+.robot {
+  position: relative;
+  text-align: left;
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  > img,
+  > div {
+    filter: drop-shadow(0 6px 8px rgb(49 46 129 / 14%));
+    animation: hdFloat 5s ease-in-out infinite;
+  }
+}
+/* The head lies over the body, cut from a sheet of 9 x 3 directions. */
+.robotLook {
+  position: absolute;
+  top: -1%;
+  left: 11.6%;
+  width: 71.7%;
+  height: 71.7%;
+  background-size: 900% 300%;
+}
+.robot > .robotArm {
+  transform-origin: 65.4% 67.8%;
+}
+.robot > .robotWave {
+  animation: hdWave 0.55s ease-in-out 4 alternate;
+}
+@keyframes hdWave {
+  from { rotate: 0deg; }
+  to { rotate: -16deg; }
+}
+.robotSays {
+  position: absolute;
+  bottom: 82%;
+  left: 84%;
+  z-index: 1;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 200px;
+  padding: 7px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--hd-bg);
+  box-shadow: 0 0 0 1px var(--hd-border), 0 8px 20px rgb(15 23 42 / 14%);
+  color: var(--hd-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-align: left;
+  pointer-events: none;
+  transform-origin: 0 100%;
+  animation: hdSay 0.25s ease-out;
+}
+@keyframes hdSay {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@container (max-width: 480px) {
+  .robotSays {
+    max-width: 128px;
+  }
+}
+.bannerTall .robotSays {
+  max-width: 128px;
+}
+@keyframes hdFloat {
+  50% {
+    translate: 0 -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot > img {
+    animation: none;
+  }
+}
+
+/* The way back and the buttons of the page share the first line. */
+.back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+  .commands :global(.ms-Button) {
+    height: 34px;
+    font-size: 13px;
+  }
+}
+/* Next to the tools of the editor, for example the kind of the message. */
+.editorHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  border-bottom: 1px solid var(--hd-border);
+  .editorToolbar {
+    border-bottom: 0;
+  }
+}
+
+/* ==== Pages for site owners: a sign before the title, and one before every part ==== */
+.pageHeaderMarked {
+  align-items: center;
+  padding: 14px 18px;
+  border: 1px solid var(--hd-marker-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--hd-accent) 16%, transparent), transparent 46%),
+    linear-gradient(100deg, var(--hd-marker-bg), var(--hd-bg) 75%);
+  > :first-child {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding-left: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pageTitle {
+    font-size: 21px;
+    line-height: 27px;
+  }
+}
+.pageMark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  box-shadow: 0 8px 18px rgb(79 70 229 / 30%);
+  color: #ffffff;
+  font-size: 22px;
+  transform: translateY(-50%);
+}
+.sectionMarked {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding-left: 46px;
+  > :first-child {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 16px;
+    transform: translateY(-50%);
+  }
+}
+/* One state in large. */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+}
+.bannerPicture {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+}
+.bannerText {
+  flex: 1 1 260px;
+  min-width: 0;
+  > * {
+    display: block;
+  }
+  > strong {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+  }
+}
+.bannerChips {
+  margin-top: 8px;
+  > span {
+    display: inline-block;
+    margin: 0 6px 4px 0;
+    padding: 2px 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+.bannerBrand {
+  background: linear-gradient(115deg, var(--hd-accent), color-mix(in srgb, var(--hd-accent) 55%, #7c3aed));
+  color: var(--hd-accent-text);
+}
+.bannerSuccess {
+  border-color: color-mix(in srgb, var(--hd-success) 25%, transparent);
+  background: var(--hd-success-bg);
+  .bannerPicture { background: var(--hd-success); color: var(--hd-bg); }
+}
+.bannerWarning {
+  border-color: color-mix(in srgb, var(--hd-warning) 25%, transparent);
+  background: var(--hd-warning-bg);
+  .bannerPicture { background: var(--hd-warning); color: var(--hd-bg); }
+}
+.bannerDanger {
+  border-color: color-mix(in srgb, var(--hd-danger) 25%, transparent);
+  background: var(--hd-danger-bg);
+  .bannerPicture { background: var(--hd-danger); color: var(--hd-bg); }
+}
+/* Names and values with a picture. */
+.factCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 10px;
+  margin: 0;
+  > div {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 60px;
+    padding: 10px 14px 10px 60px;
+    border: 1px solid var(--hd-border);
+    border-radius: 12px;
+  }
+  dt {
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    line-height: 17px;
+    > :first-child {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      font-size: 17px;
+    }
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+.factWide {
+  grid-column: span 2;
+}
+@container (max-width: 600px) {
+  .factWide {
+    grid-column: auto;
+  }
+}
+/* Choices that need a sentence. */
+.tiles.choices {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  span {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 14px;
+    text-align: left;
+  }
+  b {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  small {
+    display: block;
+    margin-top: 3px;
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 400;
+  }
+}
+/* What happened: a picture, the action with its change, and who did it. */
+.activity {
+  h2 {
+    margin: 16px 0 8px;
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 600;
+    &:first-child {
+      margin-top: 4px;
+    }
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 186px;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 0;
+    > :first-child {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 15px;
+    }
+    // The line from one picture to the next.
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: calc(50% + 19px);
+      left: 16px;
+      width: 2px;
+      height: calc(100% - 38px);
+      background: var(--hd-border);
+    }
+  }
+}
+.activityText {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
+  > span {
+    display: block;
+  }
+  strong {
+    font-weight: 600;
+  }
+}
+.activitySubject {
+  margin-left: 8px;
+  color: var(--hd-text-subtle);
+}
+.activityText > .activityChange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 3px;
+  > span:not([class]) {
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--hd-bg-hover);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  > span:last-child {
+    background: var(--hd-marker-bg);
+    color: var(--hd-marker-text);
+  }
+  i {
+    color: var(--hd-text-subtle);
+    font-style: normal;
+  }
+}
+.activityWho {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 17px;
+}
+@container (max-width: 560px) {
+  .activity li {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .activityWho {
+    grid-column: 2;
+  }
+}
+
+/* The banner as a card of its own beside other cards. */
+.bannerTall {
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  margin-bottom: 0;
+  padding: 20px 16px;
+  text-align: center;
+  .bannerPicture {
+    width: 72px;
+    height: 72px;
+    font-size: 36px;
+  }
+  &.bannerBrand .bannerPicture {
+    width: auto;
+    height: auto;
+  }
+  .bannerText {
+    flex: none;
+    max-width: 100%;
+  }
+  .bannerChips > span {
+    margin: 0 3px 4px;
+  }
+}
+/* A setting as a row: what it is on the left, the control on the right. */
+.fieldRow {
+  display: grid;
+  grid-template-columns: minmax(160px, 5fr) minmax(0, 7fr);
+  gap: 2px 28px;
+  align-content: start;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--hd-border);
+  &:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+  > * {
+    grid-column: 1;
+  }
+  > .fieldLabel {
+    padding-bottom: 0;
+  }
+  > .fieldHint {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+  }
+  > .fieldControl {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-self: center;
+    min-width: 0;
+  }
+  > .fieldError {
+    grid-column: 2;
+  }
+}
+@container (max-width: 620px) {
+  .fieldRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    > .fieldControl,
+    > .fieldError {
+      grid-row: auto;
+      grid-column: 1;
+    }
+  }
+}
+
+/* Tables on a phone: the name of the row and one value share the whole width, so nothing has to scroll sideways. */
+@container (max-width: 480px) {
+  .table {
+    th,
+    td {
+      padding-right: 8px;
+      padding-left: 8px;
+    }
+    th:first-child,
+    td:first-child {
+      padding-left: 14px;
+    }
+    th:last-child,
+    td:last-child {
+      padding-right: 14px;
+    }
+    thead th {
+      white-space: normal;
+    }
+    tbody th {
+      min-width: 0;
+    }
+    tbody td {
+      overflow-wrap: anywhere;
+    }
+  }
+}

@@ -1,0 +1,134 @@
+/* Colours and spacing come from the variables in src/components/theme.ts. */
+@mixin focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--hd-text);
+    outline-offset: 2px;
+  }
+}
+
+.count {
+  margin: 0 0 var(--hd-space-s);
+  color: var(--hd-text-subtle);
+}
+.list {
+  margin: 0 -20px -20px;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  padding: 14px 20px;
+  border-top: 1px solid var(--hd-border);
+  a {
+    color: var(--hd-text);
+    text-decoration: none;
+    &:hover {
+      color: var(--hd-link);
+      text-decoration: underline;
+    }
+    @include focusRing;
+  }
+}
+.itemTitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.summary {
+  display: -webkit-box;
+  max-width: 90ch;
+  margin: 2px 0 4px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-xs) var(--hd-space-m);
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+}
+.paging {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-s);
+  margin: 20px -20px 0;
+  padding: 12px 20px 0;
+  border-top: 1px solid var(--hd-border);
+}
+
+.article {
+  max-width: 860px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  gap: var(--hd-space-s) var(--hd-space-m);
+  margin: 0 0 var(--hd-space-m);
+  dt {
+    color: var(--hd-text-subtle);
+    font-size: 13px;
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+.body {
+  margin-bottom: var(--hd-space-l);
+}
+.files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: var(--hd-space-xs) 0;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: var(--hd-link);
+    @include focusRing;
+  }
+}
+.neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--hd-space-s) var(--hd-space-l);
+  margin-bottom: var(--hd-space-l);
+  a {
+    color: var(--hd-link);
+    overflow-wrap: anywhere;
+    @include focusRing;
+  }
+}
+.help {
+  a {
+    color: var(--hd-link);
+    @include focusRing;
+  }
+}
+
+/* Two articles in a row where there is room. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.item {
+  padding: 16px;
+  border: 1px solid var(--hd-border);
+  border-radius: 10px;
+  &:hover {
+    border-color: var(--hd-link);
+  }
+}
+.itemTitle {
+  font-size: 15px;
+}

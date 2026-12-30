@@ -1,0 +1,248 @@
+.hint {
+  max-width: 80ch;
+  margin: 0 0 var(--hd-space-m);
+  color: var(--hd-text-subtle);
+}
+.list {
+  max-width: 80ch;
+  margin: 0 0 var(--hd-space-m);
+  padding-left: 20px;
+  li {
+    margin-bottom: var(--hd-space-xs);
+    overflow-wrap: anywhere;
+  }
+}
+.details {
+  max-width: 80ch;
+  margin-bottom: var(--hd-space-m);
+  summary {
+    padding: var(--hd-space-xs) 0;
+    font-weight: 600;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid var(--hd-text);
+      outline-offset: 2px;
+    }
+  }
+}
+.subtle {
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.link {
+  color: var(--hd-link);
+}
+.facts {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) minmax(0, 1fr);
+  gap: var(--hd-space-xs) var(--hd-space-m);
+  margin: 0;
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+/* The first screen of a new site: one card in the middle. */
+.welcome {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 420px;
+  padding: 24px 16px;
+  background: linear-gradient(160deg, var(--hd-page) 20%, var(--hd-marker-bg));
+}
+.welcomeCard {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  padding: 56px 24px;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+  box-shadow: var(--hd-shadow);
+  text-align: center;
+  h1 {
+    margin: 12px 0 8px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin: 0 0 20px;
+    color: var(--hd-text-subtle);
+  }
+}
+.welcomeIcon {
+  color: var(--hd-text-subtle);
+  font-size: 32px;
+}
+/* Parts of the setup window. */
+.card {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hd-border);
+  border-radius: 10px;
+  background: var(--hd-bg);
+  h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 10px;
+  }
+}
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 0 16px;
+}
+.fixed {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+.fixedLabel {
+  padding: 5px 0;
+  font-weight: 600;
+}
+.fixedValue {
+  box-sizing: border-box;
+  min-height: 36px;
+  margin-bottom: 4px;
+  padding: 7px 12px;
+  border: 1px solid var(--hd-border);
+  border-radius: 8px;
+  background: var(--hd-bg-subtle);
+}
+.plan {
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: 9px 16px;
+    border-top: 1px solid var(--hd-border);
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  thead th {
+    border-top: 0;
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  tbody th {
+    width: 38%;
+    font-weight: 600;
+    .subtle {
+      display: block;
+      font-weight: 400;
+    }
+  }
+  td {
+    color: var(--hd-text-subtle);
+    font-size: 13px;
+  }
+  td:last-child,
+  thead th:last-child {
+    width: 110px;
+  }
+}
+.plan .planGroup th {
+  background: var(--hd-bg-subtle);
+  font-size: 13px;
+  font-weight: 700;
+}
+.planNote {
+  margin: 12px 0 0;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+@container (max-width: 480px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 520px) {
+  .plan td:nth-child(2),
+  .plan thead th:nth-child(2) {
+    display: none;
+  }
+}
+
+/* What is different, one row each. */
+.findings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--hd-border);
+    overflow-wrap: anywhere;
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+}
+
+/* The result in large beside the parts it is made of. */
+.health {
+  display: grid;
+  gap: 12px;
+}
+@container (min-width: 720px) {
+  .health {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+}
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--hd-border);
+    border-radius: 12px;
+  }
+  li > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+}
+.health + .findings {
+  margin-top: 12px;
+}

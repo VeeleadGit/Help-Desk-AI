@@ -1,0 +1,19 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "HELPDESK_TENANT_ID": "00000000-0000-0000-0000-000000000000",
+    "HELPDESK_API_APP_ID": "00000000-0000-0000-0000-000000000000",
+    "HELPDESK_SHAREPOINT_ORIGIN": "https://contoso.sharepoint.com",
+    "HELPDESK_IDENTITY_CLIENT_ID": "00000000-0000-0000-0000-000000000000",
+    "HELPDESK_ALLOWED_CLIENT_IDS": "08e18876-6177-487e-b8b5-cf950c1e598c",
+    "HELPDESK_ADMIN_OBJECT_IDS": "00000000-0000-0000-0000-000000000000",
+    "HELPDESK_OPENAI_ENDPOINT": "https://example.openai.azure.com",
+    "HELPDESK_OPENAI_RESOURCE_ID": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.CognitiveServices/accounts/example",
+    "HELPDESK_CHAT_DEPLOYMENT": "chat",
+    "HELPDESK_TABLE_ENDPOINT": "https://example.table.core.windows.net",
+    "HELPDESK_MONTHLY_QUESTION_CEILING": "1000",
+    "HELPDESK_DAILY_QUESTIONS_PER_USER": "30"
+  }
+}

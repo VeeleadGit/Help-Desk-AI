@@ -1,0 +1,10 @@
+src/
+test/
+scripts/
+node_modules/
+coverage/
+out/
+*.ts
+tsconfig.json
+vitest.config.mts
+local.settings*.json

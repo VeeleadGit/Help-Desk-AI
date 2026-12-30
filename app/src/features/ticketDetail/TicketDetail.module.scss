@@ -1,0 +1,923 @@
+@mixin card {
+  box-sizing: border-box;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+  box-shadow: var(--hd-shadow);
+}
+@mixin focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(290px, 3fr);
+  gap: 12px;
+  align-items: start;
+}
+.side {
+  // First in the page for the reading and tab order; beside the conversation where there is room.
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.main {
+  @include card;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  padding-top: var(--hd-space-s);
+  > [role='tabpanel'] {
+    padding-top: var(--hd-space-m);
+  }
+}
+.facts {
+  @include card;
+  dl {
+    margin: 0;
+  }
+}
+.recent {
+  @include card;
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0 0 12px 16px;
+    border-left: 2px solid var(--hd-border);
+    font-size: 13px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+}
+.recentHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hd-space-s);
+}
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hd-link);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+  @include focusRing;
+}
+.factsTitle {
+  margin: 0 0 var(--hd-space-s);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.fact {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--hd-space-s);
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 18px;
+  dt {
+    color: var(--hd-text-subtle);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    // Long badges such as "Overdue, 13 h 10 min overdue" wrap on narrow screens.
+    span {
+      white-space: normal;
+    }
+  }
+}
+.description,
+.resolution,
+.assistant {
+  margin: 0 -20px;
+  padding: 0 20px 16px;
+  border-bottom: 1px solid var(--hd-border);
+}
+.assistant {
+  padding-top: 12px;
+}
+.resolution {
+  padding-top: 16px;
+  background: var(--hd-success-bg);
+}
+.assistant summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.plainText {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.meta {
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  font-weight: 400;
+}
+.foreignHint {
+  margin: var(--hd-space-xs) 0;
+  color: var(--hd-danger);
+}
+.files,
+.changes {
+  margin: var(--hd-space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fileLink {
+  color: var(--hd-link);
+  overflow-wrap: anywhere;
+}
+.upload {
+  margin-top: var(--hd-space-m);
+}
+.replyBox {
+  margin: 0 -20px -20px;
+  padding: 16px 20px 20px;
+  border-radius: 0 0 var(--hd-radius) var(--hd-radius);
+}
+.selectedTickets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hd-space-s);
+    padding: var(--hd-space-xs) 0;
+    border-bottom: 1px solid var(--hd-border);
+    overflow-wrap: anywhere;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: var(--hd-space-s);
+  }
+}
+.searchResults {
+  margin: 0 0 var(--hd-space-m);
+  padding: 0;
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hd-space-s);
+    border-bottom: 1px solid var(--hd-border);
+    overflow-wrap: anywhere;
+  }
+}
+.group {
+  margin: var(--hd-space-m) 0;
+  padding: 0;
+  border: 0;
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+}
+
+.factsToggle {
+  display: none;
+  margin-top: var(--hd-space-s);
+}
+
+/* The width of the web part decides, not the window: it can sit in a narrow column. */
+@container (max-width: 800px) {
+  .layout {
+    display: block;
+  }
+  .side {
+    margin-bottom: 12px;
+  }
+  .recent,
+  .foldedFact {
+    display: none;
+  }
+  .factsToggle {
+    display: block;
+  }
+}
+
+
+/* Ownership and SLA beside the conversation. */
+.trail {
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: var(--hd-bg);
+}
+.trailFigures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0 0 12px;
+  dt {
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+  }
+  dd {
+    margin: 0;
+  }
+}
+.trailReason {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--hd-danger-bg);
+  font-size: 13px;
+}
+.trailSteps {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  li {
+    position: relative;
+    padding: 0 0 12px 20px;
+    border-left: 2px solid var(--hd-border);
+    margin-left: 5px;
+    &::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--hd-accent);
+    }
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+  strong {
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+.trailSteps .trailNext::before {
+  border: 2px solid var(--hd-border-strong);
+  box-sizing: border-box;
+  background: var(--hd-bg);
+}
+
+/* ==== One left edge for everything on the ticket page ==== */
+.main {
+  padding: 0 20px 20px;
+  :global(.ms-Pivot) {
+    gap: 0 24px;
+    margin: 0 -20px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--hd-border);
+  }
+  :global(.ms-Pivot-link) {
+    margin: 0;
+    padding: 0;
+    &::before {
+      right: 0;
+      left: 0;
+    }
+  }
+}
+.factsTitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+.description,
+.resolution {
+  > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  > .factsTitle {
+    margin-bottom: 6px;
+  }
+}
+.side > * {
+  margin: 0;
+}
+.trail,
+.facts {
+  padding: 14px 20px;
+}
+.trail .recentHeader,
+.facts > .factsTitle {
+  align-items: center;
+  margin: 0 -20px 8px;
+  padding: 0 20px 10px;
+  border-bottom: 1px solid var(--hd-border);
+}
+.trailFigures {
+  display: block;
+  dt,
+  dd {
+    font-size: 13px;
+  }
+}
+@container (max-width: 640px) {
+}
+
+.fact {
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: start;
+}
+.description p {
+  margin: 4px 0;
+}
+.description {
+  padding: 14px 20px;
+}
+.main > [role='tabpanel'] {
+  padding-top: 0;
+}
+.main > [role='tabpanel']:not(:global(#hd-panel-conversation)) {
+  padding-top: 16px;
+}
+.main :global(.ms-Pivot-link) {
+  border: 0;
+}
+
+/* ==== The conversation as a chat ==== */
+.chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  max-height: min(520px, 62vh);
+  min-height: 180px;
+  margin: 0 -20px;
+  padding: 14px 20px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  @include focusRing;
+}
+.chatDay,
+.chatEvent {
+  align-self: center;
+  max-width: 90%;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  // Each paragraph on its own line. The text after it, such as a resolution typed as one plain line, then starts on the next one.
+  p {
+    display: block;
+    margin: 0;
+  }
+  > div {
+    display: inline;
+  }
+}
+.chatDay span,
+.chatEvent {
+  padding: 2px 12px;
+  border-radius: 12px;
+  background: var(--hd-bg-hover);
+}
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(78%, 640px);
+}
+// The portrait stands beside the box, not beside the line under it.
+.message:has(.messageFoot) > :first-child {
+  margin-bottom: 26px;
+}
+.messageOwn {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+.messageBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.messageOwn .messageBody {
+  align-items: flex-end;
+}
+.messageHead {
+  margin: 0 6px 3px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.bubble {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 9px 14px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--hd-bg-hover);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  p {
+    margin: 0;
+  }
+  p + p {
+    margin-top: 6px;
+  }
+}
+.messageOwn .bubble {
+  border-radius: 18px 18px 4px 18px;
+  background: var(--hd-marker-bg);
+}
+.messageNote .bubble {
+  border: 1px dashed var(--hd-warning);
+  background: var(--hd-warning-bg);
+}
+.bubbleTitle {
+  margin-bottom: 2px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+.messageFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 24px;
+  margin: 2px 6px 0;
+}
+.messageActions {
+  display: inline-flex;
+  // Quiet until the message is used.
+  opacity: 0.55;
+  :global(.ms-Button) {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+}
+.message:hover .messageActions,
+.messageActions:focus-within {
+  opacity: 1;
+}
+
+/* ==== Writing: one box with everything in its last line ==== */
+.replyBox {
+  margin: 0 -20px -20px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--hd-border);
+  border-radius: 0 0 var(--hd-radius) var(--hd-radius);
+  background: var(--hd-list-even);
+}
+.composer {
+  overflow: clip;
+  border: 1px solid var(--hd-border);
+  border-radius: 16px;
+  background: var(--hd-bg);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+  &:focus-within {
+    border-color: var(--hd-accent);
+  }
+}
+.note .composer {
+  border-color: var(--hd-warning);
+}
+.composerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+.composerSend {
+  margin-left: auto;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--hd-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--hd-text-subtle);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  &:hover {
+    border-color: var(--hd-accent);
+    color: var(--hd-text);
+  }
+  &[aria-pressed='true'] {
+    border-color: var(--hd-warning);
+    background: var(--hd-warning-bg);
+    color: var(--hd-warning);
+  }
+  @include focusRing;
+}
+
+/* ==== Details: the people first, then short facts in two columns ==== */
+.people {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  > :first-child {
+    flex: none;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+  }
+  > i {
+    border: 1px dashed var(--hd-border-strong);
+    border-radius: 50%;
+  }
+  > div {
+    min-width: 0;
+  }
+  > div > * {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  strong {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+  .meta {
+    line-height: 16px;
+  }
+}
+.factGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hd-border);
+  .fact {
+    display: block;
+    padding: 0;
+    dt {
+      margin-bottom: 1px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    dd {
+      font-weight: 500;
+    }
+  }
+}
+
+/* ==== History: one line for each change ==== */
+.history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  // The line from one picture to the next.
+  li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: 2px;
+    left: 13px;
+    width: 2px;
+    background: var(--hd-border);
+  }
+}
+.historyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--hd-marker-bg);
+  color: var(--hd-link);
+  font-size: 13px;
+}
+.historyText,
+.historyWho {
+  font-size: 13px;
+  line-height: 18px;
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+}
+.historyWho {
+  text-align: right;
+  .meta {
+    display: block;
+  }
+}
+.historyChange {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 3px;
+  > span:not([class]) {
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--hd-bg-hover);
+    font-size: 12px;
+  }
+  > span:last-child {
+    background: var(--hd-marker-bg);
+    color: var(--hd-marker-text);
+  }
+  i {
+    color: var(--hd-text-subtle);
+    font-style: normal;
+  }
+}
+@container (max-width: 640px) {
+  .message {
+    max-width: 94%;
+  }
+  .history li {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .historyWho {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* ==== Where the ticket stands: steps as arrows, the current one filled ==== */
+.stages {
+  display: flex;
+  flex: none;
+  gap: 3px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px 0 18px;
+    background: var(--hd-list-head);
+    color: var(--hd-text-subtle);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%, 11px 50%);
+    &:first-child {
+      padding-left: 8px;
+      border-radius: 9px 0 0 9px;
+      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%);
+    }
+    &:last-child {
+      border-radius: 0 9px 9px 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%);
+    }
+  }
+}
+.stages .stageDone {
+  background: color-mix(in srgb, var(--hd-chart-done) 18%, var(--hd-bg));
+  color: var(--hd-success);
+}
+.stages .stageNow {
+  background: linear-gradient(90deg, #4f46e5, #6d4aee);
+  color: #ffffff;
+}
+@media (forced-colors: active) {
+  .stages .stageNow {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* ==== The page is as high as the window: only the messages scroll, the reply is always in view ==== */
+.frame {
+  display: flex;
+  flex-direction: column;
+  > section {
+    padding-top: 12px;
+  }
+  // Title and origin on one line, so that the conversation gets the height.
+  header > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 14px;
+  }
+}
+.tabLine {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--hd-border);
+  :global(.ms-Pivot) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  > [role='group'] {
+    padding: 2px;
+    button {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+}
+.chatFrame {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+@container (min-width: 801px) {
+  .layout {
+    flex: 1 1 auto;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 0;
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 0;
+    > [role='tabpanel']:not([hidden]) {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      min-height: clamp(340px, 48vh, 460px);
+      margin: 0 -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+  // As high as the messages at least, so that the reply box never covers them in a low window.
+  .chatFrame {
+    min-height: 120px;
+  }
+  .chat {
+    flex: 1 1 0;
+    min-height: 120px;
+    max-height: none;
+  }
+  .replyBox {
+    margin-bottom: 0;
+  }
+  // As high as the conversation, with a scroll of its own.
+  .side {
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    > * {
+      flex: none;
+    }
+  }
+}
+/* The kind of the message, in the head of the box. */
+.modeTabs {
+  display: flex;
+  gap: 18px;
+  padding-left: 16px;
+  button {
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--hd-text-subtle);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+      color: var(--hd-text);
+    }
+    &[aria-pressed='true'] {
+      border-bottom-color: var(--hd-accent);
+      color: var(--hd-link);
+    }
+    @include focusRing;
+  }
+}
+.composerSend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.trail .people {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hd-border);
+}
+@container (max-width: 640px) {
+  .stages li {
+    padding: 0 6px 0 12px;
+    font-size: 11px;
+    i {
+      display: none;
+    }
+  }
+  .composerSend .meta {
+    display: none;
+  }
+}
+
+@container (min-width: 801px) {
+  .replyBox {
+    padding: 8px 16px 10px;
+  }
+  .composerBar {
+    padding: 6px 10px;
+  }
+  .chat {
+    padding: 10px 20px 12px;
+    gap: 10px;
+  }
+}
+
+/* Less room: the marks show their picture, the name is in the tooltip. */
+@container (max-width: 1000px) {
+  .toggle {
+    padding: 0 10px;
+  }
+  .toggleText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+/* On a phone every step gets the room that its word needs. */
+@container (max-width: 480px) {
+  .stages li {
+    flex: 1 1 auto;
+    padding: 0 7px 0 14px;
+    font-size: 11px;
+    &:first-child {
+      padding-left: 6px;
+    }
+    &:last-child {
+      padding-right: 4px;
+    }
+  }
+}

@@ -1,0 +1,424 @@
+@mixin focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.conversation {
+  color: var(--hd-text);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-s);
+  min-height: 32px;
+  margin-bottom: var(--hd-space-s);
+}
+.spacer {
+  flex: 1 1 auto;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hd-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  @include focusRing;
+}
+.turns {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  border-radius: var(--hd-radius);
+
+  // It takes the focus after an answer, so that a screen reader reads on from here. It is no control itself.
+  &:focus {
+    outline: none;
+  }
+}
+.turn {
+  margin-bottom: var(--hd-space-l);
+}
+/* A chat: the person writes on the right, the assistant answers on the left. */
+.userQuestion {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(80%, 640px);
+  margin: 0 0 var(--hd-space-m) auto;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
+  overflow-wrap: anywhere;
+  background: var(--hd-bg-selected);
+  color: var(--hd-text);
+  white-space: pre-wrap;
+}
+.fromAssistant {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(94%, 760px);
+}
+.avatar {
+  flex: none;
+  line-height: 0;
+}
+.said {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reply {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--hd-border);
+  border-radius: 4px 16px 16px 16px;
+  margin-bottom: var(--hd-space-s);
+  > p:first-child {
+    margin-top: 0;
+  }
+  > p:last-child {
+    margin-bottom: 0;
+  }
+}
+.aiLine,
+.based,
+.meta {
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+}
+.aiLine {
+  margin: 0;
+}
+.answer {
+  pre {
+    overflow-x: auto;
+    padding: var(--hd-space-s);
+    background: var(--hd-bg-subtle);
+    @include focusRing;
+  }
+  code {
+    padding: 0 2px;
+    background: var(--hd-bg-subtle);
+  }
+  p {
+    white-space: pre-line;
+  }
+}
+.mark {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--hd-link);
+  font: inherit;
+  cursor: pointer;
+  @include focusRing;
+}
+.smallTitle {
+  margin: var(--hd-space-s) 0 var(--hd-space-xs);
+  font-size: 14px;
+  font-weight: 600;
+}
+.sources {
+  margin: 0;
+  padding-left: 20px;
+}
+.source {
+  margin-bottom: var(--hd-space-xs);
+  a {
+    color: var(--hd-link);
+    @include focusRing;
+  }
+}
+.suggestions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.suggestion {
+  width: 100%;
+  margin-bottom: var(--hd-space-xs);
+  padding: var(--hd-space-s);
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius-s);
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  @include focusRing;
+  &:hover {
+    background: var(--hd-bg-hover);
+  }
+}
+.notice {
+  margin-bottom: var(--hd-space-m);
+  padding: var(--hd-space-s) var(--hd-space-m) var(--hd-space-m);
+  border: 1px solid var(--hd-border-strong);
+  border-radius: var(--hd-radius);
+  h2 {
+    margin: var(--hd-space-s) 0;
+    font-size: 16px;
+    // Focused by the app for screen readers only; it is not a control.
+    outline: none;
+  }
+  ul {
+    margin: 0 0 var(--hd-space-m);
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: var(--hd-space-xs);
+  }
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-s);
+}
+.feedback {
+  margin-top: var(--hd-space-m);
+  .buttons {
+    margin-bottom: var(--hd-space-s);
+  }
+}
+.working {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-s);
+  margin-bottom: var(--hd-space-s);
+}
+.pause {
+  margin-top: var(--hd-space-m);
+  padding-top: var(--hd-space-s);
+  border-top: 1px solid var(--hd-border);
+}
+.footer {
+  color: var(--hd-text);
+}
+/* Files, text and buttons are one field, as in a chat. */
+.box {
+  border: 1px solid var(--hd-border-strong);
+  border-radius: 14px;
+  background: var(--hd-bg);
+  &:focus-within {
+    border-color: var(--hd-accent);
+    box-shadow: 0 0 0 1px var(--hd-accent);
+  }
+  > .files {
+    padding: 10px 12px 0;
+  }
+}
+.boxOver {
+  border-style: dashed;
+  border-color: var(--hd-accent);
+  background: var(--hd-bg-selected);
+}
+/* How to send, inside the box and beside the buttons; below them where the box is narrow. */
+.keys {
+  flex: 1 1 180px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 8px;
+}
+.attach {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  .userQuestion & {
+    margin-top: 8px;
+  }
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: min(240px, 100%);
+  height: 44px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--hd-border);
+  border-radius: 10px;
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  font-size: 12px;
+  img,
+  > i {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--hd-marker-bg);
+    color: var(--hd-link);
+    font-size: 16px;
+    object-fit: cover;
+  }
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--hd-text-subtle);
+    font-size: 11px;
+    cursor: pointer;
+    @include focusRing;
+    &:hover {
+      background: var(--hd-bg-hover);
+      color: var(--hd-text);
+    }
+  }
+}
+.reading {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--hd-bg-subtle);
+  > i {
+    flex: none;
+    margin-top: 2px;
+    color: var(--hd-link);
+    font-size: 16px;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  p {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+}
+.input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  max-height: 200px;
+  padding: 10px 14px 4px;
+  border: 0;
+  border-radius: 14px;
+  outline: none;
+  background: transparent;
+  color: var(--hd-text);
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+  // The browser's own grey has a contrast of 3.6:1 on dark backgrounds.
+  &::placeholder {
+    color: var(--hd-text-subtle);
+    opacity: 1;
+  }
+}
+
+/* On the start page: the answers are cards, and the box stands on the orange band. */
+.page {
+  .reply {
+    padding: 12px 16px 14px;
+    background: var(--hd-bg);
+    box-shadow: var(--hd-shadow);
+  }
+  .notice {
+    border-color: var(--hd-border);
+    background: var(--hd-bg);
+  }
+  form {
+    max-width: 860px;
+  }
+  .input {
+    padding: 14px 16px 4px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+@keyframes hdDot {
+  0%, 60%, 100% { opacity: 0.3; transform: none; }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--hd-marker);
+    animation: hdDot 1.2s ease-in-out infinite;
+  }
+  i:nth-child(2) { animation-delay: 0.15s; }
+  i:nth-child(3) { animation-delay: 0.3s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dots i { animation: none; }
+}
+
+/* Under the box of the start page. */
+.pageFoot {
+  margin-top: 8px;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 18px;
+}
+.pageFoot + .notice {
+  margin-top: 12px;
+}
+.page .toolbar:not(:has(button)) {
+  display: none;
+}
+// The same words stand in the box; screen readers get them from the field. Near the limit the field shows the characters that are left.
+.box:not(.boxCount) ~ [id$='-hint'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

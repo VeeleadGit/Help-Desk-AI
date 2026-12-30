@@ -1,0 +1,47 @@
+{
+  "name": "helpdesk-ai-backend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Helpdesk AI backend. Runs as an Azure Functions app in the customer's own subscription.",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "openapi-typescript ../../design/02-api-contract.yaml -o src/generated/contract.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "build": "node scripts/build.mjs",
+    "package": "npm run typecheck && npm run lint && npm test && npm run build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@azure/data-tables": "^13.3.2",
+    "@azure/functions": "^4.17.1",
+    "@azure/identity": "^4.14.1",
+    "@xmldom/xmldom": "^0.8.15",
+    "htmlparser2": "^12.0.0",
+    "jose": "^6.3.1",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "openai": "^7.82.1",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@types/yauzl": "^3.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "azurite": "^3.38.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

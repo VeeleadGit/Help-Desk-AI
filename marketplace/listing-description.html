@@ -1,0 +1,28 @@
+<p>{PRODUCT} gives IT support teams a ticket desk and a knowledge base inside your own Microsoft SharePoint site. Employees search articles, ask for support and follow their requests. Agents and supervisors work from shared queues with due dates and reports.</p>
+<p><strong>For:</strong> internal IT support teams in organizations that use Microsoft 365.</p>
+<p><strong>What you can do</strong></p>
+<ul>
+<li>Create, assign, escalate, merge and reopen tickets, with replies, internal notes and attachments</li>
+<li>Set due dates by priority, working hours and holidays</li>
+<li>Answer from the articles in a document library of your site</li>
+<li>See dashboards for agents and supervisors, and export tickets to CSV</li>
+<li>Create the lists, groups and permissions with a guided setup</li>
+<li>Optional: let employees ask questions and get AI answers with links to your approved articles, and turn a question into a ticket draft</li>
+</ul>
+<p><strong>In the package:</strong> one SharePoint Framework web part (SharePoint page, full page, Microsoft Teams tab) and one library component, which other SharePoint Framework solutions in your tenant can call.</p>
+<p><strong>You need:</strong> SharePoint Online, a tenant app catalog, an administrator to add the app, and a site owner to run the setup.</p>
+<p><strong>Cost and optional AI.</strong> The app is free to install, and the ticket desk and knowledge base work without Azure. AI answers need extra paid services: your own Azure subscription in the same Microsoft Entra tenant. A site owner with rights in that subscription creates Azure Functions, Azure Storage, a Microsoft Foundry model and Application Insights from the setup window of the app. Microsoft bills you directly. The amount depends on your choices and use, and some resources can cost money even when nobody asks a question. See the <a href="{COST_ESTIMATE_URL}">dated cost estimate</a> and <a href="https://learn.microsoft.com/azure/cost-management-billing/manage/create-subscription">how to get an Azure subscription</a>.</p>
+<p><strong>Permissions.</strong> The app asks for three permissions. Each works only with the rights of the person who is signed in, and each can stay unapproved; tickets and article search still work. (1) Your AI service: for AI answers. (2) Microsoft Graph, Mail.Send: for e-mail about tickets, sent from the mailbox of the person who acts. (3) Azure Resource Manager: to create and update the AI service from the setup window; you can withdraw it afterwards. Approvals in SharePoint apply to all SharePoint Framework solutions in your tenant.</p>
+<p><strong>Your data.</strong> Tickets and articles stay in your SharePoint. The app does not send them to the publisher. With AI on, questions, attached files and matching text of articles that the person can open go to the services in your Azure subscription. No copy of the articles is kept there. When the app fails, it saves the error with a picture of the app in a list of your site for 90 days.</p>
+<p><strong>Limits</strong></p>
+<ul>
+<li>Alerts about due dates are sent only while an agent or supervisor has the app open.</li>
+<li>New replies appear within 60 seconds, not instantly.</li>
+<li>The AI uses web pages, Word (.docx) and text files from the libraries that a site owner chooses. It does not read PDF articles, tickets or other sites. New files can take some minutes until they are found.</li>
+<li>Each AI service in Azure belongs to one helpdesk site.</li>
+<li>The interface and the AI instructions are in English. Only the public Azure cloud is supported.</li>
+<li>Guests can use the helpdesk if invited, but not the AI.</li>
+<li>The model may process text outside the chosen Azure region, within the selected zone, or anywhere if "Global" is selected. Processing in one single country is not supported.</li>
+</ul>
+<p>AI answers can be wrong. Check them before you act.</p>
+<p><a href="{DOCS_URL}">Documentation</a> | <a href="{SUPPORT_URL}">Support</a></p>

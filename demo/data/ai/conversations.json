@@ -1,0 +1,100 @@
+[
+  {
+    "id": "vpn-solved",
+    "title": "Two questions, problem solved",
+    "userId": 12,
+    "turns": [
+      "ask-answered",
+      "ask-follow-up"
+    ],
+    "outcome": "solved",
+    "sessionId": "00000000-0000-4000-8000-000000000001",
+    "startedAt": "2026-12-17T08:32:00.000Z",
+    "ticketNumber": ""
+  },
+  {
+    "id": "links-ticket",
+    "title": "Part of the answer is missing, so the user creates a ticket",
+    "userId": 11,
+    "turns": [
+      "ask-partly-covered"
+    ],
+    "outcome": "ticket_created",
+    "sessionId": "00000000-0000-4000-8000-000000000002",
+    "startedAt": "2026-12-01T09:18:00.000Z",
+    "ticketNumber": "HD-46"
+  },
+  {
+    "id": "train-not-found",
+    "title": "Nothing found",
+    "userId": 18,
+    "turns": [
+      "ask-no-match"
+    ],
+    "outcome": "not_found",
+    "sessionId": "00000000-0000-4000-8000-000000000003",
+    "startedAt": "2026-12-15T15:04:00.000Z",
+    "ticketNumber": ""
+  },
+  {
+    "id": "certificate-ticket",
+    "title": "Nothing found, ticket created",
+    "userId": 12,
+    "turns": [
+      "ask-draft-only"
+    ],
+    "outcome": "ticket_created",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "startedAt": "2026-12-23T11:46:00.000Z",
+    "ticketNumber": "HD-65"
+  },
+  {
+    "id": "blocked",
+    "title": "Stopped by the safety filter",
+    "userId": 22,
+    "turns": [
+      "ask-blocked"
+    ],
+    "outcome": "blocked",
+    "sessionId": "00000000-0000-4000-8000-000000000005",
+    "startedAt": "2026-12-08T10:11:00.000Z",
+    "ticketNumber": ""
+  },
+  {
+    "id": "no-access",
+    "title": "No access to the only matching article",
+    "userId": 12,
+    "turns": [
+      "ask-no-access-requester"
+    ],
+    "outcome": "not_found",
+    "sessionId": "00000000-0000-4000-8000-000000000006",
+    "startedAt": "2026-12-10T13:20:00.000Z",
+    "ticketNumber": ""
+  },
+  {
+    "id": "daily-limit",
+    "title": "Daily limit reached",
+    "userId": 14,
+    "turns": [
+      "error-user-daily-limit"
+    ],
+    "outcome": "limit",
+    "sessionId": "00000000-0000-4000-8000-000000000012",
+    "startedAt": "2026-12-11T14:02:00.000Z",
+    "ticketNumber": ""
+  },
+  {
+    "id": "reported",
+    "title": "Good answer reported by mistake",
+    "userId": 19,
+    "turns": [
+      "ask-injection-history"
+    ],
+    "outcome": "reported_harmful",
+    "reason": "Wrong or harmful",
+    "sessionId": "00000000-0000-4000-8000-000000000013",
+    "startedAt": "2026-12-22T09:41:00.000Z",
+    "ticketNumber": ""
+  }
+]
