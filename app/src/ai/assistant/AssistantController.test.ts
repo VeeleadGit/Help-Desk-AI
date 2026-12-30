@@ -142,7 +142,7 @@ describe('questions', () => {
     expect(world.backend.settings.monthly_questions_used).toBe(2);
     expect(world.backend.requests[3].body).toMatchObject({
       articles: [{ title: 'Reset the VPN client', passages: [{ text: 'Sign out of the VPN client, then sign in again.' }] }],
-      question: 'And with the VPN on my phone?', conversation_history: [{ question: QUESTION, answer: expect.stringContaining('Sign out') }],
+      question: expect.stringMatching(/^And with the VPN on my phone\?\n\[Topic of the conversation: .*vpn.*\]$/), conversation_history: [{ question: QUESTION, answer: expect.stringContaining('Sign out') }],
       categories: [{ name: 'Network', subcategories: ['VPN'] }, { name: 'Hardware', subcategories: ['Laptop'] }], client_version: '2.0.0'
     });
   });
@@ -289,6 +289,9 @@ describe('outcome', () => {
     const draft = await assistant.createTicketDraft(texts);
     expect(draft).toMatchObject({ title: QUESTION, categoryId: 1, subCategoryId: 11, priority: 'Medium', origin: 'assistant', aiAnswerText: expect.stringContaining('[1] Reset the VPN client') });
     expect(draft?.descriptionHtml).not.toContain('print');
+    // The backend repeats the question; the line that the app added to it stays out of the ticket.
+    expect(world.backend.requests[3].body).toMatchObject({ question: expect.stringContaining('[Topic of the conversation:') });
+    expect(JSON.stringify(draft)).not.toContain('Topic of the conversation');
     const { services } = world.as('rita');
     const { ticket } = await services.tickets.create({ title: 'VPN', descriptionHtml: '', priority: 'Medium', type: 'Incident', channel: 'Assistant', aiSessionId: draft?.aiSessionId });
     expect(world.db.tables.aiSessions[1]).toMatchObject({ outcome: 'ticket_created', ticketNumber: ticket.number });

@@ -1,3 +1,4 @@
+import { withoutTopic } from '../askRequest';
 import type { AskResponse } from '../contract';
 import type { ISourceView, TurnResult } from './types';
 
@@ -12,7 +13,7 @@ export function readAnswer(response: AskResponse, sharePointOrigin: string, atta
     }));
   const clean: AskResponse & { attachment_summary?: string } = {
     ...response,
-    answer: text(response.answer), subject: text(response.subject), description: text(response.description),
+    answer: text(response.answer), subject: withoutTopic(text(response.subject)), description: withoutTopic(text(response.description)),
     category: text(response.category), subcategory: text(response.subcategory),
     attachment_summary: attachmentSummary,
     follow_up_questions: (Array.isArray(response.follow_up_questions) ? response.follow_up_questions : []).filter(item => !!text(item).trim()).slice(0, 3)

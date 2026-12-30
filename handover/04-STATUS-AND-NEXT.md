@@ -1,4 +1,6 @@
-# 4. Status and next steps (in the source: 2.2.1)
+# 4. Status and next steps (in the source: 2.2.2)
+
+**2.2.2, 2026-12-30, installed on Helpdesk Hub Live:** short follow-ups such as "I already did step 1. What is next?" sometimes ended with "No answer found". The article was found, but the model saw a question without a topic. From the second question on, the app adds the search words of the first call to the question of the second call (`withTopic` in `app/src/ai/askRequest.ts`) and removes that line from ticket drafts (`withoutTopic`). The backend is unchanged (2.0.0). Checked: 277 tests in `src/ai` and `features/assistant`, type check, lint of `src/ai`, three short follow-ups on the live site. The other app tests were not repeated.
 
 **AI running on Helpdesk Hub Live, 2026-12-30:** created from the pop-up in `rg-helpdesk-ai`, South India (list: `deployment/AZURE-RESOURCES.md`); on for administrators only. Four sample documents restored without "test" in their names: `vpn-error-809.html`, `printer-error-0x00000709.html` (HD_KnowledgeDocuments), `reset-password.txt`, `docking-station-ds-40.docx` (Documents). Checked: password and docking station questions, a VPN screenshot.
 

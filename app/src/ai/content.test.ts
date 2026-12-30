@@ -25,6 +25,18 @@ describe('question to the backend', () => {
     expect(Math.max(...sent.map(turn => turn.answer.length))).toBeLessThanOrEqual(ASK_LIMITS.answer);
   });
 
+  it('names the topic in a question after an earlier turn, and only there', () => {
+    const history = [{ question: 'What is wrong with this printer?', answer: 'Switch it on.' }];
+    const ask = (question: string, words: string[], turns = history): string => buildAskRequest({ ...base, question, history: turns }, articles, undefined, words).question;
+    expect(ask(' What is next? ', ['printer', '0x00000709'])).toBe('What is next?\n[Topic of the conversation: printer, 0x00000709]');
+    expect(ask('What is next?', ['printer'], [])).toBe('What is next?');
+    expect(ask('What is next?', [])).toBe('What is next?');
+    expect(ask('What is next?', ['a]\n[b'])).toBe('What is next?\n[Topic of the conversation: a b]');
+    // The words of the person are never cut for it.
+    expect(ask('x'.repeat(ASK_LIMITS.maxQuestion), ['printer'])).toBe('x'.repeat(ASK_LIMITS.maxQuestion));
+    expect(ask('Next?', ['y'.repeat(900)]).length).toBeLessThan(400);
+  });
+
   it('keeps every list inside the contract', () => {
     const categories = Array.from({ length: 60 }, (_, i) => category(i + 1, `Category ${i + 1}`));
     const many = Array.from({ length: 60 }, (_, i) => sub(100 + i, `Sub ${i}`, 1));

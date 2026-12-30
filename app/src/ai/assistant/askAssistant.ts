@@ -28,7 +28,7 @@ export async function askAssistant({ client, services, sharePointOrigin, ...inpu
     // Without an article there is nothing to answer from, so the model is not asked.
     return { kind: 'not_found', response: emptyAnswer(prepared, 'no_match', summary) };
   }
-  const answer = await client.ask(buildAskRequest(input, articles, summary), { signal: options.signal });
+  const answer = await client.ask(buildAskRequest(input, articles, summary, words), { signal: options.signal });
   return readAnswer(answer, sharePointOrigin, summary);
 }
 

@@ -4,7 +4,7 @@ import type { ArticleText, AskRequest, PrepareRequest } from './contract';
 
 /** Limits of the API contract, sections PrepareRequest and AskRequest. */
 export const ASK_LIMITS = {
-  minQuestion: 3, maxQuestion: 2000, turns: 5, answer: 1500, categories: 50, subCategories: 50, name: 100, allNames: 20000, bodyBytes: 256 * 1024
+  minQuestion: 3, maxQuestion: 2000, topic: 300, turns: 5, answer: 1500, categories: 50, subCategories: 50, name: 100, allNames: 20000, bodyBytes: 256 * 1024
 };
 
 export interface IPreviousTurn {
@@ -39,10 +39,24 @@ export function buildPrepareRequest(input: IAskInput): PrepareRequest {
   };
 }
 
+/**
+ * "I already did step 1. What is next?" names no device and no error, and the model then finds that no article answers it.
+ * The search words of the first call name the topic, so a question after an earlier turn carries them along.
+ */
+function withTopic({ question, history }: IAskInput, searchWords: readonly string[]): string {
+  const text = question.trim().slice(0, ASK_LIMITS.maxQuestion);
+  const topic = searchWords.join(', ').replace(/[[\]\s]+/g, ' ').trim().slice(0, ASK_LIMITS.topic);
+  const full = `${text}\n[Topic of the conversation: ${topic}]`;
+  return history.length > 0 && topic && full.length <= ASK_LIMITS.maxQuestion ? full : text;
+}
+
+/** For the ticket draft of the model, which can repeat the question. The person never wrote this line. */
+export const withoutTopic = (text: string): string => text.replace(/\s*\[Topic of the conversation:[^\]]*\]?/g, '');
+
 /** The second call: always fits the contract. Trimmed in this order: oldest turns, the sub-categories, the last articles. */
-export function buildAskRequest(input: IAskInput, articles: ArticleText[], attachmentSummary?: string): AskRequest {
+export function buildAskRequest(input: IAskInput, articles: ArticleText[], attachmentSummary?: string, searchWords: readonly string[] = []): AskRequest {
   const request: AskRequest = {
-    question: input.question.trim().slice(0, ASK_LIMITS.maxQuestion),
+    question: withTopic(input, searchWords),
     conversation_history: historyOf(input),
     categories: listCategories(input.categories, input.subCategories),
     articles: articles.slice(),
