@@ -7,8 +7,8 @@ import type { Role } from '../../domain';
 import { assistantStrings as strings } from '../../loc';
 import { clearTicketDraft, readTicketDraft, saveTicketDraft } from '../../services';
 import { renderScreen } from '../../testing/renderScreen';
-import { AskArea } from './AskArea';
 import { AssistantHost } from './AssistantHost';
+import { AssistantLauncher, AssistantTopics } from './AssistantLauncher';
 
 expect.extend(toHaveNoViolations);
 // Many screens run at the same time in the whole test suite.
@@ -322,35 +322,34 @@ describe('assistant panel', () => {
   });
 });
 
-describe('assistant on the start page', () => {
+describe('assistant on the dashboard', () => {
   const openPage = async (options: IAiWorldOptions): Promise<{ world: IAiWorld; user: ReturnType<typeof userEvent.setup> }> => {
     const world = createAiWorld(options);
-    await renderScreen(<><AskArea /><AssistantHost hasButton={false} /></>, { role: 'requester', world });
+    await renderScreen(<><AssistantTopics /><AssistantLauncher /><AssistantHost hasButton={false} /></>, { role: 'requester', world });
     return { world, user: userEvent.setup() };
   };
 
-  it('shows the notice with the first question, sends nothing before, and then answers that question', async () => {
+  it('opens with the robot, asks for the notice, and answers', async () => {
     const { world, user } = await openPage({ connected: 'everyone' });
-    // At once: the app does not know yet whether AI is on.
-    await user.type(screen.getByRole('textbox'), `${QUESTION}{Enter}`);
+    await user.click(screen.getByRole('button', { name: strings.askInstead }));
     await user.click(await screen.findByRole('button', { name: strings.noticeConfirm }));
+    await ask(user, QUESTION);
     expect(await screen.findByText(strings.aiLabel)).toBeInTheDocument();
     expect(world.backend.requests.filter(({ path }) => path === '/api/ask')).toHaveLength(1);
-    expect(screen.queryByText(strings.noticeNoSecrets)).not.toBeInTheDocument();
   });
 
-  it('searches the articles with the same question when the user prefers that', async () => {
+  it('puts a topic into the box and sends nothing', async () => {
     const { world, user } = await openPage({ connected: 'everyone' });
-    await user.type(screen.getByRole('textbox'), 'VPN{Enter}');
-    await user.click(await screen.findByRole('button', { name: strings.noticeDecline }));
-    expect(await screen.findByRole('heading', { name: strings.articlesTitle })).toBeInTheDocument();
-    expect(world.backend.requests).toHaveLength(0);
+    await user.click(screen.getByRole('button', { name: strings.example3 }));
+    await user.click(await screen.findByRole('button', { name: strings.noticeConfirm }));
+    expect(await screen.findByRole('textbox')).toHaveValue(strings.example3);
+    expect(world.backend.requests.filter(({ path }) => path === '/api/ask')).toHaveLength(0);
   });
 
-  it('needs no notice without AI', async () => {
+  it('offers the article search without AI', async () => {
     const { user } = await openPage({});
-    await user.type(screen.getByRole('textbox'), 'VPN{Enter}');
+    await user.click(await screen.findByRole('button', { name: strings.searchInstead }));
+    await ask(user, 'VPN');
     expect(await screen.findByRole('heading', { name: strings.articlesTitle })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: strings.noticeConfirm })).not.toBeInTheDocument();
   });
 });

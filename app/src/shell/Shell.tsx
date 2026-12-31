@@ -2,7 +2,7 @@ import { SearchBox } from '@fluentui/react';
 import * as React from 'react';
 import { EmptyState, ErrorBoundary, IconButton, Loading, Logo, requestTitleFocus, useDismissQuestion, useMessages } from '../components';
 import { AppUpdateNotice } from '../features/aiAdmin/AppUpdateNotice';
-import { AssistantHost, useHasAi } from '../features/assistant';
+import { AssistantHost } from '../features/assistant';
 import { NotificationBell } from '../features/notifications/NotificationBell';
 import { SetupNotice } from '../features/setup';
 import { format, shellStrings } from '../loc';
@@ -103,7 +103,6 @@ export const Shell: React.FC = () => {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
   const views: View[] = [...user.roles, ...(isAdmin ? ['admin' as const] : [])];
-  const hasAi = useHasAi();
   const counts = useMenuCounts(MENUS[view], `${role}${path}`);
   const openView = (next: View): void => {
     // Chosen by hand, so that it also holds on a page of both views.
@@ -196,7 +195,7 @@ export const Shell: React.FC = () => {
   );
   const menu = (
     <nav ref={navRef} id="hd-nav" onKeyDown={closeWithEscape} aria-label={shellStrings.navigation} className={`${styles.nav} ${menuMode === 'icons' ? styles.navIcons : ''} ${isMenuOpen ? styles.navOpen : ''}`}>
-      <SideMenu sections={MENUS[view]} current={currentItem(view, path, router.location.query)} counts={counts} hasAi={hasAi} mode={menuMode}
+      <SideMenu sections={MENUS[view]} current={currentItem(view, path, router.location.query)} counts={counts} mode={menuMode}
         onToggle={isNarrow ? undefined : toggleMenu} onOpened={() => setIsMenuOpen(false)} />
     </nav>
   );

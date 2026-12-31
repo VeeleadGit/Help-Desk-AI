@@ -24,7 +24,6 @@ export const shellStrings = defineStrings('shell', {
   menuPeople: 'Users and roles',
   menuCheck: 'System health',
   menuAssistant: 'AI assistant',
-  menuSearch: 'Article search',
   menuLook: 'Branding',
   menuErrors: 'Error log',
   menuHistory: 'Audit log',

@@ -16,8 +16,6 @@ export interface IMenuItem {
   /** Fluent UI icon name. */
   icon: string;
   title: () => string;
-  /** While no AI is available, for example before its setup or during a pause. */
-  withoutAi?: { icon: string; title: () => string };
   count?: CountName;
 }
 export interface IMenuSection {
@@ -30,7 +28,7 @@ export const MENUS: Record<View, readonly IMenuSection[]> = {
   requester: [
     {
       key: 'work', title: () => strings.sectionMyWork, items: [
-        { path: '/home', icon: 'Assistant', title: () => strings.menuAssistant, withoutAi: { icon: 'Search', title: () => strings.menuSearch } },
+        { path: '/home', icon: 'Dashboard', title: () => strings.menuToday },
         { path: '/tickets', icon: 'Ticket', title: () => strings.menuMyTickets, count: 'myOpenRequests' }
       ]
     }

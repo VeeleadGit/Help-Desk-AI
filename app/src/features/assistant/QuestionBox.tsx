@@ -13,11 +13,7 @@ const SHOW_LEFT = 200;
 const tooLong = (count: number): string => format(count === 1 ? strings.tooLongByOne : strings.tooLong, count, ASK_LIMITS.maxQuestion);
 
 /** Never cuts what the user typed: a text that is too long stays, with a hint. */
-export const QuestionBox: React.FC<{
-  children?: React.ReactNode;
-  /** Called when the question was not sent, because the user has to see the notice first. */
-  onNoticeNeeded?: () => void;
-}> = ({ children, onNoticeNeeded }) => {
+export const QuestionBox: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const { assistant, state } = useAssistant();
   const { text, working, access, files, canAttach } = state;
   const focus = usePanelFocus();
@@ -53,13 +49,7 @@ export const QuestionBox: React.FC<{
     if (isButton) {
       focus.follow();
     }
-    // Only afterwards is it certain: a fast user asks before the app knows whether AI is on.
-    assistant.ask().then(() => {
-      const now = assistant.getState();
-      if (now.access.mode === 'ai' && now.isNoticeNeeded) {
-        onNoticeNeeded?.();
-      }
-    }).catch(() => undefined);
+    assistant.ask().catch(() => undefined);
   };
   return (
     <form onSubmit={event => {

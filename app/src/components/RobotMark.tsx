@@ -104,7 +104,7 @@ function useGreeting(greetings: readonly string[], isLive: boolean): { said?: st
   return { said, next };
 }
 
-const Figure: React.FC<{ size: number; greetings: readonly string[] }> = ({ size, greetings }) => {
+const Figure: React.FC<{ size: number; greetings: readonly string[]; isAtRightEdge?: boolean }> = ({ size, greetings, isAtRightEdge }) => {
   const [frames, setFrames] = React.useState<typeof Frames>();
   const figure = React.useRef<HTMLDivElement>(null);
   const head = React.useRef<HTMLDivElement>(null);
@@ -129,14 +129,15 @@ const Figure: React.FC<{ size: number; greetings: readonly string[] }> = ({ size
           <div ref={head} className={styles.robotLook} style={{ backgroundImage: `url("${frames.LOOKS}")` }} />
         </>
       ) : <img src={ROBOT_FIGURE} alt="" draggable={false} />}
-      {said && <span className={styles.robotSays}>{said}</span>}
+      {said && <span className={`${styles.robotSays} ${isAtRightEdge ? styles.robotSaysLeft : ''}`}>{said}</span>}
     </div>
   );
 };
 
 const SILENT: readonly string[] = [];
 
-/** The assistant: a 3D robot with the headset of a helpdesk. Decoration, the text beside it says the same. With `greetings` it speaks now and then. */
-export const RobotMark: React.FC<{ size?: number; greetings?: readonly string[] }> = ({ size = 92, greetings = SILENT }) => (size < FIGURE_FROM
+/** The assistant: a 3D robot with the headset of a helpdesk. Decoration, the text beside it says the same. With `greetings` it speaks now and
+ * then, on its left side when it stands at the right edge of the window. */
+export const RobotMark: React.FC<{ size?: number; greetings?: readonly string[]; isAtRightEdge?: boolean }> = ({ size = 92, greetings = SILENT, isAtRightEdge }) => (size < FIGURE_FROM
   ? <img className={styles.robotHead} src={ROBOT_HEAD} width={size} height={size} alt="" draggable={false} />
-  : <Figure size={size} greetings={greetings} />);
+  : <Figure size={size} greetings={greetings} isAtRightEdge={isAtRightEdge} />);

@@ -3,6 +3,9 @@ import { defineStrings } from './define';
 /** Texts of the assistant panel. Owner: ai. */
 export const assistantStrings = defineStrings('assistant', {
   askInstead: 'Ask the assistant',
+  searchInstead: 'Search articles',
+  launcherHint: 'Do you need assistance?',
+  panelHint: 'Answers from approved helpdesk articles',
   open: 'Open {0}',
   close: 'Close',
   defaultName: 'Assistant',
@@ -41,6 +44,8 @@ export const assistantStrings = defineStrings('assistant', {
   example1: 'Sign-in fails after a password change',
   example2: 'Connect to a network printer',
   example3: 'Slow laptop performance',
+  example4: 'VPN connection fails',
+  example5: 'Check the status of my ticket',
   restored: 'You are signed in again. Send the question below to continue.',
   searchPaused: 'The AI assistant is paused. Article search is available.',
   searchDeclined: 'Article search without AI is active. Start a new conversation to use the assistant.',

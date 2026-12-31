@@ -11,7 +11,6 @@ export interface ISideMenuProps {
   sections: readonly IMenuSection[];
   current: IMenuItem | undefined;
   counts: Partial<Record<CountName, number>>;
-  hasAi: boolean;
   /** `panel`: under the header of a narrow app, opened by the menu button. */
   mode: 'full' | 'icons' | 'panel';
   /** Not for the panel. */
@@ -20,7 +19,7 @@ export interface ISideMenuProps {
 }
 
 /** The entries of the main menu, in sections. */
-export const SideMenu: React.FC<ISideMenuProps> = ({ sections, current, counts, hasAi, mode, onToggle, onOpened }) => {
+export const SideMenu: React.FC<ISideMenuProps> = ({ sections, current, counts, mode, onToggle, onOpened }) => {
   const id = React.useId().replace(/:/g, '');
   const isIcons = mode === 'icons';
 
@@ -45,14 +44,13 @@ export const SideMenu: React.FC<ISideMenuProps> = ({ sections, current, counts, 
               {items.map(item => {
                 const count = item.count && counts[item.count];
                 const isCurrent = item === current;
-                const { icon, title: titleOf } = !hasAi && item.withoutAi ? item.withoutAi : item;
-                const name = titleOf();
+                const name = item.title();
                 return (
                   <li key={name}>
                     <Hint text={isIcons ? (count ? format(shellStrings.count, name, count) : name) : ''}>
                       <RouteLink to={item.path} query={item.query} className={`${styles.navLink} ${isCurrent ? styles.navCurrent : ''}`}
                         aria-current={isCurrent ? 'page' : undefined} onClick={onOpened}>
-                        <Icon iconName={icon} aria-hidden className={styles.navIcon} />
+                        <Icon iconName={item.icon} aria-hidden className={styles.navIcon} />
                         <span className={isIcons ? styles.hiddenText : styles.navText}>{name}</span>
                         {!!count && <span className={isIcons ? styles.hiddenText : styles.navCount}> {count > MANY ? `${MANY}+` : count}</span>}
                       </RouteLink>

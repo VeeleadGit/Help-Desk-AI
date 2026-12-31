@@ -230,9 +230,10 @@
   border-color: var(--hd-accent);
   background: var(--hd-bg-selected);
 }
-/* How to send, inside the box and beside the buttons; below them where the box is narrow. */
+/* How to send: a line of its own inside the box, above the buttons. */
 .keys {
-  flex: 1 1 180px;
+  order: -1;
+  flex: 1 1 100%;
   color: var(--hd-text-subtle);
   font-size: 12px;
   line-height: 16px;
@@ -240,6 +241,7 @@
 .bar {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
   padding: 4px 8px 8px;
@@ -359,27 +361,6 @@
   }
 }
 
-/* On the start page: the answers are cards, and the box stands on the orange band. */
-.page {
-  .reply {
-    padding: 12px 16px 14px;
-    background: var(--hd-bg);
-    box-shadow: var(--hd-shadow);
-  }
-  .notice {
-    border-color: var(--hd-border);
-    background: var(--hd-bg);
-  }
-  form {
-    max-width: 860px;
-  }
-  .input {
-    padding: 14px 16px 4px;
-    font-size: 14px;
-    line-height: 20px;
-  }
-}
-
 @keyframes hdDot {
   0%, 60%, 100% { opacity: 0.3; transform: none; }
   30% { opacity: 1; transform: translateY(-4px); }
@@ -401,19 +382,6 @@
   .dots i { animation: none; }
 }
 
-/* Under the box of the start page. */
-.pageFoot {
-  margin-top: 8px;
-  color: var(--hd-text-subtle);
-  font-size: 12px;
-  line-height: 18px;
-}
-.pageFoot + .notice {
-  margin-top: 12px;
-}
-.page .toolbar:not(:has(button)) {
-  display: none;
-}
 // The same words stand in the box; screen readers get them from the field. Near the limit the field shows the characters that are left.
 .box:not(.boxCount) ~ [id$='-hint'] {
   position: absolute;
@@ -421,4 +389,180 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+}
+
+/* ==== The robot at the edge of the window ==== */
+.launcher {
+  position: fixed;
+  // SharePoint can show a round button of its own in the corner.
+  right: 92px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px 0 82px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hd-accent);
+  box-shadow: 0 10px 28px rgb(15 23 42 / 26%);
+  color: var(--hd-accent-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  &:hover {
+    background: var(--hd-accent-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 3px;
+  }
+  // The robot is taller than its button.
+  > div {
+    position: absolute;
+    bottom: 2px;
+    left: 8px;
+  }
+  > i {
+    margin-left: -62px;
+    margin-right: 10px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 640px) {
+  .launcher {
+    right: 16px;
+    bottom: 88px;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    > div {
+      bottom: 4px;
+      left: -4px;
+    }
+    > i {
+      margin: 0 auto;
+    }
+    > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  }
+}
+
+/* ==== The chat window. On a phone it fills the screen. ==== */
+.chat {
+  :global(.ms-Panel-main) {
+    overflow: hidden;
+    background: var(--hd-bg);
+  }
+  :global(.ms-Overlay) {
+    background: rgb(15 23 42 / 18%);
+  }
+  :global(.ms-Panel-navigation) {
+    align-items: center;
+    background: var(--hd-accent);
+  }
+  :global(.ms-Panel-closeButton) {
+    margin-right: 12px;
+    color: var(--hd-accent-text);
+    &:hover {
+      background: color-mix(in srgb, var(--hd-accent-text) 16%, transparent);
+      color: var(--hd-accent-text);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--hd-accent-text);
+    }
+  }
+}
+@media (min-width: 641px) {
+  .chat :global(.ms-Panel-main) {
+    top: auto;
+    right: 20px;
+    bottom: 20px;
+    height: min(720px, calc(100vh - 40px));
+    border-radius: 18px;
+    box-shadow: 0 24px 64px rgb(15 23 42 / 30%);
+  }
+}
+.chatHead {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 8px 12px 16px;
+  color: var(--hd-accent-text);
+  > span {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+  h1,
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+  }
+  p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+/* Common issues on the dashboard. */
+.topics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--hd-border);
+    border-radius: var(--hd-radius-s);
+    background: var(--hd-bg);
+    color: var(--hd-text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: left;
+    cursor: pointer;
+    @include focusRing;
+    &:hover {
+      border-color: var(--hd-marker-border);
+      background: var(--hd-marker-bg);
+    }
+    > i {
+      flex: none;
+      color: var(--hd-text-subtle);
+      font-size: 12px;
+    }
+  }
+  li:last-child button {
+    margin-bottom: 0;
+  }
+}
+/* The paperclip at the left, the buttons at the right. */
+.bar > .attach {
+  margin-right: auto;
 }

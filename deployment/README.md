@@ -2,7 +2,7 @@
 
 | File | What |
 |---|---|
-| `HelpdeskHub-2.2.3.sppkg` | The current package for the SharePoint app catalog |
+| `HelpdeskHub-2.3.0.sppkg` | The current package for the SharePoint app catalog |
 | `AZURE-RESOURCES.md` | What exists in Azure and how to remove it |
 | `INSTALLATION-GUIDE.md` | What an environment needs, how to install, settings and roles |
 

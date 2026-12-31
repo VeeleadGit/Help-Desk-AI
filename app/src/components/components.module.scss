@@ -1793,7 +1793,8 @@ a.row:not(.rowCurrent):hover {
   }
   th {
     width: 34%;
-    padding-right: 12px;
+    // Stronger than the rule above, which has no distance between the name and its bar.
+    padding-right: 12px !important;
   }
   td {
     width: 1%;
@@ -2811,6 +2812,12 @@ dl dd .priority {
   pointer-events: none;
   transform-origin: 0 100%;
   animation: hdSay 0.25s ease-out;
+}
+.robotSaysLeft {
+  right: 84%;
+  left: auto;
+  border-radius: 14px 14px 4px 14px;
+  transform-origin: 100% 100%;
 }
 @keyframes hdSay {
   from {

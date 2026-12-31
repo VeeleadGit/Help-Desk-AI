@@ -1,6 +1,6 @@
 import { ActionButton, Panel, PanelType } from '@fluentui/react';
 import * as React from 'react';
-import { Badge, DefaultButton, InlineMessage, Loading, useConfirm } from '../../components';
+import { Badge, DefaultButton, InlineMessage, Loading, RobotMark, useConfirm } from '../../components';
 import { assistantStrings as strings, format } from '../../loc';
 import { useAi, useApp } from '../../shell/context';
 import styles from './Assistant.module.scss';
@@ -14,7 +14,7 @@ import { Welcome } from './Welcome';
 import { Working } from './Working';
 
 /** The title of the panel stays above the scrolled text. */
-const TITLE_HEIGHT = 56;
+const TITLE_HEIGHT = 68;
 /** The notice, or else the question box. Not the "Close" button, which Enter would press. */
 const FIRST_FOCUS = '[data-first-focus]';
 /** Fluent UI would also close the panel after a click in one of its own dialogs. The covered page closes it, see `isLightDismiss`. */
@@ -22,6 +22,22 @@ const ignore = (): void => undefined;
 const announcements = {
   none: () => '', working: () => strings.announceWorking, ready: () => strings.announceReady, failed: () => strings.announceFailed, cancelled: () => strings.announceCancelled
 };
+
+const PANEL_STYLES = {
+  content: { padding: '12px 16px', overflowWrap: 'anywhere' }, footer: { background: 'var(--hd-bg)', borderTop: '1px solid var(--hd-border)' },
+  footerInner: { padding: '8px 16px 12px' }, commands: { padding: 0 }
+} as const;
+
+/** The name of the assistant with its picture. */
+const ChatHead: React.FC<{ id?: string; name: string; isSearch: boolean }> = ({ id, name, isSearch }) => (
+  <div className={styles.chatHead}>
+    {!isSearch && <span><RobotMark size={36} /></span>}
+    <div>
+      <h1 id={id}>{name}</h1>
+      <p>{strings.panelHint}</p>
+    </div>
+  </div>
+);
 
 /** The panel, and on request a button that opens it. The conversation lives in the controller, so closing the panel loses nothing.
  * The panel is modal at every width: it covers the page or a part of it, so mouse and keyboard must both stay inside. */
@@ -47,9 +63,10 @@ export const AssistantHost: React.FC<{ hasButton?: boolean }> = ({ hasButton = t
         <DefaultButton iconProps={{ iconName: 'ChatBot' }} text={name} ariaLabel={format(strings.open, name)}
           aria-haspopup="dialog" aria-expanded={state.isOpen} onClick={() => assistant.open()} />
       )}
-      <Panel isOpen={state.isOpen} onDismiss={() => assistant.close()} isBlocking isLightDismiss onOuterClick={ignore} overlayProps={{ isDarkThemed: true }} type={PanelType.custom} customWidth="min(460px, 100vw)"
+      <Panel isOpen={state.isOpen} onDismiss={() => assistant.close()} isBlocking isLightDismiss onOuterClick={ignore} type={PanelType.custom} customWidth="min(460px, 100vw)"
         headerText={name} closeButtonAriaLabel={strings.close} isFooterAtBottom
-        styles={{ content: { padding: '0 16px', overflowWrap: 'anywhere' }, footer: { background: 'var(--hd-bg)', borderTop: '1px solid var(--hd-border)' }, footerInner: { padding: '8px 16px 12px' }, commands: { paddingTop: 8 } }}
+        className={styles.chat} onRenderHeader={(_props?: unknown, _render?: unknown, titleId?: string) => <ChatHead id={titleId} name={name} isSearch={state.access.mode === 'search'} />}
+        styles={PANEL_STYLES}
         // While it closes, the title of the next screen can already take the focus. Without a next screen the button gets it back.
         focusTrapZoneProps={{ forceFocusInsideTrap: state.isOpen, disableRestoreFocus: true, firstFocusableTarget: FIRST_FOCUS }}
         onRenderFooterContent={() => <PanelFocusProvider value={focus}><PanelFooter /></PanelFocusProvider>}>
@@ -59,8 +76,7 @@ export const AssistantHost: React.FC<{ hasButton?: boolean }> = ({ hasButton = t
   );
 };
 
-/** `isPage`: on the start page of requesters, which has its own title and examples. */
-export const Conversation: React.FC<{ isPage?: boolean; isNoticeWanted?: boolean; onNoticeDone?: (isConfirmed: boolean) => void }> = ({ isPage, isNoticeWanted = true, onNoticeDone }) => {
+const Conversation: React.FC = () => {
   const { user, role } = useApp();
   const { assistant, state } = useAssistant();
   const { access, turns, working, notice } = state;
@@ -91,9 +107,8 @@ export const Conversation: React.FC<{ isPage?: boolean; isNoticeWanted?: boolean
   return (
     <div className={styles.conversation}>
       <div className={styles.toolbar}>
-        {/* The start page says it in its title. */}
-        {!(isPage && isAi) && <Badge tone={isAi ? 'info' : 'neutral'}>{isAi ? strings.subtitleAi : strings.subtitleSearch}</Badge>}
-        {isAi && !isPage && !state.isNoticeNeeded && notice && (
+        <Badge tone={isAi ? 'info' : 'neutral'}>{isAi ? strings.subtitleAi : strings.subtitleSearch}</Badge>
+        {isAi && !state.isNoticeNeeded && notice && (
           <button type="button" className={styles.link} aria-expanded={isNoticeOpen} onClick={() => setIsNoticeOpen(!isNoticeOpen)}>{strings.noticeShow}</button>
         )}
         {canSetUp && <PanelLink to="/ai" className={styles.link}>{access.mode === 'search' && access.reason === 'none' ? strings.setUpAi : strings.manageAi}</PanelLink>}
@@ -107,11 +122,11 @@ export const Conversation: React.FC<{ isPage?: boolean; isNoticeWanted?: boolean
       {access.mode === 'loading' && <Loading label={strings.loadingAccess} />}
       {access.mode === 'search' && <SearchHint />}
       {state.isRestored && <InlineMessage kind="info">{strings.restored} {state.hasLostFiles && strings.filesLost}</InlineMessage>}
-      {isAi && state.isNoticeNeeded && notice && isNoticeWanted ? (
+      {isAi && state.isNoticeNeeded && notice ? (
         <NoticeCard notice={notice}
-          onConfirm={() => { assistant.confirmNotice().catch(() => undefined); focus.toBox(); onNoticeDone?.(true); }}
-          onDecline={() => { assistant.declineAi(); focus.toBox(); onNoticeDone?.(false); }} />
-      ) : !isPage && count === 0 && !working && access.mode !== 'loading' && <Welcome />}
+          onConfirm={() => { assistant.confirmNotice().catch(() => undefined); focus.toBox(); }}
+          onDecline={() => { assistant.declineAi(); focus.toBox(); }} />
+      ) : count === 0 && !working && access.mode !== 'loading' && <Welcome />}
       <ol className={styles.turns}>
         {turns.map((turn, index) => (
           <li key={turn.id} ref={index === count - 1 && !working ? newest : undefined}><TurnView turn={turn} isNewest={index === count - 1 && !working} /></li>

@@ -1,0 +1,301 @@
+/* The dashboard of an employee. Colours come from the variables in src/components/theme.ts. */
+@mixin focusRing {
+  &:focus-visible {
+    outline: 2px solid var(--hd-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ==== The band with the name ==== */
+.head {
+  // The main colour is light in the dark theme, so the band has colours of its own there.
+  --band-from: var(--hd-accent-hover);
+  --band-to: var(--hd-accent);
+  --band-text: var(--hd-accent-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 10px;
+  padding: 16px 20px;
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius);
+  background: linear-gradient(115deg, var(--band-from), var(--band-to));
+  color: var(--band-text);
+  > span:first-child {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border: 2px solid color-mix(in srgb, var(--band-text) 45%, transparent);
+    background: color-mix(in srgb, var(--band-text) 16%, transparent);
+    color: var(--band-text);
+    font-size: 18px;
+    line-height: 48px;
+  }
+}
+@supports (color: light-dark(#ffffff, #000000)) {
+  .head {
+    --band-from: light-dark(var(--hd-accent-hover), #312e81);
+    --band-to: light-dark(var(--hd-accent), #4338ca);
+    --band-text: light-dark(var(--hd-accent-text), #ffffff);
+  }
+}
+.person {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+  }
+  p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  a {
+    border-radius: 4px;
+    color: inherit;
+    font-weight: 600;
+    &:focus-visible {
+      outline: 2px solid var(--band-text);
+      outline-offset: 2px;
+    }
+  }
+  .address {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+.commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  :global(.ms-Button) {
+    border: 1px solid var(--band-text);
+    background: transparent;
+    color: var(--band-text);
+    &:hover {
+      background: color-mix(in srgb, var(--band-text) 16%, transparent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--band-text);
+      outline-offset: 2px;
+    }
+  }
+  :global(.ms-Button--primary) {
+    background: var(--band-text);
+    color: var(--band-from);
+    &:hover {
+      background: color-mix(in srgb, var(--band-text) 88%, var(--band-to));
+      color: var(--band-from);
+    }
+  }
+  :global(.ms-Button-icon) {
+    color: inherit;
+  }
+}
+
+/* ==== The cards ==== */
+.main,
+.figures {
+  display: grid;
+  // The cards bring their own distance to the next row.
+  gap: 0 10px;
+  > * {
+    min-width: 0;
+  }
+}
+.main {
+  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+  align-items: start;
+}
+.figures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container (max-width: 1000px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 640px) {
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  // The last card can be scrolled past the robot.
+  .main {
+    padding-bottom: 84px;
+  }
+}
+.more {
+  border-radius: 4px;
+  color: var(--hd-link);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+  @include focusRing;
+}
+.small {
+  display: block;
+  color: var(--hd-text-subtle);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ==== Own tickets ==== */
+.tickets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 138px 112px;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 10px 8px;
+    border-top: 1px solid var(--hd-border);
+    border-radius: 4px;
+    &:first-child {
+      border-top: 0;
+    }
+    &:hover {
+      background: var(--hd-list-even);
+    }
+  }
+}
+.subject {
+  min-width: 0;
+  a {
+    display: block;
+    overflow: hidden;
+    color: var(--hd-text);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    // The link covers the whole row.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+    }
+    &:focus-visible {
+      outline: none;
+      &::after {
+        outline: 2px solid var(--hd-accent);
+        outline-offset: -2px;
+      }
+    }
+  }
+}
+.progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.stages {
+  --stage: var(--hd-marker);
+  display: flex;
+  gap: 3px;
+  width: 112px;
+  i {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--hd-border);
+  }
+  .stageOn {
+    background: var(--stage);
+  }
+}
+.stageWaiting { --stage: var(--hd-warning); }
+.stageUrgent { --stage: var(--hd-danger); }
+.stageDone { --stage: var(--hd-success); }
+.time {
+  font-size: 13px;
+  line-height: 18px;
+}
+@container (max-width: 640px) {
+  .tickets li {
+    grid-template-columns: 38px minmax(0, 1fr) 96px;
+  }
+  .progress {
+    grid-column: 2 / 3;
+    grid-row: 2;
+  }
+  .time {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .subject {
+    grid-column: 2 / -1;
+    a {
+      white-space: normal;
+    }
+  }
+}
+
+/* The entries of the bell, up to the edges of the card. */
+.activity {
+  margin: 0 -8px;
+  li {
+    padding: 10px 8px;
+    border-radius: 4px;
+  }
+}
+.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  th,
+  td {
+    padding: 4px 0;
+    border-bottom: 1px solid var(--hd-border);
+    text-align: right;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  li {
+    position: relative;
+    min-height: 26px;
+    padding: 3px 0 12px 38px;
+    font-size: 13px;
+    line-height: 20px;
+    counter-increment: step;
+    &::before {
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--hd-marker-bg);
+      color: var(--hd-marker-text);
+      font-size: 12px;
+      line-height: 26px;
+      font-weight: 600;
+      text-align: center;
+    }
+  }
+}

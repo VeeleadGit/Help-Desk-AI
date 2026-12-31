@@ -7,6 +7,7 @@ import { clearTicketDraft, offerTicketDraft, readTicketDraft, saveTicketDraft } 
 import { createWorld, type ITestWorld } from '../../testing/harness';
 import { type IRenderOptions, renderScreen } from '../../testing/renderScreen';
 import { NETWORK, people, VPN } from '../../testing/seed';
+import { AssistantHost } from '../assistant';
 import HomeScreen, { greeting } from './HomeScreen';
 import MyTicketsScreen from './MyTicketsScreen';
 import NewTicketScreen from './NewTicketScreen';
@@ -45,23 +46,44 @@ const pick = async (group: RegExp, name: string): Promise<void> => userEvent.cli
 beforeEach(() => clearTicketDraft());
 
 describe('Home', () => {
-  it('greets the person by name, starts with the question and has no accessibility faults', async () => {
-    const { container } = await renderScreen(<HomeScreen />, requester());
-    expect(await screen.findByRole('textbox')).toBeInTheDocument();
+  it('greets the person, shows the own tickets and has no accessibility faults', async () => {
+    const world = createWorld();
+    const mine = await raise(world, 'Mine');
+    await raise(world, 'Foreign', {}, 'ravi');
+    const { container } = await renderScreen(<HomeScreen />, requester({ world }));
+    expect(await screen.findByRole('link', { name: 'Mine' })).toHaveAttribute('href', `#/requester/tickets/${mine.id}`);
+    expect(screen.queryByText('Foreign')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /^Good (morning|afternoon|evening), Rita$/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tickets by month' })).toBeInTheDocument();
     expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it('explains the way of a ticket to somebody without one', async () => {
+    await renderScreen(<HomeScreen />, requester());
+    expect(await screen.findByRole('heading', { name: 'How it works' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Tickets by month' })).not.toBeInTheDocument();
+  });
+
+  it('leads from each number to the tickets that it counts', async () => {
+    const world = createWorld();
+    await raise(world, 'Open one');
+    await resolve(world, (await raise(world, 'Done')).id);
+    await renderScreen(<HomeScreen />, requester({ world }));
+    const card = async (name: RegExp): Promise<string | null> => (await screen.findByRole('link', { name })).getAttribute('href');
+    expect(await card(/1\s*Open tickets/)).toBe('#/requester/tickets?status=open');
+    expect(await card(/0\s*Response required/)).toBe('#/requester/tickets?status=Pending');
+    expect(await card(/1\s*Resolved this month/)).toBe('#/requester/tickets?status=resolvedThisMonth');
+    expect(await card(/2\s*All tickets/)).toBe('#/requester/tickets');
   });
 
   it.each([[8, 'Good morning, Rita'], [14, 'Good afternoon, Rita'], [20, 'Good evening, Rita']])('greets at %s:00 with "%s"', (hour, text) => {
     expect(greeting('Rita Requester', new Date(2026, 11, 1, hour))).toBe(text);
   });
 
-  it('puts a common question into the box and does not send it', async () => {
-    await renderScreen(<HomeScreen />, requester());
-    const box = await screen.findByRole('textbox');
-    await userEvent.click(screen.getByRole('button', { name: 'Slow laptop performance' }));
-    expect(box).toHaveValue('Slow laptop performance');
-    expect(box).toHaveFocus();
+  it('opens the assistant with a common question and does not send it', async () => {
+    await renderScreen(<><HomeScreen /><AssistantHost hasButton={false} /></>, requester());
+    await userEvent.click(await screen.findByRole('button', { name: 'Slow laptop performance' }));
+    expect(await screen.findByRole('textbox')).toHaveValue('Slow laptop performance');
   });
 
   it('counts only own tickets that wait for a reply, and leads to them', async () => {
@@ -71,7 +93,7 @@ describe('Home', () => {
     world.db.tables.tickets.forEach(ticket => { ticket.status = 'Pending'; });
     await renderScreen(<HomeScreen />, requester({ world }));
     expect(await screen.findByText(/1 ticket requires your response/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Open tickets' })).toHaveAttribute('href', '#/requester/tickets?status=Pending');
+    expect(screen.getByRole('link', { name: '1 ticket requires your response.' })).toHaveAttribute('href', '#/requester/tickets?status=Pending');
   });
 });
 

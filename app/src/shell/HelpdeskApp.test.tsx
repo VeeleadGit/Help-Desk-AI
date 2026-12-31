@@ -123,7 +123,7 @@ describe('HelpdeskApp', () => {
     await world.as('rita').services.tickets.create({ title: 'Printer', descriptionHtml: '', priority: 'Low', type: 'Request', channel: 'Portal' });
     open(world, 'rita');
     const menu = await screen.findByRole('navigation', { name: 'Helpdesk navigation' });
-    await waitFor(() => expect(within(menu).getAllByRole('link').map(link => link.textContent)).toEqual(['Article search', 'My tickets 1']));
+    await waitFor(() => expect(within(menu).getAllByRole('link').map(link => link.textContent)).toEqual(['Dashboard', 'My tickets 1']));
   });
 
 
