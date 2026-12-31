@@ -5,6 +5,7 @@ import { format, requesterStrings } from '../../loc';
 import type { ITicketDetail } from '../../services/contracts';
 import { useServices } from '../../shell/context';
 import { RouteLink, useRouter } from '../../shell/router';
+import { WayBack } from '../../shell/wayBack';
 import { TicketDetailView } from '../ticketDetail';
 import { FeedbackDialog } from './FeedbackDialog';
 import { loadRecentTickets } from './loadTickets';
@@ -25,7 +26,7 @@ const RequesterTicketScreen: React.FC = () => {
   const [isReopeningSuggested, setIsReopeningSuggested] = React.useState(false);
   /** Counts the changes made here, so that the list beside the ticket shows the new status. */
   const [changes, setChanges] = React.useState(0);
-  const back = <RouteLink to="/tickets">{requesterStrings.backToTickets}</RouteLink>;
+  const back = <WayBack usual={{ to: '/tickets' }} />;
   const id = /^[1-9]\d{0,9}$/.test(params.id) ? Number(params.id) : undefined;
   React.useEffect(() => setIsReopeningSuggested(false), [id]);
 

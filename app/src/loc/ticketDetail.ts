@@ -31,7 +31,7 @@ export const ticketDetailStrings = defineStrings('ticketDetail', {
   inTime: 'SLA met',
   tooLate: 'SLA missed',
   dueCounted: 'business hours',
-  trailTitle: 'Ownership and SLA',
+  trailTitle: 'SLA and timeline',
   trailReason: 'Reason:',
   trailWaiting: 'Awaiting response',
   trailTarget: 'Target: {0}',

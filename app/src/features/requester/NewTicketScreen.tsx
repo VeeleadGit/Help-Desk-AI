@@ -2,7 +2,8 @@ import * as React from 'react';
 import type { ITicket } from '../../domain';
 import { Page, Section, Surface } from '../../components';
 import { requesterStrings } from '../../loc';
-import { RouteLink, useRouter } from '../../shell/router';
+import { useRouter } from '../../shell/router';
+import { WayBack } from '../../shell/wayBack';
 import { ConfirmTicket } from './ConfirmTicket';
 import { SuggestedArticles } from './SuggestedArticles';
 import styles from './Requester.module.scss';
@@ -17,7 +18,7 @@ const NewTicketScreen: React.FC = () => {
     return <ConfirmTicket ticketNumber={location.query.confirm} onConfirmed={open} />;
   }
   return (
-    <Page title={requesterStrings.newTitle} subtitle={requesterStrings.newSubtitle} back={<RouteLink to="/tickets">{requesterStrings.backToTickets}</RouteLink>}>
+    <Page title={requesterStrings.newTitle} subtitle={requesterStrings.newSubtitle} back={<WayBack usual={{ to: '/tickets' }} />}>
       <div className={styles.newTicket}>
         <Surface><TicketForm onCreated={open} onSubject={setSubject} /></Surface>
         <div><SuggestedArticles subject={subject} /><NextSteps /></div>

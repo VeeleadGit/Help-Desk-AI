@@ -8,7 +8,7 @@ import { OPEN_STATUSES, type IPerson, type ITicket, TICKET_PRIORITIES } from '..
 import { format, supervisorStrings as text } from '../../loc';
 import { finishedAt, type IAgentNumbers, type IAnalyticsNumbers, type IDashboardNumbers } from '../../rules';
 import { useServices } from '../../shell/context';
-import { RouteLink } from '../../shell/router';
+import { WayBack } from '../../shell/wayBack';
 import { ActivityTable } from './ActivityTable';
 import { scoreText } from './agentColumns';
 import { Counts } from './Counts';
@@ -33,7 +33,7 @@ const AgentReportScreen: React.FC = () => {
   const people = [...(agents.data?.data ?? [])].sort((a, b) => a.agent.person.name.localeCompare(b.agent.person.name));
 
   return (
-    <Page title={text.reportsTitle} subtitle={text.performanceHint} back={<RouteLink to="/analytics" query={{ tab: 'agents' }}>{text.backToReports}</RouteLink>} commands={
+    <Page title={text.reportsTitle} subtitle={text.performanceHint} back={<WayBack usual={{ to: '/analytics', query: { tab: 'agents' } }} />} commands={
       <>
         <RefreshButton onClick={agents.refresh} disabled={agents.isLoading} />
         <DefaultButton iconProps={{ iconName: 'Download' }} text={text.exportTickets} title={text.exportTicketsHint} disabled={exporting.isBusy || !agents.data}

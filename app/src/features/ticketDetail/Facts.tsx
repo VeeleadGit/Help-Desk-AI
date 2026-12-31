@@ -7,7 +7,7 @@ import { firstReplyMet } from '../../rules';
 import type { ITicketDetail } from '../../services/contracts';
 import styles from './TicketDetail.module.scss';
 
-/** Everything known about the ticket, as a list of names and values. In a narrow web part only what decides the next step, until asked for the rest. */
+/** Everything known about the ticket, in a strip above the conversation. In a narrow web part only what decides the next step, until asked for the rest. */
 export const Facts: React.FC<{ detail: ITicketDetail; isStaff: boolean }> = ({ detail, isStaff }) => {
   const { ticket, sla } = detail;
   const [isOpen, setIsOpen] = React.useState(false);
@@ -20,10 +20,9 @@ export const Facts: React.FC<{ detail: ITicketDetail; isStaff: boolean }> = ({ d
   const row = (label: string, value: React.ReactNode, isShown: boolean = true): React.ReactNode =>
     line(label, value, isShown, `${styles.fact} ${isOpen ? '' : styles.foldedFact}`);
   return (
-    <section className={styles.facts} aria-labelledby="hd-facts-title">
-      <h2 id="hd-facts-title" className={styles.factsTitle}>{strings.factsTitle}</h2>
-      {/* Staff see the people in the card above. */}
-      {!isStaff && <People detail={detail} isStaff={false} />}
+    <section className={`${styles.facts} ${isStaff ? '' : styles.factsOwn}`} aria-labelledby="hd-facts-title">
+      <h2 id="hd-facts-title" className={styles.visuallyHidden}>{strings.factsTitle}</h2>
+      <People detail={detail} isStaff={isStaff} />
       <dl id="hd-facts" className={styles.factGrid}>
         {main(strings.factPriority, <PriorityBadge priority={ticket.priority} />)}
         {main(strings.factDue, formatDateTime(ticket.dueAt), !isStaff && showsDue && !!ticket.dueAt)}
@@ -35,7 +34,6 @@ export const Facts: React.FC<{ detail: ITicketDetail; isStaff: boolean }> = ({ d
         {row(strings.factSubCategory, ticket.subCategoryName)}
         {row(strings.factType, typeText(ticket.type))}
         {row(strings.factChannel, channelText(ticket.channel), isStaff)}
-        {row(strings.factCreated, formatDateTime(ticket.createdAt), !isStaff)}
         {row(strings.factResolved, formatDateTime(ticket.resolvedAt), !isStaff && !!ticket.resolvedAt)}
         {row(strings.factClosed, formatDateTime(ticket.closedAt), !isStaff && !!ticket.closedAt)}
         {row(strings.factReopened, formatNumber(ticket.reopenCount), ticket.reopenCount > 0)}
@@ -50,7 +48,7 @@ export const Facts: React.FC<{ detail: ITicketDetail; isStaff: boolean }> = ({ d
 };
 
 /** Who asked and who works on it. */
-export const People: React.FC<{ detail: ITicketDetail; isStaff: boolean }> = ({ detail: { ticket }, isStaff }) => (
+const People: React.FC<{ detail: ITicketDetail; isStaff: boolean }> = ({ detail: { ticket }, isStaff }) => (
   <div className={styles.people}>
     <Contact role={strings.factRequester} name={ticket.requester.name} text={isStaff ? ticket.requester.email : undefined} />
     <Contact role={strings.factAgent} name={ticket.assignedAgent?.name} />

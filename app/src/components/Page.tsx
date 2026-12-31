@@ -8,7 +8,7 @@ export interface IPageProps {
   subtitle?: React.ReactNode;
   /** Buttons on the right of the title. */
   commands?: React.ReactNode;
-  /** Link back to a list. */
+  /** Way back, when the usual one of `PageBackContext` does not fit. */
   back?: React.ReactNode;
   /** For the start page of a role: a short coloured band instead of the large title. */
   isWelcome?: boolean;
@@ -20,6 +20,9 @@ export interface IPageProps {
   isFill?: boolean;
   children?: React.ReactNode;
 }
+
+/** The way back of the open page, for pages that bring none. The shell knows it. */
+export const PageBackContext = React.createContext<React.ReactNode>(undefined);
 
 let isFocusWanted = false;
 /** Called by the shell when another screen opens: the title of that screen then takes the focus. */
@@ -38,9 +41,11 @@ export function useTitleFocus(heading: React.RefObject<HTMLElement>): void {
 }
 
 /** Frame of every screen. The title gets the focus after navigation, so a screen reader reads it. */
-export const Page: React.FC<IPageProps> = ({ title, subtitle, commands, back, isWelcome, icon, isTitleHidden, isFill, children }) => {
+export const Page: React.FC<IPageProps> = ({ title, subtitle, commands, back: ownBack, isWelcome, icon, isTitleHidden, isFill, children }) => {
   const heading = React.useRef<HTMLHeadingElement>(null);
   useTitleFocus(heading);
+  const usualBack = React.useContext(PageBackContext);
+  const back = ownBack ?? usualBack;
   return (
   <section className={`${styles.page} ${isFill ? styles.pageFill : ''}`} aria-labelledby="hd-page-title">
     {back && <div className={styles.back}>{back}{commands && <div className={styles.commands}>{commands}</div>}</div>}

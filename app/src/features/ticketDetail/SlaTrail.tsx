@@ -3,7 +3,6 @@ import { Badge, formatDateTime, slaText, Tat, type Tone } from '../../components
 import { format, sharedStrings, ticketDetailStrings as strings } from '../../loc';
 import { firstReplyMet } from '../../rules';
 import type { ITicketDetail } from '../../services/contracts';
-import { People } from './Facts';
 import styles from './TicketDetail.module.scss';
 
 interface IStep {
@@ -13,7 +12,7 @@ interface IStep {
   text?: React.ReactNode;
 }
 
-/** Ownership and SLA: the state, the reason of a delay, and what happened when. Staff only. */
+/** SLA and timeline: the state, the reason of a delay, and what happened when. Staff only. */
 export const SlaTrail: React.FC<{ detail: ITicketDetail; onShowAll: () => void }> = ({ detail, onShowAll }) => {
   const { ticket, sla } = detail;
   const { tat } = sla;
@@ -34,7 +33,6 @@ export const SlaTrail: React.FC<{ detail: ITicketDetail; onShowAll: () => void }
         <h2 id="hd-trail-title" className={styles.factsTitle}>{strings.trailTitle}</h2>
         <Badge tone={tone}>{label}</Badge>
       </div>
-      <People detail={detail} isStaff />
       {tat && (
         <dl className={styles.trailFigures}>
           <div className={styles.fact}><dt>{strings.factTat}</dt><dd><Tat sla={sla} /></dd></div>

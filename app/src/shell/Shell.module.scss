@@ -339,21 +339,6 @@ button.account {
   min-height: var(--hd-app-height, 480px);
   min-width: 0;
 }
-.licence {
-  border-bottom: 1px solid var(--hd-border);
-  summary {
-    padding: var(--hd-space-s) 0;
-    cursor: pointer;
-    overflow-wrap: anywhere;
-    @include focusRing;
-  }
-  pre {
-    margin: 0 0 var(--hd-space-m);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-size: 12px;
-  }
-}
 
 /* Forced colours take away the orange line and the fill. */
 @media (forced-colors: active) {

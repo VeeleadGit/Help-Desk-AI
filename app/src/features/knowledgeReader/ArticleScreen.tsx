@@ -1,11 +1,12 @@
 import * as React from 'react';
 import type { IArticle, IArticleContent } from '../../domain';
 import { ArticleStatusBadge, AsyncView, EmptyState, formatDate, InlineMessage, Page, RichText, Section, Surface, useAsync } from '../../components';
-import { format, knowledgeReaderStrings, sharedStrings, supervisorStrings } from '../../loc';
+import { format, knowledgeReaderStrings, sharedStrings } from '../../loc';
 import { isEmptyHtml } from '../../services';
 import { useApp } from '../../shell/context';
 import { VIEW_HOME, ViewContext } from '../../shell/menu';
 import { RouteLink, useRouter } from '../../shell/router';
+import { WayBack } from '../../shell/wayBack';
 import { HelpLink } from './ArticleListScreen';
 import styles from './KnowledgeReader.module.scss';
 import { neighboursOf } from './readingList';
@@ -26,8 +27,7 @@ const ArticleScreen: React.FC = () => {
   const state = { ...content, data: isCurrent ? content.data : undefined };
   const isSlow = useIsSlow(state.isLoading && !state.data, params.id);
 
-  // Articles are opened from an answer, a ticket or the search. The start page of the current role is the one place all of them share.
-  const back = <RouteLink to={VIEW_HOME[view]}>{view === 'requester' ? knowledgeReaderStrings.backToStart : supervisorStrings.backToToday}</RouteLink>;
+  const back = <WayBack usual={{ to: VIEW_HOME[view] }} />;
 
   return (
     <Page title={state.data?.article.title ?? knowledgeReaderStrings.title} back={back}>

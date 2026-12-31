@@ -10,6 +10,7 @@ import { isStoredSetting, refNumber, settingChanges } from '../../rules';
 import { useServices } from '../../shell/context';
 import { FROM_AUDIT, ViewContext } from '../../shell/menu';
 import { RouteLink } from '../../shell/router';
+import { WayBack } from '../../shell/wayBack';
 import { auditValueText, iconOf, rememberAudit } from '../ticketDetail';
 import { PeriodFilter, RefreshButton } from './PeriodFilter';
 import type { PeriodKey } from './periods';
@@ -69,7 +70,7 @@ const AuditScreen: React.FC = () => {
 
   return (
     <Page icon={isAdminView ? 'History' : undefined} title={text.auditTitle} subtitle={text.auditHint}
-      back={!isAdminView && <RouteLink to="/configuration">{text.backToConfiguration}</RouteLink>} commands={
+      back={isAdminView ? undefined : <WayBack usual={{ to: '/configuration' }} />} commands={
       <>
         <RefreshButton onClick={list.reload} disabled={list.isLoading} />
         <DefaultButton iconProps={{ iconName: 'Download' }} text={sharedStrings.exportCsv} disabled={exporting.isBusy || list.items.length === 0}

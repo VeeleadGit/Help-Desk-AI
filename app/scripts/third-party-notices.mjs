@@ -1,8 +1,8 @@
 /**
  * Lists the packages whose code is in the bundles, with their licence texts.
- *   node scripts/third-party-notices.mjs            writes src/shell/thirdPartyNotices.json, which the app shows under "Licences"
+ *   node scripts/third-party-notices.mjs            writes deployment/THIRD-PARTY-NOTICES.txt, which is delivered with the package
  *   node scripts/third-party-notices.mjs --check    fails when that file is out of date
- *   node scripts/third-party-notices.mjs <file>     writes a text file as well as the check
+ *   node scripts/third-party-notices.mjs <file>     writes a copy as well as the check
  * It bundles both entry points once without the SharePoint Framework tools and reads which packages webpack used.
  */
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -16,9 +16,7 @@ const require = createRequire(join(app, 'package.json'));
 const webpack = require('webpack');
 const tools = join(app, '..', 'demo', 'tools');
 const [argument] = process.argv.slice(2);
-const inApp = join(app, 'src', 'shell', 'thirdPartyNotices.json');
-// The screen that shows the list is part of the bundle.
-if (!argument && !existsSync(inApp)) { writeFileSync(inApp, '[]\n'); }
+const delivered = join(app, '..', 'deployment', 'THIRD-PARTY-NOTICES.txt');
 const work = mkdtempSync(join(tmpdir(), 'notices-'));
 
 const stats = await new Promise((done, fail) => webpack({
@@ -50,15 +48,15 @@ const parts = [...folders].map(folder => {
   return { name, version, license: license ?? 'not stated', text: file ? readFileSync(join(folder, file), 'utf8').trim() : 'No licence file is in the package.' };
 }).sort((a, b) => a.name.localeCompare(b.name));
 
-const json = `${JSON.stringify(parts, null, 2)}\n`;
+const text = `Third-party software in the SharePoint package\n\nReact and the SharePoint Framework come from SharePoint itself and are not included.\n\n${
+  parts.map(part => `${part.name} ${part.version} (${part.license})`).join('\n')}\n${parts.map(part => `\n${'='.repeat(80)}\n${part.name} ${part.version}\n${'='.repeat(80)}\n${part.text}\n`).join('')}`.replace(/\r\n/g, '\n');
 if (!argument) {
-  writeFileSync(inApp, json);
-} else if (!existsSync(inApp) || readFileSync(inApp, 'utf8') !== json) {
-  console.error('src/shell/thirdPartyNotices.json is out of date: customers would read the licences of other versions. Run "npm run notices".');
+  writeFileSync(delivered, text);
+} else if (!existsSync(delivered) || readFileSync(delivered, 'utf8').replace(/\r\n/g, '\n') !== text) {
+  console.error('deployment/THIRD-PARTY-NOTICES.txt is out of date: customers would read the licences of other versions. Run "npm run notices".');
   process.exit(1);
 }
 if (argument && argument !== '--check') {
-  writeFileSync(resolve(argument), `Third-party software in the SharePoint package\n\nReact and the SharePoint Framework come from SharePoint itself and are not included.\n\n${
-  parts.map(part => `${part.name} ${part.version} (${part.license})`).join('\n')}\n${parts.map(part => `\n${'='.repeat(80)}\n${part.name} ${part.version}\n${'='.repeat(80)}\n${part.text}\n`).join('')}`);
+  writeFileSync(resolve(argument), text);
 }
 console.log(`${parts.length} packages, licences: ${[...new Set(parts.map(part => part.license))].join('; ')}. Without a licence file: ${missing.join(', ') || 'none'}`);

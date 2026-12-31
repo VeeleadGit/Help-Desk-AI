@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import * as React from 'react';
@@ -127,12 +127,33 @@ describe('HelpdeskApp', () => {
   });
 
 
-  it('names the time zone of the dates and shows the licence texts of included libraries (QA-11, MKT-5)', async () => {
+  it('names the time zone of the dates, without links to pages outside the helpdesk (QA-11)', async () => {
     open(createWorld(), 'rita');
-    expect(await screen.findByText('Times: (UTC+00:00) Dublin, Edinburgh, Lisbon, London')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('link', { name: 'Third-party licenses' }));
-    const entry = await screen.findByText(/^mammoth .*BSD-2-Clause/);
-    expect(entry.closest('details')).toHaveTextContent('Redistributions in binary form must reproduce the above copyright notice');
+    const footer = (await screen.findByText('Times: (UTC+00:00) Dublin, Edinburgh, Lisbon, London')).closest('footer') as HTMLElement;
+    expect(within(footer).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('leads back from every page, to the page the user came from', async () => {
+    const world = createWorld();
+    await world.as('rita').services.tickets.create({ title: 'Printer', descriptionHtml: '', priority: 'Low', type: 'Request', channel: 'Portal' });
+    window.location.hash = '#/requester/home';
+    open(world, 'rita');
+    const main = await screen.findByRole('main');
+    const wayBack = (): HTMLElement | null => within(main).queryByRole('link', { name: /^Back to/ });
+    await userEvent.click((await within(main).findAllByRole('link', { name: /Printer/ }))[0]);
+    await waitFor(() => expect(wayBack()).toHaveTextContent('Back to dashboard'));
+    act(() => { window.location.hash = '#/requester/notifications'; });
+    await waitFor(() => expect(wayBack()).toHaveTextContent('Back to dashboard'));
+    await userEvent.click(within(screen.getByRole('navigation', { name: 'Helpdesk navigation' })).getByRole('link', { name: /My tickets/ }));
+    await waitFor(() => expect(within(main).getByRole('heading', { level: 1 })).toHaveTextContent('My tickets'));
+    expect(wayBack()).toHaveTextContent('Back to dashboard');
+    await userEvent.click((await within(main).findAllByRole('link', { name: /Printer/ }))[0]);
+    await waitFor(() => expect(wayBack()).toHaveTextContent('Back to my tickets'));
+    await userEvent.click(wayBack() as HTMLElement);
+    await waitFor(() => expect(wayBack()).toHaveTextContent('Back to dashboard'));
+    await userEvent.click(wayBack() as HTMLElement);
+    await waitFor(() => expect(window.location.hash).toBe('#/requester/home'));
+    await waitFor(() => expect(wayBack()).not.toBeInTheDocument());
   });
 
   it('finds tickets by number and articles by word', async () => {

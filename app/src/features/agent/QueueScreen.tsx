@@ -10,7 +10,6 @@ import { agentStrings as strings, format, sharedStrings, ticketDetailStrings } f
 import type { ISlaInfo } from '../../services/contracts';
 import { useApp } from '../../shell/context';
 import { RouteLink, useRouter } from '../../shell/router';
-import { useBackToAdmin } from '../../shell/useBackToAdmin';
 import { AssignDialog, rememberList, TakeOverDialog, useAgents, useAutoRefresh, useClassificationChoices } from '../ticketDetail';
 import { BulkBar } from './BulkBar';
 import { DelegateDialog } from './DelegateDialog';
@@ -52,7 +51,6 @@ export function queueText(queue: QueueName, isSupervisor: boolean): string {
 
 /** `/tickets` for agents and supervisors. List, filters and order are in the address, so that a link shows the same rows. */
 const QueueScreen: React.FC = () => {
-  const backToAdmin = useBackToAdmin();
   const { role } = useApp();
   const { location, navigate } = useRouter();
   const isSupervisor = role === 'supervisor';
@@ -68,7 +66,7 @@ const QueueScreen: React.FC = () => {
   const counts = useQueueCounts(queues, version);
 
   return (
-    <Page title={strings.queueTitle} back={backToAdmin} commands={
+    <Page title={strings.queueTitle} commands={
       !isSupervisor && <DefaultButton text={strings.delegate} onClick={() => setIsDelegating(true)} />
     }>
       <Surface>

@@ -102,7 +102,7 @@ describe('article', () => {
     const file = screen.getByRole('link', { name: /Form\.docx/ });
     expect(file).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.getByRole('link', { name: 'Create ticket' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to start page' })).toHaveAttribute('href', '#/requester/home');
+    expect(screen.getByRole('link', { name: 'Back to dashboard' })).toHaveAttribute('href', '#/requester/home');
     expect((await axe(container)).violations).toEqual([]);
   });
 

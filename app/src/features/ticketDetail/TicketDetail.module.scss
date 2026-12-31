@@ -322,12 +322,10 @@
 .side > * {
   margin: 0;
 }
-.trail,
-.facts {
+.trail {
   padding: 14px 20px;
 }
-.trail .recentHeader,
-.facts > .factsTitle {
+.trail .recentHeader {
   align-items: center;
   margin: 0 -20px 8px;
   padding: 0 20px 10px;
@@ -541,11 +539,22 @@
   @include focusRing;
 }
 
-/* ==== Details: the people first, then short facts in two columns ==== */
+/* ==== Details: a strip above the conversation, the people first, then short facts with a line between them ==== */
+.facts {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+  margin-bottom: 10px;
+  padding: 10px 20px;
+}
 .people {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  min-width: 0;
+  padding-right: 20px;
 }
 .contact {
   display: flex;
@@ -582,13 +591,17 @@
 }
 .factGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hd-border);
+  flex: 1 1 0;
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+  // The line at the start of each row lies under the edge.
+  overflow: clip;
+  gap: 8px 0;
+  min-width: min(100%, 420px);
   .fact {
     display: block;
-    padding: 0;
+    margin-left: -1px;
+    padding: 0 16px;
+    border-left: 1px solid var(--hd-border);
     dt {
       margin-bottom: 1px;
       font-size: 12px;
@@ -856,10 +869,6 @@
   align-items: center;
   gap: 12px;
 }
-.trail .people {
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--hd-border);
-}
 @container (max-width: 640px) {
   .stages li {
     padding: 0 6px 0 12px;
@@ -911,5 +920,37 @@
     &:last-child {
       padding-right: 4px;
     }
+  }
+}
+
+/* Requesters have no timeline beside the conversation. Its dates stand in the strip, which needs wider columns for them. */
+.layoutWide {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 801px) {
+  .factsOwn {
+    .people {
+      flex-direction: column;
+    }
+    .factGrid {
+      grid-template-columns: repeat(auto-fit, minmax(184px, 1fr));
+    }
+  }
+}
+@container (max-width: 800px) {
+  .facts {
+    display: block;
+    padding: 12px 16px;
+  }
+  .people {
+    padding: 0 0 12px;
+  }
+  .factGrid .fact {
+    margin: 0;
+    padding: 0 8px 0 0;
+    border: 0;
+  }
+  .factGrid .foldedFact {
+    display: none;
   }
 }

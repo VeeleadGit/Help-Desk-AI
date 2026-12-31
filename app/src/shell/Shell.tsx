@@ -1,6 +1,6 @@
 import { SearchBox } from '@fluentui/react';
 import * as React from 'react';
-import { EmptyState, ErrorBoundary, IconButton, Loading, Logo, requestTitleFocus, useDismissQuestion, useMessages } from '../components';
+import { EmptyState, ErrorBoundary, IconButton, Loading, Logo, PageBackContext, requestTitleFocus, useDismissQuestion, useMessages } from '../components';
 import { NotificationBell } from '../features/notifications/NotificationBell';
 import { SetupNotice } from '../features/setup';
 import { format, shellStrings } from '../loc';
@@ -16,6 +16,7 @@ import styles from './Shell.module.scss';
 import { AppLayoutContext } from './useAppLayout';
 import { FullWindowContext } from './useFullWindow';
 import { useMenuCounts } from './useMenuCounts';
+import { usualWayBack } from './wayBack';
 
 const EMAIL_RETRY_MS = 10 * 60000;
 const STAFF_TASKS_MS = 60000;
@@ -245,7 +246,9 @@ export const Shell: React.FC = () => {
                     <ParamsProvider params={match.params}>
                       <React.Suspense fallback={<Loading shape="page" />}>
                         {/* A new key per address: a form never keeps the values of another item. */}
-                        <ViewContext.Provider value={view}><Screen key={address} /></ViewContext.Provider>
+                        <ViewContext.Provider value={view}>
+                          <PageBackContext.Provider value={usualWayBack(path, view)}><Screen key={address} /></PageBackContext.Provider>
+                        </ViewContext.Provider>
                       </React.Suspense>
                     </ParamsProvider>
                   ) : (
@@ -258,9 +261,6 @@ export const Shell: React.FC = () => {
               <footer className={styles.footer}>
                 <span>{product.name} {host.appVersion}</span>
                 <span>{format(shellStrings.timesIn, site.timeZone.label || site.timeZone.id)}</span>
-                <a href={product.publisher.supportUrl} target="_blank" rel="noopener noreferrer" data-interception="off">{shellStrings.support}</a>
-                <a href={product.publisher.privacyUrl} target="_blank" rel="noopener noreferrer" data-interception="off">{shellStrings.privacy}</a>
-                <RouteLink to="/licences">{shellStrings.licences}</RouteLink>
               </footer>
             </div>
         </div>

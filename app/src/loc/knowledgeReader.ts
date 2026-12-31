@@ -3,7 +3,6 @@ import { defineStrings } from './define';
 /** Texts of the article list and the reader. Owner: jr. */
 export const knowledgeReaderStrings = defineStrings('knowledgeReader', {
   title: 'Knowledge base',
-  backToStart: 'Back to start page',
   subtitle: 'Approved articles and instructions',
   filters: 'Find articles',
   search: 'Search',

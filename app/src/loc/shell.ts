@@ -50,9 +50,9 @@ export const shellStrings = defineStrings('shell', {
   goHome: 'Go to home page',
   startFailedTitle: 'The helpdesk could not be loaded',
   timesIn: 'Times: {0}',
-  support: 'Support',
-  privacy: 'Privacy',
-  licences: 'Third-party licenses',
-  licencesIntro: 'This app contains the open-source software listed here. React and the SharePoint Framework come from SharePoint itself.',
-  licenceOf: '{0} {1}, license {2}'
+  backToTicket: 'Back to previous ticket',
+  backToSearch: 'Back to search results',
+  backToNotifications: 'Back to notifications',
+  backToDueDates: 'Back to SLA overview',
+  backToAgentReport: 'Back to agent report'
 });

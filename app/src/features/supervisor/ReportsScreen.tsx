@@ -4,7 +4,6 @@ import { DefaultButton, Page, SideLayout } from '../../components';
 import { sharedStrings, supervisorStrings as text } from '../../loc';
 import { useServices } from '../../shell/context';
 import { useRouter } from '../../shell/router';
-import { useBackToAdmin } from '../../shell/useBackToAdmin';
 import { AgentsPart } from './AgentsPart';
 import { OverviewPart } from './OverviewPart';
 import { PeriodFilter } from './PeriodFilter';
@@ -23,7 +22,6 @@ const TABS: readonly { key: Tab; icon: string; title: () => string }[] = [
 const ReportsScreen: React.FC = () => {
   const { reports } = useServices();
   const { location, navigate } = useRouter();
-  const backToAdmin = useBackToAdmin();
   const period = usePeriod(REPORT_PERIODS, 'last30Days');
   const exporting = useExport();
   const [round, setRound] = React.useState(0);
@@ -31,7 +29,7 @@ const ReportsScreen: React.FC = () => {
   const tab = TABS.find(({ key }) => key === location.query.tab)?.key ?? (location.path === '/performance' ? 'agents' : 'overview');
 
   return (
-    <Page isFill title={text.analyticsTitle} back={backToAdmin} commands={
+    <Page isFill title={text.analyticsTitle} commands={
       <>
         <DefaultButton iconProps={{ iconName: 'Refresh' }} text={sharedStrings.refresh} onClick={() => {
           reports.refresh();

@@ -9,12 +9,16 @@ export interface INavigateOptions {
   replace?: boolean;
   /** Leaves even when a form has unsaved changes. For use after saving. */
   force?: boolean;
+  /** Returns to a page of the trail, which ends there again. */
+  isBack?: boolean;
 }
 
 export interface IRouter {
   location: ILocation;
   /** Parameters of the open screen, for example `{ id: '12' }`. */
   params: Record<string, string>;
+  /** The pages before the open one, the latest last. Empty after a change of the role. */
+  trail: readonly ILocation[];
   navigate: (path: string, options?: INavigateOptions) => void;
   /** Address for a link, relative to the page. */
   href: (path: string, options?: Pick<INavigateOptions, 'role' | 'query'>) => string;
@@ -45,17 +49,36 @@ function resolve(hash: string, roles: readonly Role[], fallbackRole: Role): ILoc
   return { role: fallbackRole, path: HOME_PATH[fallbackRole], query: {} };
 }
 
+const MAX_TRAIL = 20;
+const isSamePage = (a: ILocation, b: ILocation): boolean => a.role === b.role && a.path === b.path;
+
+/** The trail after a step from `left` to `next`. A change of filters is no step. */
+function followTrail(trail: readonly ILocation[], left: ILocation, next: ILocation, step: 'forward' | 'back' | 'instead'): readonly ILocation[] {
+  if (left.role !== next.role) {
+    return [];
+  }
+  if (isSamePage(left, next) || step === 'instead') {
+    return trail;
+  }
+  if (step === 'back') {
+    const index = trail.map(page => isSamePage(page, next)).lastIndexOf(true);
+    return trail.slice(0, Math.max(index, 0));
+  }
+  return [...trail, left].slice(-MAX_TRAIL);
+}
+
 /**
  * Router on the hash of the page address. It listens to `hashchange` and writes only its own hash, so it never touches
  * SharePoint's own navigation. Hashes that do not start with a role (page anchors) are ignored.
  */
 export const RouterProvider: React.FC<IRouterProviderProps> = ({ roles, initialRole, confirmLeave, children }) => {
   const [location, setLocation] = React.useState(() => resolve(startHash(window.location), roles, initialRole));
+  const trail = React.useRef<readonly ILocation[]>([]);
   const current = React.useRef(location);
   current.current = location;
   const blockers = React.useRef(new Set<object>());
 
-  const commit = React.useCallback((next: ILocation, replace: boolean): void => {
+  const commit = React.useCallback((next: ILocation, replace: boolean, step: 'forward' | 'back' | 'instead'): void => {
     const hash = buildHash(next.role, next.path, next.query);
     if (hash !== window.location.hash) {
       const url = `${window.location.pathname}${window.location.search}${hash}`;
@@ -65,6 +88,7 @@ export const RouterProvider: React.FC<IRouterProviderProps> = ({ roles, initialR
         window.history.pushState(window.history.state, '', url);
       }
     }
+    trail.current = followTrail(trail.current, current.current, next, step);
     current.current = next;
     setLocation(next);
   }, []);
@@ -92,7 +116,11 @@ export const RouterProvider: React.FC<IRouterProviderProps> = ({ roles, initialR
         return;
       }
       guarded(
-        () => commit(next, true),
+        // The buttons of the browser: back when it leads to the page before, otherwise a link or "forward".
+        () => {
+          const last = trail.current[trail.current.length - 1];
+          commit(next, true, last && isSamePage(last, next) ? 'back' : 'forward');
+        },
         () => window.history.pushState(window.history.state, '', buildHash(previous.role, previous.path, previous.query))
       ).catch(() => undefined);
     };
@@ -118,6 +146,7 @@ export const RouterProvider: React.FC<IRouterProviderProps> = ({ roles, initialR
   const router = React.useMemo<IRouter>(() => ({
     location,
     params: {},
+    trail: trail.current,
     navigate: (path, options = {}) => {
       const next: ILocation = { role: options.role ?? current.current.role, path, query: {} };
       const query = options.query ?? {};
@@ -129,13 +158,14 @@ export const RouterProvider: React.FC<IRouterProviderProps> = ({ roles, initialR
       });
       // Filters change only the query and replace the address. Another query as a new step, such as leaving "?edit=1", can lose input.
       const isFilter = !!options.replace && next.role === current.current.role && next.path === current.current.path;
+      const step = options.isBack ? 'back' : options.replace ? 'instead' : 'forward';
       if (options.force || isFilter) {
         if (options.force) {
           blockers.current.clear();
         }
-        commit(next, !!options.replace);
+        commit(next, !!options.replace, step);
       } else {
-        guarded(() => commit(next, !!options.replace)).catch(() => undefined);
+        guarded(() => commit(next, !!options.replace, step)).catch(() => undefined);
       }
     },
     href: (path, options = {}) => buildHash(options.role ?? location.role, path, options.query),
@@ -181,10 +211,11 @@ export interface ILinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorEl
   to: string;
   inRole?: Role;
   query?: Record<string, string | undefined>;
+  isBack?: boolean;
 }
 
 /** Link to a screen. Works with "open in new tab" and with the keyboard. */
-export const RouteLink: React.FC<ILinkProps> = ({ to, inRole, query, onClick, children, ...rest }) => {
+export const RouteLink: React.FC<ILinkProps> = ({ to, inRole, query, isBack, onClick, children, ...rest }) => {
   const router = useRouter();
   return (
     <a
@@ -196,7 +227,7 @@ export const RouteLink: React.FC<ILinkProps> = ({ to, inRole, query, onClick, ch
           return;
         }
         event.preventDefault();
-        router.navigate(to, { role: inRole, query });
+        router.navigate(to, { role: inRole, query, isBack });
       }}
       data-interception="off"
     >

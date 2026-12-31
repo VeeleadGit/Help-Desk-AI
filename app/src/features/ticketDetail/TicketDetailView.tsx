@@ -106,11 +106,9 @@ const LoadedTicket: React.FC<Pick<ITicketDetailViewProps, 'renderNotices' | 'onR
       </div>
       {isStaff && <StaffNotices detail={detail} />}
       {renderNotices?.(detail, refresh)}
-      <div className={styles.layout} aria-busy={isLoading}>
-        <div className={styles.side}>
-          {isStaff && <SlaTrail detail={detail} onShowAll={() => open('history')} />}
-          <Facts detail={detail} isStaff={isStaff} />
-        </div>
+      <Facts detail={detail} isStaff={isStaff} />
+      <div className={`${styles.layout} ${isStaff ? '' : styles.layoutWide}`} aria-busy={isLoading}>
+        {isStaff && <div className={styles.side}><SlaTrail detail={detail} onShowAll={() => open('history')} /></div>}
         <div className={styles.main}>
           <div className={styles.tabLine}>
           <Pivot aria-label={strings.tabs} headersOnly selectedKey={tab} getTabId={key => `hd-tab-${key}`} styles={{ root: { display: 'flex', flexWrap: 'wrap' } }}

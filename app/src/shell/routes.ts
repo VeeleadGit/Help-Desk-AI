@@ -21,7 +21,5 @@ export const allRoutes: readonly IRoute[] = [
   ...configurationRoutes,
   ...setupRoutes,
   ...adminRoutes,
-  { path: '/search', roles: ROLES, title: () => shellStrings.searchLabel, load: () => import(/* webpackChunkName: 'hd-search' */ './SearchScreen') },
-  // Licences of included libraries ask for their text to travel with the product (marketplace check, MKT-5).
-  { path: '/licences', roles: ROLES, title: () => shellStrings.licences, load: () => import(/* webpackChunkName: 'hd-licences' */ './LicencesScreen') }
+  { path: '/search', roles: ROLES, title: () => shellStrings.searchLabel, load: () => import(/* webpackChunkName: 'hd-search' */ './SearchScreen') }
 ];

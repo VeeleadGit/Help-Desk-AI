@@ -8,7 +8,7 @@ Status: prepared from the design. **Before submission qa2 must walk through ever
 
 > **{PRODUCT}, version {VERSION}. SharePoint Framework solution: one web part, one library component.**
 >
-> **Target.** This app targets larger organizations and enterprises; an administrator installs it. The title therefore contains our brand (policy 1100.7). A support link is in the app (policy 1100.5).
+> **Target.** This app targets larger organizations and enterprises; an administrator installs it. The title therefore contains our brand (policy 1100.7). The support, privacy and license links were removed from the app in 3.2.0 on request. Before submission, check policy 1100.5 (support link) and add a link again if it is still required.
 >
 > **Test path.** In your own tenant, no account from us is needed. Deploy the package, add the web part to a page on a non-root site, select "Start setup", then follow PDF part A. It covers all functions.
 >
