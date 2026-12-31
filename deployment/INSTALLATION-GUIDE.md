@@ -1,6 +1,6 @@
 # Install Helpdesk Hub in a Microsoft 365 environment
 
-Package: `HelpdeskHub-3.0.0.sppkg`
+Package: `HelpdeskHub-3.1.1.sppkg`
 
 ## 1. What the environment needs
 

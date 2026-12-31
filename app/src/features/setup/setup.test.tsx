@@ -124,7 +124,7 @@ describe('first run on a simulated SharePoint', () => {
     world.server.lists.splice(world.server.lists.indexOf(world.server.list(LIST.agents)), 1);
     openFirstRun(world, 'incomplete');
     await openWindow();
-    expect(screen.getByRole('combobox', { name: /^Employees(?! who)/ })).toHaveTextContent('Keep current assignment');
+    await waitFor(() => expect(screen.getByRole('combobox', { name: /^Employees(?! who)/ })).toHaveTextContent('Keep current assignment'));
     expect(within(screen.getByRole('table')).getByRole('row', { name: /^Agents\s*HD_Agents .* Missing$/ })).toBeInTheDocument();
     expect(screen.getByText(/^\d of 23 items will be created or completed/)).toBeInTheDocument();
   });

@@ -24,6 +24,8 @@ export interface IWorkTab {
   /** Where "View all" leads. */
   to: string;
   query?: Record<string, string>;
+  /** What the list is for, when it is empty. */
+  empty?: { title: string; text: string };
 }
 
 /** The work of the day in one card: a few lists as tabs, the most urgent ticket first. */
@@ -56,7 +58,7 @@ export const WorkList: React.FC<{ label: string; tabs: readonly IWorkTab[]; vers
       link={<RouteLink to={tab.to} query={tab.query}>{strings.showAll}</RouteLink>}>
       <DataTable label={tab.label} items={[...rows].slice(0, SHOWN)} columns={columns} getKey={row => row.ticket.id} isLoading={!tab.rows && list.isLoading}
         error={tab.rows ? undefined : list.error} onRetry={list.reload} isHighlighted={row => row.sla?.state === 'Breached'}
-        empty={<EmptyState icon="Completed" title={strings.empty} text="" />} />
+        empty={<EmptyState icon="Completed" title={tab.empty?.title ?? strings.empty} text={tab.empty?.text ?? ''} />} />
     </TabbedCard>
   );
 };

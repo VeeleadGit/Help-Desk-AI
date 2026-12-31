@@ -4,6 +4,7 @@ import { defineStrings } from './define';
 export const sharedStrings = defineStrings('shared', {
   loading: 'Loading',
   showData: 'Data table',
+  chartOther: 'Other',
   pinned: 'Pinned',
   moreActions: 'Actions for {0}',
   agoNow: 'Just now',

@@ -4,7 +4,7 @@ import { axe } from 'jest-axe';
 import * as React from 'react';
 import { AppError, type IFileUpload, type IPage, type IPerson } from '../domain';
 import {
-  ConfirmProvider, DataTable, DateInput, ErrorBoundary, FilePicker, FormField, type IColumn, MessagesProvider, NumberInput, PeoplePicker,
+  ConfirmProvider, DataTable, DateInput, donutParts, ErrorBoundary, FilePicker, FormField, type IColumn, MessagesProvider, NumberInput, PeoplePicker,
   RichText, RichTextEditor, SlaBadge, StatCard, Switch, TextInput, useAction, useConfirm, usePagedList
 } from '.';
 import { chooseOption } from '../testing/chooseOption';
@@ -234,5 +234,13 @@ describe('display', () => {
     const own = quiet.mock.calls.map(call => String(call[0])).filter(text => text.indexOf('[Helpdesk]') === 0);
     expect(own).toEqual(['[Helpdesk] A screen failed: Error']);
     quiet.mockRestore();
+  });
+});
+
+describe('parts of a total', () => {
+  it('puts the smallest parts together, so that five colours are enough', () => {
+    const items = [9, 7, 5, 3, 2, 1].map(value => ({ key: `k${value}`, label: `Part ${value}`, value }));
+    expect(donutParts(items.slice(0, 5))).toHaveLength(5);
+    expect(donutParts(items).map(({ label, value }) => `${label} ${value}`)).toEqual(['Part 9 9', 'Part 7 7', 'Part 5 5', 'Part 3 3', 'Other 3']);
   });
 });

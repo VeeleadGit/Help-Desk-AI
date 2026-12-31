@@ -93,11 +93,16 @@ export const Surface: React.FC<{ children?: React.ReactNode }> = ({ children }) 
 
 /** Main column and side column; one under the other when there is little room. */
 export const Columns: React.FC<{ main: React.ReactNode; side: React.ReactNode }> = ({ main, side }) => (
-  <div className={styles.columns}><div>{main}</div><div>{side}</div></div>
+  <div className={styles.sideBySide}><div>{main}</div><div>{side}</div></div>
 );
 
 /** Charts side by side. In a page with `isFill` they share the height that is left. */
 export const ChartGrid: React.FC<{ children?: React.ReactNode }> = ({ children }) => <div className={styles.chartGrid}>{children}</div>;
+
+/** Three charts, or a pair, in one low row above the lists of a dashboard. */
+export const ChartRow: React.FC<{ isPair?: boolean; children?: React.ReactNode }> = ({ isPair, children }) => (
+  <div className={`${styles.chartRow} ${isPair ? styles.chartRowPair : ''}`}>{children}</div>
+);
 
 /** Sections of a page as a line of tabs, the chosen one below. `nav` is a `Pivot` with `headersOnly`, `end` stands on the same line. */
 export const SideLayout: React.FC<{ nav: React.ReactNode; end?: React.ReactNode; children?: React.ReactNode }> = ({ nav, end, children }) => (

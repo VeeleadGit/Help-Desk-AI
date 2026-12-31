@@ -1,29 +1,25 @@
 import * as React from 'react';
 import {
-  AsyncView, CardGrid, categoryIcon, ChartData, ColumnChart, dayPart, EmptyState, firstName, formatAgo, formatMonth, formatMonthShort, type IChartSeries,
-  Initials, Page, PrimaryButton, Section, StatCard, TatShort, Tile, useAsync, ValueList
+  AsyncView, CardGrid, categoryIcon, ChartData, ChartRow, ColumnChart, Donut, EmptyState, formatAgo, formatMonth, formatMonthShort, type IChartSeries,
+  Page, PrimaryButton, Section, StatCard, TatShort, Tile, useAsync
 } from '../../components';
 import type { TicketStatus } from '../../domain';
 import { format, requesterStrings as strings } from '../../loc';
 import { useApp } from '../../shell/context';
 import { RouteLink, useRouter } from '../../shell/router';
-import { NotificationItems } from '../notifications/NotificationItems';
+import dashboard from '../dashboard/Dashboard.module.scss';
+import { RecentActivity, Steps } from '../dashboard/parts';
+import { WelcomeBand } from '../dashboard/WelcomeBand';
 import { useAutoRefresh } from '../ticketDetail';
 import styles from './Home.module.scss';
 import { type IHome, loadHome } from './loadHome';
 import type { ITicketRow } from './loadTickets';
 import { progressText, RequesterStatus } from './progress';
 
-const LATEST = 4;
+const LATEST = 6;
 const SERIES: readonly IChartSeries[] = [{ key: 'created', name: strings.homeCreated, tone: 'new' }, { key: 'resolved', name: strings.homeResolved, tone: 'done' }];
 
-/** "Good morning, Nadia", by the clock of the person. */
-export function greeting(name: string, now: Date = new Date()): string {
-  const part = dayPart(now);
-  return format(part === 'morning' ? strings.homeMorning : part === 'afternoon' ? strings.homeAfternoon : strings.homeEvening, firstName(name));
-}
-
-/** Dashboard of an employee: the own tickets, what happened, and the figures of the last months. */
+/** Dashboard of an employee: the figures of the last months first, then the own tickets, and what happened beside them. */
 const HomeScreen: React.FC = () => {
   const { services } = useApp();
   const home = useAsync(() => loadHome(services), [services]);
@@ -40,19 +36,18 @@ const HomeScreen: React.FC = () => {
               <StatCard icon="Accept" tone="success" label={strings.statusResolvedThisMonth} value={data.resolvedThisMonth} to="/tickets" query={{ status: 'resolvedThisMonth' }} />
               <StatCard icon="Ticket" tone="marker" label={strings.homeCardTotal} value={data.total} to="/tickets" />
             </CardGrid>
-            <div className={styles.main}>
+            <div className={dashboard.sideBySide}>
               <div>
-                <Section icon="Ticket" title={strings.homeRecent} commands={data.total > 0 && <RouteLink to="/tickets" className={styles.more}>{strings.showAll}</RouteLink>}>
+                {data.total > 0
+                  ? <ChartRow isPair><Months months={data.months} /><Categories categories={data.categories} /></ChartRow>
+                  : <Steps title={strings.homeSteps} items={[strings.homeStepCreate, strings.stepAssign, strings.stepUpdates, strings.stepReply]} />}
+                <Section icon="Ticket" title={strings.homeRecent} commands={data.total > 0 && <RouteLink to="/tickets" className={dashboard.more}>{strings.showAll}</RouteLink>}>
                   {data.recent.length > 0
                     ? <ul className={styles.tickets}>{data.recent.map(row => <TicketRow key={row.ticket.id} row={row} />)}</ul>
                     : <EmptyState icon="Ticket" title={strings.noTickets} text={strings.noTicketsHint} />}
                 </Section>
-                {data.total > 0 ? <Months months={data.months} /> : <NextSteps />}
               </div>
-              <div>
-                <Activity />
-                {data.total > 0 && <Categories categories={data.categories} />}
-              </div>
+              <RecentActivity count={LATEST} />
             </div>
           </>
         )}
@@ -68,18 +63,12 @@ const Head: React.FC<{ home: IHome | undefined }> = ({ home }) => {
   const { navigate } = useRouter();
   const waiting = home?.waiting ?? 0;
   return (
-    <div className={styles.head}>
-      <Initials name={person.name} />
-      <div className={styles.person}>
-        <h2>{greeting(person.name)}</h2>
-        <p>{home ? (home.open === 0 ? strings.homeOpenNone : home.open === 1 ? strings.homeOpenOne : format(strings.homeOpenMany, home.open)) : '\u00a0'}
-          {waiting > 0 && <> <RouteLink to="/tickets" query={{ status: 'Pending' }}>{waiting === 1 ? strings.homeOne : format(strings.homeMany, waiting)}</RouteLink></>}</p>
-        <p className={styles.address}>{person.name}{person.email && ` · ${person.email}`}</p>
-      </div>
-      <div className={styles.commands}>
-        <PrimaryButton iconProps={{ iconName: 'Add' }} text={strings.newTicket} onClick={() => navigate('/tickets/new')} />
-      </div>
-    </div>
+    <WelcomeBand note={<>{person.name}{person.email && ` · ${person.email}`}</>} summary={home && (
+      <>{home.open === 0 ? strings.homeOpenNone : home.open === 1 ? strings.homeOpenOne : format(strings.homeOpenMany, home.open)}
+        {waiting > 0 && <> <RouteLink to="/tickets" query={{ status: 'Pending' }}>{waiting === 1 ? strings.homeOne : format(strings.homeMany, waiting)}</RouteLink></>}</>
+    )}>
+      <PrimaryButton iconProps={{ iconName: 'Add' }} text={strings.newTicket} onClick={() => navigate('/tickets/new')} />
+    </WelcomeBand>
   );
 };
 
@@ -110,18 +99,6 @@ const TicketRow: React.FC<{ row: ITicketRow }> = ({ row: { ticket, sla } }) => {
   );
 };
 
-const Activity: React.FC = () => {
-  const { services, role } = useApp();
-  const latest = useAsync(async () => (await services.notifications.list(role, { pageSize: LATEST })).items.slice(0, LATEST), [services, role]);
-  return (
-    <Section icon="History" title={strings.homeActivity} commands={<RouteLink to="/notifications" className={styles.more}>{strings.showAll}</RouteLink>}>
-      <AsyncView state={latest} isEmpty={items => items.length === 0} empty={<EmptyState icon="Ringer" title={strings.homeNoActivity} text={strings.homeNoActivityHint} />}>
-        {items => <div className={styles.activity}><NotificationItems items={items} onChanged={latest.reload} /></div>}
-      </AsyncView>
-    </Section>
-  );
-};
-
 const Months: React.FC<Pick<IHome, 'months'>> = ({ months }) => (
   <Section icon="BarChart4" title={strings.homeMonths} subtitle={strings.homeMonthsHint}>
     <ColumnChart series={SERIES} points={months.map(({ month, created, resolved }) => ({
@@ -137,14 +114,7 @@ const Months: React.FC<Pick<IHome, 'months'>> = ({ months }) => (
 );
 
 const Categories: React.FC<Pick<IHome, 'categories'>> = ({ categories }) => (
-  <Section icon="Tag" title={strings.homeCategories}>
-    <ValueList label={strings.homeCategories} items={categories.map(({ name, count }) => ({ key: name || '-', label: name || strings.homeNoCategory, value: count }))} />
-  </Section>
-);
-
-/** For somebody without a ticket: what happens with the first one. */
-const NextSteps: React.FC = () => (
-  <Section icon="Document" title={strings.homeSteps}>
-    <ol className={styles.steps}>{[strings.homeStepCreate, strings.stepAssign, strings.stepUpdates, strings.stepReply].map(text => <li key={text}>{text}</li>)}</ol>
+  <Section icon="Tag" title={strings.homeCategories} subtitle={strings.homeCardTotal}>
+    <Donut label={strings.homeCategories} unit={strings.homeUnit} items={categories.map(({ name, count }) => ({ key: name || '-', label: name || strings.homeNoCategory, value: count }))} />
   </Section>
 );

@@ -152,6 +152,12 @@ export function themeVariables(theme: ITheme): Record<string, string> {
     '--hd-chart-new': theme.isInverted ? '#7376f1' : '#4f46e5',
     '--hd-chart-done': theme.isInverted ? '#149c8c' : '#0d9488',
     '--hd-chart-late': '#d9604c',
+    // Parts of a whole, always in this order. The first two are the ones above.
+    '--hd-part-1': theme.isInverted ? '#7376f1' : '#4f46e5',
+    '--hd-part-2': theme.isInverted ? '#149c8c' : '#0d9488',
+    '--hd-part-3': theme.isInverted ? '#c27c10' : '#d97706',
+    '--hd-part-4': theme.isInverted ? '#2f8fc9' : '#2f8ac4',
+    '--hd-part-5': theme.isInverted ? '#c4528f' : '#c2418f',
     // Outline of a page that is still being read.
     '--hd-bone': theme.isInverted ? '#1f2937' : '#e9edf3',
     '--hd-bone-light': theme.isInverted ? '#334155' : '#f8fafc',

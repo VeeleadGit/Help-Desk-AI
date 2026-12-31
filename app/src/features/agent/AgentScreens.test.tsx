@@ -271,6 +271,24 @@ describe('Agent area', () => {
     expect((await axe(container)).violations).toEqual([]);
   });
 
+  it('shows the own open tickets by status, and each status leads to its list', async () => {
+    await create();
+    await create();
+    await renderScreen(<DashboardScreen />, { role: 'agent', world });
+    const chart = await screen.findByRole('table', { name: 'My open tickets by status' });
+    expect(within(chart).getByRole('row', { name: 'Assigned 1' })).toBeInTheDocument();
+    expect(within(chart).getByRole('link', { name: 'Assigned' })).toHaveAttribute('href', '#/agent/tickets?queue=mine&status=Assigned');
+    expect(screen.getByRole('heading', { name: 'My tickets, last 7 days' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Recent activity' })).toBeInTheDocument();
+  });
+
+  it('explains itself to an agent without tickets', async () => {
+    await renderScreen(<DashboardScreen />, { role: 'agent', world });
+    expect(await screen.findByText('No tickets assigned to you')).toBeInTheDocument();
+    expect(await screen.findByText('No completed tickets this month')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'How tickets are handled' })).toBeInTheDocument();
+  });
+
   it('does not claim that every ticket has an agent, because the card counts only the own categories', async () => {
     await create({ title: 'No category', categoryId: undefined, subCategoryId: undefined });
     await renderScreen(<DashboardScreen />, { role: 'agent', world });

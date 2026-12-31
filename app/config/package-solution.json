@@ -3,7 +3,7 @@
   "solution": {
     "name": "Helpdesk Hub",
     "id": "5a8a66ea-50eb-4591-b8b2-2f2a09322432",
-    "version": "3.0.0.0",
+    "version": "3.1.1.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
@@ -32,7 +32,7 @@
         "title": "Helpdesk Hub",
         "description": "Ticketing and knowledge base for internal service teams, inside your own Microsoft 365 site.",
         "id": "86feeafe-4167-4dc9-bce1-1369ec547178",
-        "version": "3.0.0.0"
+        "version": "3.1.1.0"
       }
     ],
     "supportedLocales": [

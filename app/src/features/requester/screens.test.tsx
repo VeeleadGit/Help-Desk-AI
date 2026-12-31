@@ -7,7 +7,8 @@ import { clearTicketDraft, readTicketDraft, saveTicketDraft } from '../../servic
 import { createWorld, type ITestWorld } from '../../testing/harness';
 import { type IRenderOptions, renderScreen } from '../../testing/renderScreen';
 import { NETWORK, people, VPN } from '../../testing/seed';
-import HomeScreen, { greeting } from './HomeScreen';
+import { greeting } from '../dashboard/WelcomeBand';
+import HomeScreen from './HomeScreen';
 import MyTicketsScreen from './MyTicketsScreen';
 import NewTicketScreen from './NewTicketScreen';
 import RequesterTicketScreen from './RequesterTicketScreen';

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { sharedStrings } from '../loc';
+import { RouteLink } from '../shell/router';
 import styles from './components.module.scss';
 import { formatNumber, formatPercent } from './format';
 
@@ -181,3 +182,68 @@ export const ChartData: React.FC<{ children: React.ReactNode }> = ({ children })
     {children}
   </details>
 );
+
+export interface IDonutPart {
+  key: string;
+  label: string;
+  value: number;
+  /** The list behind the number. */
+  to?: string;
+  query?: Record<string, string | undefined>;
+}
+
+const partClass = [styles.part1, styles.part2, styles.part3, styles.part4, styles.part5];
+const GAP = 1.2;
+
+/** At most five parts: the smallest ones are put together. */
+export function donutParts(items: readonly IDonutPart[]): IDonutPart[] {
+  if (items.length <= partClass.length) {
+    return [...items];
+  }
+  const most = partClass.length - 1;
+  return [...items.slice(0, most), { key: '\u0000other', label: sharedStrings.chartOther, value: items.slice(most).reduce((sum, { value }) => sum + value, 0) }];
+}
+
+/** Parts of a total. The names and figures beside the ring are a table, so nothing is said by colour alone. */
+export const Donut: React.FC<{ label: string; unit: string; items: readonly IDonutPart[] }> = ({ label, unit, items }) => {
+  const [active, setActive] = React.useState<string | undefined>();
+  const parts = donutParts(items);
+  const total = parts.reduce((sum, { value }) => sum + value, 0);
+  const shown = parts.find(({ key }) => key === active);
+  const filled = parts.filter(({ value }) => value > 0).length;
+  let start = 0;
+  return (
+    <div className={styles.donut} onMouseLeave={() => setActive(undefined)}>
+      <div className={styles.ring} aria-hidden="true">
+        <svg viewBox="0 0 36 36">
+          <circle className={styles.ringTrack} cx="18" cy="18" r="15.9155" />
+          {parts.map(({ key, value }, index) => {
+            if (value <= 0) {
+              return null;
+            }
+            const length = (value / total) * 100;
+            const mark = filled > 1 ? Math.max(0.8, length - GAP) : 100;
+            const offset = -start;
+            start += length;
+            return (
+              <circle key={key} className={`${styles.donutPart} ${partClass[index]} ${shown && shown.key !== key ? styles.donutDim : ''}`} cx="18" cy="18" r="15.9155"
+                strokeDasharray={`${mark} ${100 - mark}`} strokeDashoffset={offset} onMouseEnter={() => setActive(key)} />
+            );
+          })}
+        </svg>
+        <span className={styles.ringText}><strong>{formatNumber(shown ? shown.value : total)}</strong><span>{shown ? shown.label : unit}</span></span>
+      </div>
+      <table className={styles.donutList}>
+        <caption className={styles.visuallyHidden}>{label}</caption>
+        <tbody>
+          {parts.map(({ key, label: name, value, to, query }, index) => (
+            <tr key={key} className={key === active ? styles.donutOn : undefined} onMouseEnter={() => setActive(key)}>
+              <th scope="row"><span><i className={`${styles.chartKey} ${partClass[index]}`} aria-hidden="true" />{to ? <RouteLink to={to} query={query}>{name}</RouteLink> : name}</span></th>
+              <td>{formatNumber(value)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};

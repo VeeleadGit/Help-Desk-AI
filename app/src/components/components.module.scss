@@ -672,7 +672,7 @@
   margin-bottom: 12px;
 }
 /* A wide main column and a narrow one beside it, or one under the other. */
-.columns {
+.sideBySide {
   display: grid;
   grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
   align-items: start;
@@ -688,7 +688,7 @@
 }
 /* Side by side only where a table beside the side card still shows all its columns (NARROW in DataTable.tsx). */
 @container (max-width: 1060px) {
-  .columns {
+  .sideBySide {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1625,7 +1625,8 @@ a.row:not(.rowCurrent):hover {
 }
 .chartPlot {
   position: relative;
-  height: 190px;
+  // A dashboard has lower charts than a report.
+  height: var(--chart-height, 190px);
 }
 .chartScale {
   position: absolute;
@@ -1823,8 +1824,8 @@ a.row:not(.rowCurrent):hover {
 .ring {
   position: relative;
   flex: none;
-  width: 132px;
-  height: 132px;
+  width: var(--ring-size, 132px);
+  height: var(--ring-size, 132px);
   svg {
     width: 100%;
     height: 100%;
@@ -3151,5 +3152,160 @@ dl dd .priority {
     tbody td {
       overflow-wrap: anywhere;
     }
+  }
+}
+
+/* ==== Parts of a total ==== */
+.part1 { --mark: var(--hd-part-1); }
+.part2 { --mark: var(--hd-part-2); }
+.part3 { --mark: var(--hd-part-3); }
+.part4 { --mark: var(--hd-part-4); }
+.part5 { --mark: var(--hd-part-5); }
+.donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  .ringText > span {
+    max-width: 72%;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.donut .donutPart {
+  stroke: var(--mark);
+  stroke-width: 4px;
+  transition: opacity 120ms;
+}
+.donut .ringTrack {
+  stroke-width: 4px;
+}
+.donut .donutDim {
+  opacity: 0.3;
+}
+.donutList {
+  flex: 1 1 150px;
+  min-width: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 18px;
+  th,
+  td {
+    padding: 4px 6px;
+  }
+  th {
+    color: var(--hd-text);
+    font-weight: 400;
+    text-align: left;
+    overflow-wrap: anywhere;
+    > span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+  td {
+    width: 1%;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  a {
+    border-radius: 4px;
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+      color: var(--hd-link);
+      text-decoration: underline;
+    }
+    @include focusRing;
+  }
+}
+.donutOn {
+  background: var(--hd-list-even);
+}
+
+/* ==== Numbers with a word about them, for the dashboards ==== */
+.cardGridExplained {
+  .card {
+    padding: 9px 14px;
+  }
+  .tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 16px;
+  }
+  .cardLabel {
+    color: var(--hd-text);
+    font-weight: 600;
+  }
+  .cardHint {
+    position: static;
+    flex: 1 0 100%;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    clip: auto;
+    color: var(--hd-text-subtle);
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+/* ==== One low row of charts, for the dashboards ==== */
+.chartRow {
+  --chart-height: 104px;
+  --ring-size: 122px;
+  display: grid;
+  // The cards bring their own distance to the next row.
+  gap: 0 10px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  > .section {
+    position: relative;
+    min-width: 0;
+  }
+  .chartLegend {
+    margin-bottom: 8px;
+  }
+  .ringBlock,
+  .donut {
+    flex-wrap: nowrap;
+    gap: 12px 18px;
+  }
+  .ringSide {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  // The switch for the figures stands in the head of the card, and the table opens below the chart.
+  .reading {
+    position: static;
+  }
+  .chartData {
+    margin-top: 0;
+    summary {
+      position: absolute;
+      top: 24px;
+      right: 18px;
+    }
+  }
+}
+.chartRowPair {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+@container (max-width: 1000px) {
+  .chartRow:not(.chartRowPair) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+@container (max-width: 700px) {
+  .chartRow,
+  .chartRow:not(.chartRowPair) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

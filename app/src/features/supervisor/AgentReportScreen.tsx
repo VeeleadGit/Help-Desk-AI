@@ -131,7 +131,7 @@ const ReportBody: React.FC<{ row?: IAgentNumbers; rows: IAgentNumbers[]; period:
             {data.activity.some(day => day.created + day.resolved + day.replies > 0)
               ? <ActivityTable days={data.activity} /> : <EmptyState icon="Clock" title={text.activityNone} />}
           </Section>
-          <div className={styles.columns}>
+          <div className={styles.sideBySide}>
             <Section title={text.byCategory}>
               <Counts label={text.byCategory} items={data.own.byCategory.map(({ key, count }) => ({ key, label: key || text.noCategory, count }))} />
             </Section>

@@ -5,9 +5,9 @@ import styles from './components.module.scss';
 import { formatNumber } from './format';
 
 /** `isCompact`: one low line above a work list. The hints are then read by screen readers and shown as tooltips. `isStrip`: many small
- * numbers in one row, above charts. */
-export const CardGrid: React.FC<{ isCompact?: boolean; isStrip?: boolean; children?: React.ReactNode }> = ({ isCompact, isStrip, children }) => (
-  <div className={isStrip ? `${styles.cardGrid} ${styles.cardGridCompact} ${styles.cardStrip}` : `${styles.cardGrid} ${isCompact ? styles.cardGridCompact : ''}`}>{children}</div>
+ * numbers in one row, above charts. `isExplained`: with `isCompact`, the hint stands under the label. */
+export const CardGrid: React.FC<{ isCompact?: boolean; isStrip?: boolean; isExplained?: boolean; children?: React.ReactNode }> = ({ isCompact, isStrip, isExplained, children }) => (
+  <div className={isStrip ? `${styles.cardGrid} ${styles.cardGridCompact} ${styles.cardStrip}` : `${styles.cardGrid} ${isCompact ? styles.cardGridCompact : ''} ${isExplained ? styles.cardGridExplained : ''}`}>{children}</div>
 );
 
 export type TileTone = 'accent' | 'marker' | 'info' | 'success' | 'warning' | 'danger';

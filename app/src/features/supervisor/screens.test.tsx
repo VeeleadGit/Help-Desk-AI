@@ -65,6 +65,15 @@ describe('today', () => {
     expect((await axe(container)).violations).toEqual([]);
   });
 
+  it('shows the open tickets by status with the same total as the number above', async () => {
+    await open(<TodayScreen />, '/dashboard');
+    const chart = await screen.findByRole('table', { name: 'Open tickets by status' });
+    const figures = within(chart).getAllByRole('cell').map(cell => Number(cell.textContent));
+    expect(figures.reduce((sum, value) => sum + value, 0)).toBe(5);
+    expect(within(chart).getByRole('link', { name: 'Escalated' })).toHaveAttribute('href', '#/supervisor/tickets?queue=open&status=Escalated');
+    expect(await screen.findByText('First response in time')).toBeInTheDocument();
+  });
+
   it('puts an escalated ticket first, also when it is not late', async () => {
     const world = createWorld(supervisorSeed());
     const late = world.db.tables.tickets.find(ticket => ticket.id === 1);

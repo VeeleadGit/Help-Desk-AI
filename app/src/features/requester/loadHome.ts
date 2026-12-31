@@ -7,7 +7,6 @@ import type { ITicketRow } from './loadTickets';
 const MOST = 1000;
 const RECENT = 5;
 const MONTHS = 6;
-const CATEGORIES = 5;
 const TEN_DAYS = 10 * 24 * 3600000;
 
 export interface IHomeMonth {
@@ -66,6 +65,6 @@ export async function loadHome(services: IServices): Promise<IHome> {
     total: items.length,
     recent: recent.map(ticket => ({ ticket, sla: sla[ticket.id], isPinned: false })),
     months,
-    categories: Array.from(counts, ([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, CATEGORIES)
+    categories: Array.from(counts, ([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count)
   };
 }
