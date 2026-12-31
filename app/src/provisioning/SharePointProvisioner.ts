@@ -3,12 +3,11 @@ import type { IWeb } from '@pnp/sp/webs';
 import { AppError, type IPerson, ROLES, type Role } from '../domain';
 import { guard, orUndefined, translateError } from '../data/sharepoint/errors';
 import { isOwner } from '../data/sharepoint/IdentityStore';
-import { SharePointAppSettingsStore, SharePointSettingsStore } from '../data/sharepoint/jsonStores';
+import { SharePointSettingsStore } from '../data/sharepoint/jsonStores';
 import { LIST, type ListName, ROLE_GROUP } from '../data/sharepoint/listNames';
 import { type IRights, type SharePointSite } from '../data/sharepoint/SharePointSite';
 import { SharePointReferenceStore } from '../data/sharepoint/ReferenceStore';
 import { columnLabels, setupContent } from '../loc/columns';
-import { product } from '../product';
 import type { SetupState } from '../services/contracts';
 import type { IMembers, IProvisioner, ISetupFinding, ISetupOptions, ISetupPeople, ISetupProgress, ISetupResult } from './contracts';
 import { addChoices, missingChoices, SHAREPOINT_TYPE, toFieldXml } from './fieldXml';
@@ -230,11 +229,6 @@ export class SharePointProvisioner implements IProvisioner {
       }
       if (result.failed.length === 0) {
         await attempt('HD-Content', async () => {
-          await new SharePointAppSettingsStore(this._site).seed({
-            TenantId: this._options.tenantId,
-            // Without the publisher's key no release is read, so the placeholder address is not stored.
-            ReleaseBaseUrl: product.releasePublicKeyJwk ? product.releaseBaseUrl : ''
-          });
           await this._addAgents(options.agents);
           if (options.addStarterSettings) {
             await addStarterContent(new SharePointReferenceStore(this._site), this._settings);
@@ -585,8 +579,6 @@ export class SharePointProvisioner implements IProvisioner {
       isShared: !isOwn,
       add: wanted.filter(item => !actual.some(row => row.PrincipalId === item.principal && row.RoleDefinitionBindings.some(level => level.Id === item.level))),
       remove: actual
-        // The AI backend reads the knowledge library. An application on any other list is foreign: it is reported and removed.
-        .filter(row => schema.name !== LIST.knowledge || !isApplication(row.Member.LoginName))
         .filter(row => row.PrincipalId !== me || keepsOwnAccess)
         .flatMap(row => row.RoleDefinitionBindings.filter(level => !isWanted(row.PrincipalId, level.Id)).map(level => ({ principal: row.PrincipalId, level: level.Id })))
     };
@@ -669,10 +661,6 @@ function settingsOf(schema: IListSchema): ListSettings {
     settings.ExcludeFromOfflineClient = true;
   }
   return settings;
-}
-
-function isApplication(loginName: string): boolean {
-  return /\|ms\.sp\.ext\||^i:0i\.t\|/i.test(loginName);
 }
 
 function labelOf(column: IColumn): string {

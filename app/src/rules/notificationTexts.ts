@@ -30,6 +30,5 @@ export const STANDARD_TEXTS: NotificationTexts = {
   Resubmitted: '[Author Name] revised the article "[KB Article Title]" and submitted it again.',
   'Approved / Published': 'Your article "[KB Article Title]" was approved and published by [Approver Name].',
   'Rejected / Returned': 'Your article "[KB Article Title]" was returned for revision by [Approver Name].',
-  Withdrawn: 'The article "[KB Article Title]" was withdrawn by [Approver Name].',
-  'AI answer reported': 'An assistant answer was reported. Review required.'
+  Withdrawn: 'The article "[KB Article Title]" was withdrawn by [Approver Name].'
 };

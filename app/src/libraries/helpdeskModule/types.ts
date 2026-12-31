@@ -1,5 +1,5 @@
 /**
- * What a separate chatbot can use. The chatbot copies this file, or imports the types from the installed library.
+ * What another web part can use. It copies this file, or imports the types from the installed library.
  * Values with a fixed list (`status`, `priority`, `ticketType`) are codes in English; `...Text` holds the translated text.
  */
 import type { TicketPriority, TicketStatus } from '../../domain';
@@ -101,24 +101,6 @@ export interface IRequestDetail {
   attachments: { name: string; url: string; size?: number }[];
 }
 
-export interface IAnswerTurn {
-  question: string;
-  answer: string;
-}
-
-export interface IAnswer {
-  /** Plain text. `[1]` points to the citation with `ref` 1. */
-  answer: string;
-  citations: { ref: number; docId: string; title: string; url?: string }[];
-  /** Always missing: only the person knows whether the problem is solved. Kept from the earlier library. */
-  resolved?: boolean;
-  /**
-   * `ai`: from the assistant in the customer's Azure. `search`: titles of matching articles, because AI is off, failed, or found
-   * nothing. `notice_needed`: the same, and the person can use AI after reading the AI notice once in the helpdesk.
-   */
-  origin: 'ai' | 'search' | 'notice_needed';
-}
-
 export interface IFieldOptions {
   items: { value: string }[];
 }
@@ -128,7 +110,6 @@ export interface IHelpdeskModule {
   createRequest(input: ICreateRequestInput): Promise<ICreateRequestResult>;
   getMyRequests(filter?: IRequestFilter): Promise<IMyRequests>;
   getRequestDetail(referenceNumber: string): Promise<IRequestDetail>;
-  getAIAnswer(question: string, history?: IAnswerTurn[]): Promise<IAnswer>;
   /** Choices for a form. `subCategory` needs `dependsOn.department`. */
   getFieldOptions(field: string, dependsOn?: { department?: string }): Promise<IFieldOptions>;
   /** Is this a ticket of the signed-in person? */

@@ -1,14 +1,14 @@
 import {
-  AppError, type AuditAction, type IAgent, type IAiPause, type IAiSession, type IAiSessionInput, type IAiSessionQuery,
+  AppError, type AuditAction, type IAgent,
   type IAuditEntry, type IAuditQuery, type ICategory, type ICurrentUser, type INewAuditEntry,
-  type IPage, type IPerson, type ISettingsMap, type ISubCategory, type IsoDate, type Role, type SettingKey
+  type IPage, type IPerson, type ISettingsMap, type ISubCategory, type Role, type SettingKey
 } from '../domain';
 import type { ISiteInfo } from '../data/contracts';
 import { serviceStrings } from '../loc';
 import {
   checkSetting, configAudit, type ConfigAuditAction, defaultSettings, repeatedAgents, type RuleSettingKey, sameEmail, startRole, toCsv
 } from '../rules';
-import type { IAiLogService, IAuditService, IConfigurationService, INotificationService, IReport, IUserService } from './contracts';
+import type { IAuditService, IConfigurationService, IReport, IUserService } from './contracts';
 import { logProblem, readAll, ruleError, type ServiceContext } from './ServiceContext';
 
 const EXPORT_LIMIT = 20000;
@@ -55,8 +55,7 @@ export class UserService implements IUserService {
 
 export class AuditService implements IAuditService {
   public readonly configActions: readonly AuditAction[] = [
-    'Config Added', 'Config Updated', 'Config Deleted', 'Config Enabled', 'Config Disabled', 'AI Connected',
-    'AI Disconnected', 'AI State Changed'
+    'Config Added', 'Config Updated', 'Config Deleted', 'Config Enabled', 'Config Disabled'
   ];
 
   public constructor(private readonly _context: ServiceContext) {}
@@ -225,15 +224,6 @@ export class ConfigurationService implements IConfigurationService {
     await this._record('Config Deleted', 'Agent', agent?.person.name ?? '', '');
   }
 
-  public async setAiPause(paused: boolean, reason: string = ''): Promise<IAiPause> {
-    const actor = await this._context.demandSupervisor();
-    const value: IAiPause = paused ? { paused, by: actor.name, at: this._context.now().toISOString(), reason: reason.trim() } : { paused };
-    await this._context.data.settings.write('ai_pause', value);
-    this._context.forgetSettings('ai_pause');
-    await this._record('AI State Changed', 'Assistant', paused ? 'on' : 'paused', paused ? `paused: ${value.reason}` : 'on');
-    return value;
-  }
-
   private _record(action: ConfigAuditAction, area: string, oldValue: string, newValue: string): Promise<void> {
     return this._audit.record(configAudit(action, area, '', oldValue, newValue));
   }
@@ -271,32 +261,4 @@ function checkName<T extends { id: number; name: string }>(item: T, existing: T[
 function describeCategory(category: ICategory): string {
   const agents = category.agents.map(entry => `${entry.stage}. ${entry.agent.name}`).join(', ');
   return agents ? `${category.name} (${agents})` : category.name;
-}
-
-export class AiLogService implements IAiLogService {
-  public constructor(private readonly _context: ServiceContext, private readonly _notifications: INotificationService) {}
-
-  public async save(session: IAiSessionInput): Promise<void> {
-    const { storeQuestions } = await this._context.getSetting('aibot_settings');
-    // The setting is checked here, so that no caller can store a question by mistake.
-    await this._context.data.aiLog.save(storeQuestions ? session : { ...session, question: undefined, answer: undefined });
-  }
-
-  public query(query: IAiSessionQuery): Promise<IPage<IAiSession>> {
-    return this._context.data.aiLog.query(query);
-  }
-
-  public async report(session: IAiSessionInput): Promise<void> {
-    await this.save({ ...session, outcome: 'reported_harmful' });
-    await this._notifications.notify({ kind: 'answerReported' });
-  }
-
-  public async cleanUp(now: IsoDate = this._context.now().toISOString()): Promise<number> {
-    const actor = await this._context.demandSupervisor();
-    const { storeQuestionsDays } = await this._context.getSetting('aibot_settings');
-    const removed = await this._context.data.aiLog.clearTextBefore(new Date(Date.parse(now) - storeQuestionsDays * 86400000).toISOString());
-    await this._context.data.settings.write('ai_text_cleanup', { lastRunAt: now, by: actor.name, removed });
-    this._context.forgetSettings('ai_text_cleanup');
-    return removed;
-  }
 }

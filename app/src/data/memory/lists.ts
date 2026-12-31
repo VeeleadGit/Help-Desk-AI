@@ -1,16 +1,15 @@
-import { type AppSettingValues, type IEmailEntry,
-  type AiConnectionKey, AppError, type IAgent, type IAiSession, type IAiSessionInput, type IAiSessionQuery,
-  type IAuditEntry, type IAuditQuery, type ICategory, type IDocumentContent, type IErrorEntry, type IInspectedSite, type IKnowledgeSource, type INewAuditEntry, type INewErrorEntry, type INewNotification, type INotification,
-  type IPage, type IPageRequest, type IPerson, type ISettingsMap, type ISourceDocument, type ISubCategory,
+import {
+  AppError, type IAgent, type IEmailEntry,
+  type IAuditEntry, type IAuditQuery, type ICategory, type IErrorEntry, type INewAuditEntry, type INewErrorEntry, type INewNotification, type INotification,
+  type IPage, type IPageRequest, type IPerson, type ISettingsMap, type ISubCategory,
   type IUserStateMap, type IsoDate, type Role, type SettingKey, type UserStateKey
 } from '../../domain';
 import type {
-  IAiConnectionStore, IAiTarget, IAppSettingsStore, IAiLogStore, IAuditStore, IEmailLogStore, IErrorLogStore, IIdentityStore, INotificationStore,
-  IReferenceStore, ISettingsStore, ISiteFinder, ISiteInfo, IUserStateStore
+  IAuditStore, IEmailLogStore, IErrorLogStore, IIdentityStore, INotificationStore,
+  IReferenceStore, ISettingsStore, ISiteInfo, IUserStateStore
 } from '../contracts';
 import type { MemoryDatabase } from './MemoryDatabase';
 import { clone, contains, inRange, pageOf, sameText } from './paging';
-import type { ISeedDocument } from './seed';
 
 export class MemoryReferenceStore implements IReferenceStore {
   public constructor(private readonly _db: MemoryDatabase) {}
@@ -171,136 +170,6 @@ export class MemoryAuditStore implements IAuditStore {
       const rows = this._db.tables.audit;
       rows.push({ ...clone(entry), id: this._db.nextId('audit', rows), at: this._db.now(), by: this._db.me });
     });
-  }
-}
-
-export class MemoryAiLogStore implements IAiLogStore {
-  public constructor(private readonly _db: MemoryDatabase) {}
-
-  public save(session: IAiSessionInput): Promise<void> {
-    return this._db.call(() => {
-      const rows = this._db.tables.aiSessions;
-      let row = this._visible().find(item => item.sessionId === session.sessionId);
-      if (!row) {
-        row = {
-          id: this._db.nextId('aiSessions', rows), sessionId: session.sessionId, requester: this._db.me, startedAt: this._db.now(),
-          outcome: 'open', question: '', answer: '', reason: '', requestId: '', ticketNumber: ''
-        };
-        rows.push(row);
-      }
-      row.outcome = session.outcome;
-      row.question = session.question ?? row.question;
-      row.answer = session.answer ?? row.answer;
-      row.reason = session.reason ?? row.reason;
-      row.requestId = session.requestId ?? row.requestId;
-      row.ticketNumber = session.ticketNumber ?? row.ticketNumber;
-      row.endedAt = session.outcome === 'open' ? undefined : this._db.now();
-    });
-  }
-
-  public query(query: IAiSessionQuery): Promise<IPage<IAiSession>> {
-    return this._db.call(() => pageOf(this._visible()
-      .filter(row => inRange(row.startedAt, query.range) && (!query.outcomes?.length || query.outcomes.indexOf(row.outcome) >= 0))
-      .sort((a, b) => b.id - a.id), query));
-  }
-
-  public clearTextBefore(date: IsoDate): Promise<number> {
-    return this._db.call(() => {
-      this._db.demand(this._db.has('supervisor'));
-      const old = this._db.tables.aiSessions.filter(row => row.startedAt < date && (row.question || row.answer));
-      old.forEach(row => {
-        row.question = '';
-        row.answer = '';
-      });
-      return old.length;
-    });
-  }
-
-  private _visible(): IAiSession[] {
-    const { user, tables } = this._db;
-    return this._db.has('supervisor') ? tables.aiSessions : tables.aiSessions.filter(row => sameText(row.requester.email, user.email));
-  }
-}
-
-export class MemoryAiConnectionStore implements IAiConnectionStore {
-  public constructor(private readonly _db: MemoryDatabase) {}
-
-  public getTarget(): Promise<IAiTarget> {
-    return this._db.call(() => ({
-      siteId: `${new URL(this._db.siteInfo.siteUrl).hostname},11111111-1111-4111-8111-111111111111,22222222-2222-4222-8222-222222222222`,
-      libraryId: '33333333-3333-4333-8333-333333333333'
-    }));
-  }
-  public read<T>(key: AiConnectionKey): Promise<T | undefined> {
-    return this._db.call(() => clone(this._db.tables.aiConnection[key]) as T | undefined);
-  }
-  public write<T>(key: AiConnectionKey, value: T): Promise<void> {
-    return this._db.call(() => {
-      this._db.demand(!!this._db.user.isSiteOwner);
-      this._db.tables.aiConnection[key] = clone(value);
-    });
-  }
-  public remove(key: AiConnectionKey): Promise<void> {
-    return this._db.call(() => {
-      this._db.demand(!!this._db.user.isSiteOwner);
-      delete this._db.tables.aiConnection[key];
-    });
-  }
-}
-
-export class MemoryAppSettingsStore implements IAppSettingsStore {
-  public constructor(private readonly _db: MemoryDatabase) {}
-
-  public read(): Promise<AppSettingValues> {
-    return this._db.call(() => clone(this._db.tables.appSettings) as AppSettingValues);
-  }
-  public write(values: AppSettingValues): Promise<void> {
-    return this._db.call(() => {
-      this._db.demand(!!this._db.user.isSiteOwner);
-      Object.assign(this._db.tables.appSettings, clone(values));
-    });
-  }
-}
-
-export class MemorySiteFinder implements ISiteFinder {
-  public constructor(private readonly _db: MemoryDatabase) {}
-
-  public inspect(address: string): Promise<IInspectedSite> {
-    return this._db.call(() => {
-      const wanted = `${decodeURIComponent(address.trim().split(/[?#]/)[0]).replace(/\/+$/, '')}/`.toLowerCase();
-      if (wanted.indexOf(`${new URL(this._db.siteInfo.siteUrl).origin}/`) !== 0) {
-        throw new AppError('validation', 'The address is not on this SharePoint.');
-      }
-      const site = this._db.tables.otherSites.find(({ url }) => wanted.indexOf(`${url}/`.toLowerCase()) === 0);
-      if (!site) {
-        throw new AppError('not_found', 'The site does not exist.');
-      }
-      return { ...clone(site), chosenId: site.libraries.find(({ url }) => wanted.indexOf(`${decodeURIComponent(url)}/`.toLowerCase()) === 0)?.id };
-    });
-  }
-
-  public searchDocuments(text: string, libraries: Pick<IKnowledgeSource, 'siteUrl' | 'libraryUrl'>[], top: number): Promise<ISourceDocument[]> {
-    return this._db.call(() => {
-      const words = text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word.length > 2);
-      const score = ({ title, content }: ISeedDocument): number => words.filter(word => `${title} ${content}`.toLowerCase().indexOf(word) >= 0).length;
-      return this._readable().filter(document => libraries.some(({ libraryUrl }) => document.url.indexOf(`${libraryUrl}/`) === 0) && score(document) > 0)
-        .sort((a, b) => score(b) - score(a)).slice(0, top).map(({ title, url, siteUrl, modifiedAt }) => ({ title, url, siteUrl, modifiedAt }));
-    });
-  }
-
-  public readDocument({ url }: ISourceDocument): Promise<IDocumentContent> {
-    return this._db.call(() => {
-      const found = this._readable().find(document => document.url === url);
-      if (!found) {
-        throw new AppError('not_found', 'The document does not exist.');
-      }
-      return { kind: found.kind, content: found.content };
-    });
-  }
-
-  private _readable(): ISeedDocument[] {
-    const { tables, user } = this._db;
-    return tables.otherDocuments.filter(({ readableBy }) => !readableBy || readableBy.indexOf(user.email) >= 0);
   }
 }
 

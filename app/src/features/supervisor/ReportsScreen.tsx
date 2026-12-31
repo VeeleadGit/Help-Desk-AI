@@ -6,7 +6,6 @@ import { useServices } from '../../shell/context';
 import { useRouter } from '../../shell/router';
 import { useBackToAdmin } from '../../shell/useBackToAdmin';
 import { AgentsPart } from './AgentsPart';
-import { AssistantQuality } from './AssistantQuality';
 import { OverviewPart } from './OverviewPart';
 import { PeriodFilter } from './PeriodFilter';
 import { REPORT_PERIODS } from './periods';
@@ -14,10 +13,10 @@ import { TicketsPart } from './TicketsPart';
 import { useExport } from './useExport';
 import { usePeriod } from './useFilters';
 
-type Tab = 'overview' | 'tickets' | 'agents' | 'assistant';
+type Tab = 'overview' | 'tickets' | 'agents';
 const TABS: readonly { key: Tab; icon: string; title: () => string }[] = [
   { key: 'overview', icon: 'BarChartVertical', title: () => text.tabOverview }, { key: 'tickets', icon: 'Ticket', title: () => text.tabTickets },
-  { key: 'agents', icon: 'People', title: () => text.tabAgents }, { key: 'assistant', icon: 'Robot', title: () => text.tabAssistant }
+  { key: 'agents', icon: 'People', title: () => text.tabAgents }
 ];
 
 /** All figures of the team on one page. The period belongs to every part. */
@@ -51,7 +50,6 @@ const ReportsScreen: React.FC = () => {
         {tab === 'overview' && <OverviewPart period={period} round={round} />}
         {tab === 'tickets' && <TicketsPart period={period} round={round} />}
         {tab === 'agents' && <AgentsPart period={period} round={round} />}
-        {tab === 'assistant' && <AssistantQuality period={period} round={round} />}
       </SideLayout>
     </Page>
   );

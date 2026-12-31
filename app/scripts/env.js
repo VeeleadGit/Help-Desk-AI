@@ -10,16 +10,7 @@ const path = require('path');
 const PREFIX = 'HELPDESK_';
 const https = value => { if (!/^https:\/\/[^\s"'<>]+$/.test(value)) { throw new Error('must be an https address'); } return value; };
 const text = value => value;
-const guid = value => { if (!/^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value)) { throw new Error('must be an application ID'); } return value.toLowerCase(); };
 const flag = value => { if (!/^(true|false)$/.test(value)) { throw new Error('must be true or false'); } return value === 'true'; };
-/** The public half of the signing key, as one line of JSON. */
-const publicKey = value => {
-  let key;
-  try { key = JSON.parse(value); } catch { throw new Error('must be the public key as JSON'); }
-  if (key.d !== undefined) { throw new Error('contains the PRIVATE key. Use the public one, and create a new key pair if this file was shared'); }
-  if (key.kty !== 'EC' || key.crv !== 'P-256' || !key.x || !key.y) { throw new Error('must be a public key of the kind EC P-256'); }
-  return { kty: key.kty, crv: key.crv, x: key.x, y: key.y };
-};
 
 /** Name of the variable -> how it is checked, and where it goes. */
 const VARIABLES = {
@@ -30,11 +21,6 @@ const VARIABLES = {
   TERMS_URL: [https, (product, value) => { product.publisher.termsOfUseUrl = value; }],
   SUPPORT_URL: [https, (product, value) => { product.publisher.supportUrl = value; }],
   PARTNER_ID: [text, (product, value) => { product.publisher.mpnId = value; }],
-  API_NAME: [text, (product, value) => { product.apiName = value; }],
-  API_APP_ID: [guid, (product, value) => { product.apiAppId = value; }],
-  RELEASE_BASE_URL: [https, (product, value) => { product.releaseBaseUrl = value; }],
-  RELEASE_PUBLIC_KEY: [publicKey, (product, value) => { product.releasePublicKeyJwk = value; }],
-  COST_ESTIMATE_URL: [https, (product, value) => { product.costEstimateUrl = value; }],
   FILLS_WINDOW: [flag, (product, value) => { product.fillsWindow = value; }]
 };
 

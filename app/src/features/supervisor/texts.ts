@@ -1,7 +1,7 @@
 import { formatNumber, formatPercent } from '../../components';
 import { AUDIT_ACTIONS, type AuditAction } from '../../domain';
 import { format, plural, supervisorStrings } from '../../loc';
-import type { QualityOutcome, Workload } from '../../rules';
+import type { Workload } from '../../rules';
 import type { PeriodKey } from './periods';
 
 const table = supervisorStrings as Readonly<Record<string, string>>;
@@ -11,9 +11,6 @@ export function periodText(key: PeriodKey): string {
 }
 export function workloadText(workload: Workload): string {
   return table[`workload${workload}`];
-}
-export function outcomeText(outcome: QualityOutcome): string {
-  return table[`outcome_${outcome}`];
 }
 /** "Approved / Published" has the text `action_ApprovedPublished`. An unknown action is shown as it is stored. */
 export function auditActionText(action: AuditAction): string {

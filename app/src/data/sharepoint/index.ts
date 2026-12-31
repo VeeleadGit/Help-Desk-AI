@@ -7,13 +7,12 @@ import { SharePointCommentStore } from './CommentStore';
 import { SharePointEmailLogStore } from './EmailLogStore';
 import { SharePointErrorLogStore } from './ErrorLogStore';
 import { SharePointIdentityStore } from './IdentityStore';
-import { SharePointAiConnectionStore, SharePointAppSettingsStore, SharePointSettingsStore, SharePointUserStateStore } from './jsonStores';
+import { SharePointSettingsStore, SharePointUserStateStore } from './jsonStores';
 import { SharePointKnowledgeStore } from './KnowledgeStore';
 import { LIST } from './listNames';
-import { SharePointAiLogStore, SharePointAuditStore, SharePointNotificationStore } from './logStores';
+import { SharePointAuditStore, SharePointNotificationStore } from './logStores';
 import { SharePointReferenceStore } from './ReferenceStore';
 import { SharePointSite } from './SharePointSite';
-import { SharePointSiteFinder } from './SiteFinder';
 import { SharePointTicketLinkStore } from './TicketLinkStore';
 import { SharePointTicketStore } from './TicketStore';
 
@@ -45,12 +44,8 @@ export function createStores(site: SharePointSite, pageUrl: string): IDataContex
     settings: new SharePointSettingsStore(site),
     notifications: new SharePointNotificationStore(site),
     audit: new SharePointAuditStore(site),
-    aiLog: new SharePointAiLogStore(site),
-    aiConnection: new SharePointAiConnectionStore(site),
-    appSettings: new SharePointAppSettingsStore(site),
     emailLog: new SharePointEmailLogStore(site),
     errorLog: new SharePointErrorLogStore(site),
-    sites: new SharePointSiteFinder(site),
     userState: new SharePointUserStateStore(site),
     identity: new SharePointIdentityStore(site, pageUrl)
   };

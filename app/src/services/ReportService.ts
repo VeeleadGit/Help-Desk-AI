@@ -2,8 +2,8 @@ import { type IAgent, type IDateRange, type ITicket, type ITicketQuery, OPEN_STA
 import { serviceStrings } from '../loc';
 import {
   type IInsightNumbers,
-  activityPerDay, agentDashboard, agentNumbers, agentReport, analyticsNumbers, assistantQuality, breachRows, dashboardNumbers, finishedAt,
-  type IActor, type IAgentDashboard, type IAgentNumbers, type IAgentReport, type IAssistantQuality,
+  activityPerDay, agentDashboard, agentNumbers, agentReport, analyticsNumbers, breachRows, dashboardNumbers, finishedAt,
+  type IActor, type IAgentDashboard, type IAgentNumbers, type IAgentReport,
   type IDashboardNumbers, type IDayActivity, type IKnowledgeSummary, type IMeasuredAgent,
   type IRequesterSummary, isWithin, knowledgeSummary, lastSevenDays, monthlyVolume, monthRange, monthTrends, periodOf, type PeriodName,
   reportable, insightNumbers, requesterSummary, sameEmail, samePerson, slaInfo, slaMetPercent, toCsv, turnaround, type WorkingCalendar
@@ -139,13 +139,6 @@ export class ReportService implements IReportService {
         && (!agentEmail || sameEmail(ticket.assignedAgent?.email, agentEmail)))
       .sort((a, b) => Date.parse(finishedAt(b) ?? '') - Date.parse(finishedAt(a) ?? ''));
     return report(loaded, items);
-  }
-
-  public async getAiQuality(range: IDateRange): Promise<IReport<IAssistantQuality>> {
-    await this._context.demandSupervisor();
-    const now = this._context.now();
-    const loaded = await readAll(request => this._context.data.aiLog.query({ range, ...request }), LIMIT);
-    return report({ ...loaded, readAt: now.toISOString() }, assistantQuality(loaded.items, range, now));
   }
 
   public async getKnowledgeSummary(): Promise<IReport<IKnowledgeSummary>> {

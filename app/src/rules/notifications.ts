@@ -34,8 +34,7 @@ export type Occurrence =
   | { kind: 'sla'; ticket: NotifiedTicket; event: 'SLA Warning' | 'SLA Breached' }
   | { kind: 'articleDraft' | 'articleSubmitted' | 'articleResubmitted' | 'articleApproved' | 'articleWithdrawn';
       article: INotifiedArticle }
-  | { kind: 'articleRejected'; article: INotifiedArticle; reason: string }
-  | { kind: 'answerReported' };
+  | { kind: 'articleRejected'; article: INotifiedArticle; reason: string };
 
 export interface INotificationRow {
   event: StaffEvent;
@@ -129,8 +128,6 @@ function deliveriesFor(occurrence: Occurrence, actor: IActor): IDelivery[] {
       return [{ ...toAuthor('Rejected / Returned', occurrence.article), detail: occurrence.reason }];
     case 'articleWithdrawn':
       return [toAuthor('Withdrawn', occurrence.article)];
-    case 'answerReported':
-      return [{ event: 'AI answer reported', audience: SUPERVISORS }];
   }
 }
 
@@ -151,8 +148,6 @@ type PlaceholderValues = { [name: string]: string | undefined };
  */
 export function placeholdersFor(event: StaffEvent): readonly string[] {
   switch (event) {
-    case 'AI answer reported':
-      return [];
     case 'Draft Created': case 'Submitted for Approval': case 'Resubmitted':
       return event === 'Draft Created' ? ['KB ID', 'KB Article Title', 'Author Name', 'Display Name'] : ['KB ID', 'KB Article Title', 'Author Name'];
     case 'Approved / Published': case 'Rejected / Returned': case 'Withdrawn':
@@ -225,7 +220,7 @@ export function planNotifications(occurrence: Occurrence, context: INotification
 
 /** What a requester's own browser writes for staff. Any other message from a person who is not staff was made by hand. */
 const REQUESTER_EVENTS: readonly NotificationEvent[] = [
-  'UnAssigned', 'Assigned', 'Reply', 'Attachment', 'Closed', 'Reopened', 'Escalated', 'AI answer reported'
+  'UnAssigned', 'Assigned', 'Reply', 'Attachment', 'Closed', 'Reopened', 'Escalated'
 ];
 
 export function requesterCanCause(event: NotificationEvent): boolean {

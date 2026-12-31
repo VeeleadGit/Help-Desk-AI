@@ -4,15 +4,15 @@
  * Every method can throw `AppError`; show it with <ErrorMessage error={...} />.
  */
 import type {
-  AuditAction, IAgent, IAiPause, IAiSession, IAiSessionInput, IAiSessionQuery, IArticle, IArticleContent, IArticleInput,
+  AuditAction, IAgent, IArticle, IArticleContent, IArticleInput,
   IArticleQuery, IArticleVersion, IAttachment, IAuditEntry, IAuditQuery, IBulkResult, ICategory, IConversationEntry,
-  ICurrentUser, IDateRange, IDocumentContent, IErrorEntry, IFileUpload, IInspectedSite, IKnowledgeSource, ILeftFiles, INewAuditEntry, INewTicket, INotification,
-  IPage, IPageRequest, IPerson, ISettingsMap, ISourceDocument, ISubCategory, ITicket, ITicketClassification, ITicketLink,
+  ICurrentUser, IDateRange, IErrorEntry, IFileUpload, ILeftFiles, INewAuditEntry, INewTicket, INotification,
+  IPage, IPageRequest, IPerson, ISettingsMap, ISubCategory, ITicket, ITicketClassification, ITicketLink,
   ITicketQuery, IsoDate, Role, SettingKey, TicketPriority, TicketStatus
 } from '../domain';
 import type { IFieldChange, ISiteInfo } from '../data/contracts';
 import type {
-  ArticleAction, IAgentDashboard, IAgentNumbers, IAgentReport, IAllowedActions, IAnalyticsNumbers, IAssistantQuality, IDashboardNumbers, IDayActivity,
+  ArticleAction, IAgentDashboard, IAgentNumbers, IAgentReport, IAllowedActions, IAnalyticsNumbers, IDashboardNumbers, IDayActivity,
   IInsightNumbers, IKnowledgeSummary, IMonthTrends, IMonthVolume, IRequesterSummary, ISlaResult, Occurrence, PeriodName, RuleReason
 } from '../rules';
 
@@ -155,12 +155,8 @@ export interface IKnowledgeService {
   query(query: IArticleQuery): Promise<IPage<IArticle>>;
   count(query: IArticleQuery): Promise<number>;
   getContent(id: number, archived?: boolean): Promise<IArticleContent>;
-  /** The approved text, also for staff, who would otherwise see a newer draft. Not cleaned: never put it on a page. */
-  getPublishedHtml(article: IArticle): Promise<string>;
   /** For the address `/knowledge/:id`: accepts the item ID or the stable article key. */
   find(idOrKey: string): Promise<IArticle>;
-  /** The article behind the address of a file, for the sources of an answer. */
-  findByUrl(url: string): Promise<IArticle | undefined>;
   /** SharePoint search, or title and summary when search has no index yet. */
   search(text: string, top?: number): Promise<IArticle[]>;
   /** Older than 180 days since publication. */
@@ -265,7 +261,6 @@ export interface IConfigurationService {
   saveAgent(agent: IAgent, basedOn?: IAgent): Promise<IAgent>;
   /** Refused while a category names the person: somebody without a row counts as available. */
   deleteAgent(id: number): Promise<void>;
-  setAiPause(paused: boolean, reason?: string): Promise<IAiPause>;
 }
 
 /** Every report says whether it saw all tickets: `isComplete` is false above 20,000 tickets. */
@@ -305,7 +300,6 @@ export interface IReportService {
   getAnalytics(range: IDateRange, agentEmail?: string): Promise<IReport<IAnalytics>>;
   /** Tickets finished in the range that have a score or a comment, latest first. */
   getFeedback(range: IDateRange, agentEmail?: string): Promise<IReport<ITicket[]>>;
-  getAiQuality(range: IDateRange): Promise<IReport<IAssistantQuality>>;
   getKnowledgeSummary(): Promise<IReport<IKnowledgeSummary>>;
   /** Start and end of "today", "this week" or "this month" in the time zone of the site. */
   getPeriod(name: PeriodName): Promise<IDateRange>;
@@ -338,31 +332,8 @@ export interface IUserService {
   getActiveRole(): Role;
 }
 
-/** Session log of the assistant. */
-export interface IAiLogService {
-  save(session: IAiSessionInput): Promise<void>;
-  query(query: IAiSessionQuery): Promise<IPage<IAiSession>>;
-  /** Marks the session and tells the supervisors. */
-  report(session: IAiSessionInput): Promise<void>;
-  /** Removes stored questions older than the setting. Supervisors only. */
-  cleanUp(now?: IsoDate): Promise<number>;
-}
-
 /** Is the data structure there? The setup screens use `src/provisioning/contracts.ts` for the details. */
 export type SetupState = 'ready' | 'missing' | 'incomplete' | 'update_available';
-
-/** Which SharePoint libraries are knowledge. Everybody can read the list; only owners of the site can change it. */
-export interface IKnowledgeSourceService {
-  list(): Promise<IKnowledgeSource[]>;
-  /** The site and its libraries behind an address, as the signed-in person sees them. */
-  inspect(address: string): Promise<IInspectedSite>;
-  /** Rules: `sourceKnown`, `sourceLimit`. */
-  add(site: IInspectedSite, libraryId: string): Promise<IKnowledgeSource[]>;
-  remove(source: IKnowledgeSource): Promise<IKnowledgeSource[]>;
-  /** Documents of all sources that fit the words and that the signed-in person can open. */
-  search(text: string, top: number): Promise<ISourceDocument[]>;
-  read(document: ISourceDocument): Promise<IDocumentContent>;
-}
 
 export interface IErrorLogService {
   /** Never fails: a fault of the log must not disturb anybody. Repeated faults are left out. */
@@ -375,7 +346,6 @@ export interface IErrorLogService {
 
 export interface IServices {
   errors: IErrorLogService;
-  sources: IKnowledgeSourceService;
   tickets: ITicketService;
   knowledge: IKnowledgeService;
   notifications: INotificationService;
@@ -383,5 +353,4 @@ export interface IServices {
   reports: IReportService;
   audit: IAuditService;
   users: IUserService;
-  aiLog: IAiLogService;
 }

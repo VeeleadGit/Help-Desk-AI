@@ -12,13 +12,12 @@ const options: ITicketFormOptions = {
   subCategories: [{ id: 11, name: 'VPN', categoryId: 1, isActive: true }]
 };
 const draft: ITicketDraft = {
-  title: 'VPN', descriptionHtml: '<p>No connection</p>', priority: 'High', type: 'Request', categoryId: 1, subCategoryId: 11,
-  origin: 'assistant', aiSessionId: 's1', aiAnswerText: 'Restart it'
+  title: 'VPN', descriptionHtml: '<p>No connection</p>', priority: 'High', type: 'Request', categoryId: 1, subCategoryId: 11
 };
 
 describe('filters of "My tickets"', () => {
   it('come back unchanged from the address', () => {
-    const query = { q: 'vpn', status: 'open', priority: 'High', channel: 'Assistant', created: '7', pinned: '1', sort: 'dueAt', order: 'asc' };
+    const query = { q: 'vpn', status: 'open', priority: 'High', channel: 'Phone', created: '7', pinned: '1', sort: 'dueAt', order: 'asc' };
     expect(writeFilters(readFilters(query))).toEqual(query);
   });
 
@@ -58,10 +57,8 @@ describe('ticket form', () => {
     expect(isBlank(fromDraft(undefined, options))).toBe(true);
   });
 
-  it('records the assistant only when the text came from it', () => {
-    expect(toNewTicket(fromDraft(draft, options), [])).toMatchObject({ channel: 'Assistant', aiAnswerShown: true, aiAnswerText: 'Restart it', aiSessionId: 's1' });
-    expect(toNewTicket(fromDraft({ ...draft, aiAnswerText: undefined }, options), [])).toMatchObject({ channel: 'Assistant', aiAnswerShown: false });
-    expect(toNewTicket({ ...fromDraft(draft, options), origin: 'user' }, [])).toMatchObject({ channel: 'Portal', aiAnswerShown: false, aiSessionId: undefined });
+  it('records that a ticket came through the app', () => {
+    expect(toNewTicket(fromDraft(draft, options), [])).toMatchObject({ title: 'VPN', channel: 'Portal' });
   });
 });
 

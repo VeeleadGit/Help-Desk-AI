@@ -1,8 +1,8 @@
 import type { IDataContext } from '../contracts';
 import { MemoryKnowledgeStore } from './knowledge';
 import {
-  MemoryAiConnectionStore, MemoryAppSettingsStore, MemoryAiLogStore, MemoryAuditStore, MemoryEmailLogStore, MemoryErrorLogStore, MemoryIdentityStore,
-  MemoryNotificationStore, MemoryReferenceStore, MemorySettingsStore, MemorySiteFinder, MemoryUserStateStore
+  MemoryAuditStore, MemoryEmailLogStore, MemoryErrorLogStore, MemoryIdentityStore,
+  MemoryNotificationStore, MemoryReferenceStore, MemorySettingsStore, MemoryUserStateStore
 } from './lists';
 import { type IMemoryOptions, MemoryDatabase } from './MemoryDatabase';
 import type { IMemorySeed } from './seed';
@@ -26,12 +26,8 @@ export function createMemoryData(seed: IMemorySeed, options: IMemoryOptions): { 
       settings: new MemorySettingsStore(db),
       notifications: new MemoryNotificationStore(db),
       audit: new MemoryAuditStore(db),
-      aiLog: new MemoryAiLogStore(db),
-      aiConnection: new MemoryAiConnectionStore(db),
-      appSettings: new MemoryAppSettingsStore(db),
       emailLog: new MemoryEmailLogStore(db),
       errorLog: new MemoryErrorLogStore(db),
-      sites: new MemorySiteFinder(db),
       userState: new MemoryUserStateStore(db),
       identity: new MemoryIdentityStore(db),
     }

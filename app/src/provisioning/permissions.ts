@@ -42,18 +42,14 @@ export const ACCESS: Record<ListName, Partial<Record<Role, Access>>> = {
   [LIST.links]: forStaff,
   [LIST.notifications]: { requester: 'Helpdesk Add Only', ...forStaff },
   [LIST.audit]: { requester: 'Helpdesk Add Only', agent: 'Helpdesk Log', supervisor: 'Helpdesk Log' },
-  [LIST.aiLog]: { requester: 'Helpdesk Requester', agent: 'Helpdesk Requester', supervisor: 'Helpdesk Staff' },
   [LIST.userState]: { requester: 'Helpdesk Requester', agent: 'Helpdesk Requester', supervisor: 'Helpdesk Requester' },
-  // Only site owners (the admins) change knowledge: the assistant answers from it, so its content must be trusted.
+  // Only site owners (the admins) change knowledge: every employee reads it, so its content must be trusted.
   [LIST.knowledge]: { requester: 'Read', agent: 'Read', supervisor: 'Read' },
   [LIST.archive]: { agent: 'Read', supervisor: 'Read' },
   [LIST.categories]: forSettings,
   [LIST.subCategories]: forSettings,
   [LIST.agents]: forSettings,
   [LIST.config]: forSettings,
-  [LIST.aiConnection]: { requester: 'Read', agent: 'Read', supervisor: 'Read' },
-  // Only site owners (the admins) see it. What every browser needs is copied to HD_AIConnection.
-  [LIST.appSettings]: {},
   // The browser of the person who acts writes the flags of the e-mails that it sends.
   [LIST.emailLog]: { requester: 'Helpdesk Requester', agent: 'Helpdesk Requester', supervisor: 'Helpdesk Requester' },
   // Everybody adds own entries, with a picture. Only site owners see those of other people.

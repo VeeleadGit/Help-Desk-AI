@@ -28,7 +28,7 @@ const addPerson = async (name: string): Promise<void> => {
 describe('pages for site owners', () => {
   it('have an entry only for them', () => {
     const visible = (isSiteOwner: boolean): number => adminRoutes.filter(route => route.isVisible?.({ isSiteOwner })).length;
-    expect(visible(true)).toBe(4);
+    expect(visible(true)).toBe(3);
     expect(visible(false)).toBe(0);
   });
 });
@@ -40,7 +40,7 @@ describe('people', () => {
     expect(await screen.findByRole('list', { name: 'Agents' })).toHaveTextContent(people.ana.email);
     expect(screen.getByRole('button', { name: /^Agents/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText(/SharePoint group: HD-Agents/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Administrators/ })).toHaveTextContent('Setup, users, AI and branding');
+    expect(screen.getByRole('button', { name: /^Administrators/ })).toHaveTextContent('Setup, users and branding');
     expect((await axe(container)).violations).toEqual([]);
   });
 
@@ -84,7 +84,9 @@ describe('overview', () => {
     const world = createWorld();
     const { container } = await renderScreen(<OverviewScreen />, { role: 'supervisor', world, path: '/admin' });
     expect(await screen.findByText('Team members')).toBeInTheDocument();
-    expect(await screen.findByText('Configure the AI assistant')).toBeInTheDocument();
+    expect(await screen.findByText('Completed tickets')).toBeInTheDocument();
+    expect(await screen.findByText('Action items')).toBeInTheDocument();
+    expect(screen.queryByText(/assistant|Azure/i)).not.toBeInTheDocument();
     expect((await axe(container)).violations).toEqual([]);
   });
 });

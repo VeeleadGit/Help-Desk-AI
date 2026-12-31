@@ -20,7 +20,7 @@ export interface ISanitizeOptions {
   imageOrigin?: string;
   /** Keep pictures from every https address. */
   allowRemoteImages?: boolean;
-  /** Paragraphs, lists, bold and code only: for AI answers. */
+  /** Paragraphs, lists, bold and code only: for the entries of the history. */
   basicOnly?: boolean;
 }
 

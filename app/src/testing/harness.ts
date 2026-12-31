@@ -33,8 +33,6 @@ export function fakeHost(overrides: Partial<IHostContext> = {}): IHostContext {
   return {
     appVersion: '2.0.0', tenantId: '00000000-0000-0000-0000-000000000001', sharePointOrigin: 'https://contoso.sharepoint.com',
     pageUrl: 'https://contoso.sharepoint.com/sites/helpdesk/SitePages/Helpdesk.aspx', cultureName: 'en-us', openedIn: 'sharepoint',
-    getAccessToken: () => Promise.reject(new Error('No sign-in in this test.')),
-    fetch: () => Promise.reject(new Error('No network in this test.')),
     ...overrides
   };
 }

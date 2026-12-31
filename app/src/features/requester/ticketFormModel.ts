@@ -12,9 +12,6 @@ export interface ITicketForm {
   type: TicketType;
   categoryId?: number;
   subCategoryId?: number;
-  origin: ITicketDraft['origin'];
-  aiSessionId?: string;
-  aiAnswerText?: string;
 }
 
 export interface ITicketFormOptions {
@@ -24,13 +21,13 @@ export interface ITicketFormOptions {
 
 export type TicketFormErrors = Partial<Record<'title' | 'descriptionHtml' | 'categoryId' | 'subCategoryId', string>>;
 
-export const EMPTY_FORM: ITicketForm = { title: '', descriptionHtml: '', priority: 'Medium', type: 'Incident', origin: 'user' };
+export const EMPTY_FORM: ITicketForm = { title: '', descriptionHtml: '', priority: 'Medium', type: 'Incident' };
 
 export function isBlank(form: ITicketForm): boolean {
   return !form.title.trim() && isEmptyHtml(form.descriptionHtml) && !form.categoryId;
 }
 
-/** Values of the assistant or of an earlier visit. Categories that no longer exist are left empty, so the user chooses. */
+/** Values of an earlier visit. Categories that no longer exist are left empty, so the user chooses. */
 export function fromDraft(draft: ITicketDraft | undefined, options: ITicketFormOptions): ITicketForm {
   if (!draft) {
     return EMPTY_FORM;
@@ -43,10 +40,7 @@ export function fromDraft(draft: ITicketDraft | undefined, options: ITicketFormO
     priority: draft.priority ?? EMPTY_FORM.priority,
     type: draft.type ?? EMPTY_FORM.type,
     categoryId: category?.id,
-    subCategoryId: subCategory?.id,
-    origin: draft.origin,
-    aiSessionId: draft.aiSessionId,
-    aiAnswerText: draft.aiAnswerText
+    subCategoryId: subCategory?.id
   };
 }
 
@@ -95,7 +89,6 @@ export function validate(form: ITicketForm, options: ITicketFormOptions): Ticket
 }
 
 export function toNewTicket(form: ITicketForm, files: INewTicket['files']): INewTicket {
-  const fromAssistant = form.origin === 'assistant';
   return {
     title: form.title.trim(),
     descriptionHtml: form.descriptionHtml,
@@ -103,10 +96,7 @@ export function toNewTicket(form: ITicketForm, files: INewTicket['files']): INew
     type: form.type,
     categoryId: form.categoryId,
     subCategoryId: form.subCategoryId,
-    channel: fromAssistant ? 'Assistant' : 'Portal',
-    files,
-    aiAnswerShown: fromAssistant && !!form.aiAnswerText,
-    aiAnswerText: fromAssistant ? form.aiAnswerText : undefined,
-    aiSessionId: fromAssistant ? form.aiSessionId : undefined
+    channel: 'Portal',
+    files
   };
 }

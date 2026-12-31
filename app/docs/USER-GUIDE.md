@@ -1,6 +1,6 @@
 # User guide
 
-For employees who create tickets, for agents who work on them, and for supervisors. Setup and configuration: [ADMIN-GUIDE.md](ADMIN-GUIDE.md). Azure and AI: [AZURE-SETUP-GUIDE.md](AZURE-SETUP-GUIDE.md).
+For employees who create tickets, for agents who work on them, and for supervisors. Setup and configuration: [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
 
 **How to read it.** Names of buttons, pages and messages are in bold, as they appear on the screen. "Helpdesk Hub" is a working name; your organization can show another one. The interface is in English. This guide was written from the finished screens' code on 26 December 2026. The app has not yet run in a real Microsoft 365 organization.
 
@@ -10,11 +10,11 @@ Open the SharePoint page or the Teams tab that your organization gave you. Your 
 
 | Role | Can do | Menu |
 |---|---|---|
-| **Requester** | Create and follow own tickets, read articles, ask the assistant | **Home**, **My tickets**, **Knowledge base** |
+| **Requester** | Create and follow own tickets, read articles | **Home**, **My tickets**, **Knowledge base** |
 | **Agent** | Work on tickets, write articles | **Dashboard**, **Tickets**, **Knowledge base**, **Manage articles**, **My reports** |
 | **Supervisor** | Manage the team, articles and settings | **Dashboard**, **Tickets**, **Knowledge base**, **Manage articles**, **Agent performance**, **Due dates**, **Analytics**, **Agent reports**, **Audit log**, **Configuration** |
 
-If you have more than one role, choose it at the top with **View as**. Next time the app opens in the role you used last. Supervisors who also own the site see two more entries: **AI and Azure** and **Setup and health**.
+If you have more than one role, choose it at the top with **View as**. Next time the app opens in the role you used last. Supervisors who also own the site see one more entry: **Setup and health**.
 
 | Message | What to do |
 |---|---|
@@ -22,7 +22,7 @@ If you have more than one role, choose it at the top with **View as**. Next time
 | **The helpdesk is not ready yet** | An owner of the site has to run the setup first |
 | **Leave without saving?** | You typed something that is not saved. **Stay** keeps it |
 
-**In the header of every page:** search for tickets and articles, the **Assistant** and the bell for notifications. Search finds a ticket by its number (such as HD-12) or by words. Requesters find only their own tickets.
+**In the header of every page:** search for tickets and articles, and the bell for notifications. Search finds a ticket by its number (such as HD-12) or by words. Requesters find only their own tickets.
 
 **Keyboard:** all functions are built for use without a mouse. Press Tab at the start of the page and select **Skip to content** to pass the menu. On a narrow screen, **Open menu** shows the menu.
 
@@ -79,37 +79,6 @@ If several people report the same problem, the helpdesk may link the tickets. Yo
 ### 2.5 Read articles
 
 **Knowledge base** shows approved articles. Search, or filter by **Category** and **Sub-category**. **May be outdated** marks articles published more than 6 months ago. If an article does not help, select **Create a ticket** at its end.
-
-## 3. The assistant
-
-Select **Assistant** at the top (your organization may have chosen another name). What you see depends on the settings:
-
-| Line in the panel | Meaning |
-|---|---|
-| **AI assistant** | AI answers from approved articles that you may open |
-| **Article search** | No AI. You see matching articles |
-
-**Before the first question** a notice says what is sent, where Microsoft may process it, and whether questions are stored under your name. Choose **I understand** or **Search articles without AI**. You can read it again with **About this assistant**.
-
-**Ask.** Describe the problem in your own words and select **Ask**. A question needs at least 3 characters. Do not enter passwords or health data.
-
-**Check.** Every answer is marked **Written by AI** and lists its **Sources**. AI can be wrong: open the source before you act.
-
-| After an answer | Effect |
-|---|---|
-| **Yes, solved** | Counts as solved without a ticket |
-| **No, it did not help** | You may choose a reason. This shows which articles need work |
-| **Report this answer** | For harmful, offensive or dangerous content. The supervisors of your helpdesk get a message |
-| **Create ticket** | Always available. The conversation fills in the ticket form; check it before you send it |
-
-| Message | Meaning |
-|---|---|
-| **No answer in the articles** | No approved article fits. Use other words or create a ticket |
-| **I cannot answer this question** | A safety filter stopped it |
-| **You have used all your AI questions for today.** | Your daily limit. Article search and tickets still work |
-| **Sign in to use the assistant** | Your organization asks for another sign-in. Your question is kept |
-
-The assistant reads only published HTML and Word (.docx) articles of this helpdesk. It does not read tickets, PDF files or other sites. Guests cannot use the AI.
 
 ## 4. For agents
 
@@ -189,7 +158,7 @@ You can do everything an agent can, and also assign any open ticket to any agent
 | **Tickets** | Lists **Assigned**, **Without an agent**, **Overdue**, **All open**, **Finished**, **Linked**, **Spam** |
 | **Due dates** | What is overdue or due soon, and tickets that wait for the requester |
 | **Agent performance**, **Agent reports** | Load, share that met the due date, times and feedback. After a handover, earlier work counts for the new agent |
-| **Analytics** | Trends, satisfaction, articles, and results of the assistant |
+| **Analytics** | Trends, satisfaction and articles |
 | **Audit log** | Who did what. Entries are written by the app. They are not proof against changes made directly in SharePoint |
 
 Figures cover at most 20,000 tickets at a time. The page says so when there are more; choose a shorter period then.
@@ -204,20 +173,14 @@ Nothing is sent or closed by itself. On **Due dates**, open **Waiting for reply*
 
 | Step | Effect |
 |---|---|
-| **Publish** | Requesters, and the assistant if it is connected, can use the article. The app shows names, addresses and numbers found in the text first |
+| **Publish** | Requesters can use the article. The app shows names, addresses and numbers found in the text first |
 | **Publish selected** | The same for several articles, for example Word files that were uploaded in SharePoint |
 | **Return to the author** | Back to draft, with your reason |
-| **Withdraw** | Requesters and the assistant can no longer use it. **Restore as draft** brings it back as a new draft |
+| **Withdraw** | Requesters can no longer use it. **Restore as draft** brings it back as a new draft |
 | **Restore this version** | An older text becomes a new draft |
 | **Delete** | Moves the article and its files to the recycle bin of the site |
 
 A red message **Still visible to requesters** means that a file could not be moved to the archive. Close it in Word and select **Try again**. Do not leave this open: requesters can still read the file.
-
-### 5.3 The assistant
-
-- **Pause for everyone**, in the assistant panel, hides the AI at once. It does not switch off the service in Azure; see [AZURE-SETUP-GUIDE.md](AZURE-SETUP-GUIDE.md), section 9.
-- **Analytics**, tab **AI assistant**, shows how conversations ended. Check **Reported answers** first. If an article is wrong, correct or withdraw it.
-- **Solved without a ticket** shows what users clicked. It does not prove that an answer was correct.
 
 ## 6. Notifications
 
@@ -228,4 +191,4 @@ The bell counts unread messages and is read again every 60 seconds. It covers th
 1. New replies appear within 60 seconds, not instantly.
 2. There is no personal app in Teams, only a tab: the personal app offers no settings, so it could not find its site.
 3. The article list for agents cannot show that a colleague's article already has a newer draft. A second proposal can replace the first; the first stays in the version history.
-4. The assistant works best with English articles; its instructions and the interface are in English.
+4. The interface is in English.

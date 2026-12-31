@@ -1,5 +1,7 @@
 # 2. Requirements from the user
 
+**Changed on 31 December 2026:** the product has no AI and no Azure part any more (D42). R02, R05 and R06 no longer apply.
+
 | ID | Requirement | State in 1.1.0 |
 |---|---|---|
 | R01 | IT help desk with AI for the Microsoft marketplace: free SPFx offer | Built; not submitted |

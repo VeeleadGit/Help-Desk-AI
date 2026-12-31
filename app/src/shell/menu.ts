@@ -63,8 +63,6 @@ export const MENUS: Record<View, readonly IMenuSection[]> = {
     {
       key: 'setup', title: () => strings.sectionSetUp, items: [
         { path: '/people', icon: 'People', title: () => strings.menuPeople },
-        { path: '/knowledge-sources', icon: 'Library', title: () => strings.menuSources },
-        { path: '/ai', icon: 'Assistant', title: () => strings.menuAssistant },
         { path: '/configuration', query: { tab: 'branding' }, icon: 'Color', title: () => strings.menuLook }
       ]
     },

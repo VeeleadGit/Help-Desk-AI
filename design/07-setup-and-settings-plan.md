@@ -1,5 +1,7 @@
 # Plan: first setup, knowledge sources, people, AI setup
 
+> **Version 3.0.0 has no AI and no Azure part** (decision D42, 31 December 2026). Everything below about AI, Azure, the assistant and their lists describes versions up to 2.3.0. The rest still applies.
+
 27 December 2026. **Approved by the sponsor on 27 December 2026** (structure; Azure portal in a new tab; admins change people). Building has not started yet. Screens: design canvas "Helpdesk setup and settings design". Draft of the API change: `drafts/knowledge-sources-contract.yaml`.
 
 ## 1. What changes

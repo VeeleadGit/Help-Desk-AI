@@ -12,10 +12,6 @@ export const adminRoutes: IRoute[] = [
     load: () => import(/* webpackChunkName: 'hd-setup' */ './PeopleScreen')
   },
   {
-    path: '/knowledge-sources', roles: ['supervisor'], title: () => adminStrings.sourcesTitle, isVisible: ({ isSiteOwner }) => isSiteOwner,
-    load: () => import(/* webpackChunkName: 'hd-setup' */ './KnowledgeSourcesScreen')
-  },
-  {
     path: '/errors', roles: ['supervisor'], title: () => adminStrings.errorsTitle, isVisible: ({ isSiteOwner }) => isSiteOwner,
     load: () => import(/* webpackChunkName: 'hd-setup' */ './ErrorLogScreen')
   }

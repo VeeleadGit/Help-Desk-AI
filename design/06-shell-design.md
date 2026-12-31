@@ -6,7 +6,7 @@
 
 ```text
 | Microsoft 365 bar (Microsoft's own, never touched)          |
-| Name          | Search                  View as  Assistant  Bell |  stays, 56 px
+| Name          | Search                  View as             Bell |  stays, 56 px
 | Work          |                                                  |
 |  Dashboard    |  Content                                         |
 |  Tickets      |  (the only part that scrolls)                    |
@@ -32,7 +32,7 @@
 | Work | Dashboard, Tickets, Due dates | Dashboard, Tickets | Home, My tickets |
 | Knowledge | Knowledge base, Manage articles | the same | Knowledge base |
 | Reports | Analytics, Agent performance, Agent reports, Audit log | My reports | |
-| Administration | Configuration (AI and Azure, Setup and health) | | |
+| Administration | Configuration (Setup and health) | | |
 
 - 232 px with names, 56 px with icons and tooltips for mouse and keyboard. Up to 1,100 px width it starts with icons.
 - "Collapse menu" is always visible at the bottom. The choice is remembered per browser (`hd-menu-wide`, `hd-menu-medium`).

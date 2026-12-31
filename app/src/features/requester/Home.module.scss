@@ -99,34 +99,19 @@
 }
 
 /* ==== The cards ==== */
-.main,
-.figures {
+.main {
   display: grid;
   // The cards bring their own distance to the next row.
   gap: 0 10px;
   > * {
     min-width: 0;
   }
-}
-.main {
   grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
   align-items: start;
-}
-.figures {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @container (max-width: 1000px) {
   .main {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-@container (max-width: 640px) {
-  .figures {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  // The last card can be scrolled past the robot.
-  .main {
-    padding-bottom: 84px;
   }
 }
 .more {

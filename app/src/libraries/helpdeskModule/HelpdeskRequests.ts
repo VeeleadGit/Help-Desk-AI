@@ -1,5 +1,5 @@
 import {
-  AppError, type IArticle, type IFileUpload, type IPerson, type ITicket, TICKET_FILE_LIMITS, TICKET_PRIORITIES, TICKET_STATUSES, TICKET_TYPES, TITLE_MAX_LENGTH
+  AppError, type IFileUpload, type IPerson, type ITicket, TICKET_FILE_LIMITS, TICKET_PRIORITIES, TICKET_STATUSES, TICKET_TYPES, TITLE_MAX_LENGTH
 } from '../../domain';
 import { statusText } from '../../components/format';
 import { format, helpdeskModuleStrings as strings, plural, sharedStrings } from '../../loc';
@@ -8,18 +8,18 @@ import { textToHtml } from '../../services/sanitizeHtml';
 import type { IAppParts } from '../../shell/context';
 import { nextStage, toFields, toSummary, toTimeline } from './ticketViews';
 import type {
-  IAnswer, IAnswerTurn, ICreateRequestInput, ICreateRequestResult, IFieldOptions, IHelpdeskModule, IInlineFile, IMyRequests, IRequestDetail, IRequestFilter
+  ICreateRequestInput, ICreateRequestResult, IFieldOptions, IHelpdeskModule, IInlineFile, IMyRequests, IRequestDetail, IRequestFilter
 } from './types';
 
 const MOST_TICKETS = 500;
 const FILTERS: readonly (keyof IRequestFilter)[] = ['ticketId', 'dateRaised', 'subject', 'description', 'status'];
 
 /**
- * The six methods, on the same services as the screens. Always for the signed-in person as a requester: also staff receive
- * only their own tickets and no internal notes. The person is read from SharePoint, never taken from the chatbot.
+ * The five methods, on the same services as the screens. Always for the signed-in person as a requester: also staff receive
+ * only their own tickets and no internal notes. The person is read from SharePoint, never taken from the caller.
  */
 export class HelpdeskRequests implements IHelpdeskModule {
-  public constructor(private readonly _parts: Pick<IAppParts, 'services' | 'ai'>) {}
+  public constructor(private readonly _parts: Pick<IAppParts, 'services'>) {}
 
   public async createRequest(input: ICreateRequestInput): Promise<ICreateRequestResult> {
     const { tickets } = this._parts.services;
@@ -36,7 +36,7 @@ export class HelpdeskRequests implements IHelpdeskModule {
     const place = await this._findCategory(input.department, input.subCategory);
     const { files, problems } = readFiles(input.attachments);
     const { ticket, failedFiles } = await tickets.create({
-      title, descriptionHtml: textToHtml(clean(input.description)), priority, type, channel: 'Assistant', files, ...place
+      title, descriptionHtml: textToHtml(clean(input.description)), priority, type, channel: 'Portal', files, ...place
     });
     const left = [...problems, ...failedFiles];
     const uploaded = files.length - failedFiles.length;
@@ -127,28 +127,6 @@ export class HelpdeskRequests implements IHelpdeskModule {
     }
   }
 
-  public async getAIAnswer(question: string, history: IAnswerTurn[] = []): Promise<IAnswer> {
-    await this._getPerson();
-    const text = clean(question);
-    if (text.length < 3 || text.length > 2000) {
-      throw new AppError('validation', strings.questionLength);
-    }
-    const turns = (Array.isArray(history) ? history : [])
-      .map(turn => ({ question: clean(turn?.question), answer: clean(turn?.answer) })).filter(turn => turn.question && turn.answer);
-    const result = await this._parts.ai.answerOnce(text, turns);
-    if (result.kind === 'answer') {
-      return {
-        origin: 'ai', answer: result.text,
-        citations: result.sources.map(({ ref, title, url }) => ({ ref, docId: String(ref), title, ...(url ? { url } : {}) }))
-      };
-    }
-    return {
-      origin: result.kind === 'search' && result.why === 'notice' ? 'notice_needed' : 'search',
-      answer: [result.kind === 'not_found' ? strings.answerNotFound : '', describeArticles(result.articles)].filter(part => part).join(' '),
-      citations: (result.articles ?? []).map(({ key, title, url }, index) => ({ ref: index + 1, docId: key, title, url }))
-    };
-  }
-
   private async _getPerson(): Promise<IPerson> {
     const { person, roles } = await this._parts.services.users.getCurrentUser();
     if (roles.length === 0) {
@@ -220,13 +198,6 @@ function matches(ticket: ITicket, key: keyof IRequestFilter, value: string): boo
       return value.slice(0, 10) === `${created.getFullYear()}-${two(created.getMonth() + 1)}-${two(created.getDate())}`;
     }
   }
-}
-
-function describeArticles(articles: IArticle[] | undefined): string {
-  if (!articles) {
-    return strings.answerSearchFailed;
-  }
-  return articles.length === 0 ? strings.answerNoArticles : format(strings.answerArticles, articles.map((article, index) => `${article.title} [${index + 1}]`).join('; '));
 }
 
 /** Files that break a rule are named and left out; the ticket is created without them. */

@@ -24,8 +24,6 @@ export const ticketDetailStrings = defineStrings('ticketDetail', {
   description: 'Description',
   noDescription: 'No description provided.',
   resolution: 'Resolution',
-  assistantAnswer: 'Previous assistant answer',
-  assistantAnswerHint: 'AI-generated answer shown to the requester before the ticket was created.',
   feedback: 'Feedback',
   scoreOf: '{0} of 5',
 

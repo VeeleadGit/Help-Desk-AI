@@ -141,5 +141,4 @@ export const NOTIFICATION_RULES = [
   ['Approved / Published', true, 'Article [KB Article Title] was published by [Approver Name].'],
   ['Rejected / Returned', true, 'Article [KB Article Title] was returned with a comment.'],
   ['Withdrawn', true, 'Article [KB Article Title] was withdrawn.'],
-  ['AI answer reported', true, 'A user reported an AI answer. Please review it.'],
 ];

@@ -12,8 +12,8 @@ npm run release          # package, check of the package in Chromium, demo and h
 npm run release-check    # lists the placeholders that stop a submission
 ```
 
-- **Guides:** [user](docs/USER-GUIDE.md), [administrator](docs/ADMIN-GUIDE.md), [Azure and AI](docs/AZURE-SETUP-GUIDE.md), [lists and permissions](docs/SCHEMA.md). A changed label or step on a screen needs the same change there.
+- **Guides:** [user](docs/USER-GUIDE.md), [administrator](docs/ADMIN-GUIDE.md), [lists and permissions](docs/SCHEMA.md). A changed label or step on a screen needs the same change there.
 - **Name, publisher and other build values:** copy `.env.example` to `.env`, fill it in and run `npm run sync-product`. Only public values: the app runs in the browser, so a password or key would be readable for everybody, and the build refuses one. The values in `src/product.json` are placeholders until then.
-- **Library for a separate chatbot:** [src/libraries/helpdeskModule](src/libraries/helpdeskModule/README.md).
+- **Library for other web parts:** [src/libraries/helpdeskModule](src/libraries/helpdeskModule/README.md).
 - **Rules:** [src/rules](src/rules). **Design:** `../design`.
 - **Tested in a tenant:** see `../handover/04-STATUS-AND-NEXT.md`. Teams was not tested.

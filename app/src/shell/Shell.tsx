@@ -1,8 +1,6 @@
 import { SearchBox } from '@fluentui/react';
 import * as React from 'react';
 import { EmptyState, ErrorBoundary, IconButton, Loading, Logo, requestTitleFocus, useDismissQuestion, useMessages } from '../components';
-import { AppUpdateNotice } from '../features/aiAdmin/AppUpdateNotice';
-import { AssistantHost } from '../features/assistant';
 import { NotificationBell } from '../features/notifications/NotificationBell';
 import { SetupNotice } from '../features/setup';
 import { format, shellStrings } from '../loc';
@@ -225,10 +223,6 @@ export const Shell: React.FC = () => {
                 }} />
             </div>
             <div className={styles.headerEnd}>
-              {/* Opened from the search and from pages. */}
-              <ErrorBoundary resetKey={role}>
-                <AssistantHost hasButton={false} />
-              </ErrorBoundary>
               <NotificationBell />
               {fullWindow.isAvailable && (
                 <IconButton iconProps={{ iconName: fullWindow.isFull ? 'BackToWindow' : 'FullScreen' }} onClick={fullWindow.toggle}
@@ -245,7 +239,6 @@ export const Shell: React.FC = () => {
               <main id="hd-main" ref={mainRef} tabIndex={-1} className={styles.main}>
                 <div className={styles.notices}>
                   <SetupNotice />
-                  <AppUpdateNotice />
                 </div>
                 <ErrorBoundary resetKey={address}>
                   {match && Screen ? (

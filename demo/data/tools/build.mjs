@@ -4,11 +4,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AGENTS, CATEGORY_ROWS, ESCALATION, GROUPS, NOTIFICATION_RULES, SITE, SLA_CONFIG, SLA_DAYS, SUB_CATEGORIES, USERS } from './reference.mjs';
 import { ARCHIVED, ARTICLES, ATTACHED_FORM } from './knowledge.mjs';
-import { CONVERSATIONS, FIXTURES, TEST_ARTICLES, uuid } from './ai.mjs';
 import { iso, parse, simulateTickets } from './simulate.mjs';
 
 const SETUP_AT = '2026-05-04T08:00:00.000Z';
-const AI_FROM = '2026-10-28T08:00:00.000Z';
 const setupRow = { AuthorId: 51, EditorId: 51, Created: SETUP_AT, Modified: SETUP_AT };
 const withIds = (rows) => rows.map((row, index) => ({ Id: index + 1, ...row }));
 const byDate = (field) => (a, b) => (a[field] < b[field] ? -1 : a[field] > b[field] ? 1 : 0);
@@ -37,12 +35,8 @@ function settingsList() {
     auto_assignment: { enabled: true, maxTicketsPerAgent: 15, fallback: 'Unassigned', fallbackSupervisors: [] },
     merge_settings: { enabled: true, maxPerGroup: 10 },
     pending_user: { enabled: true, autoCloseHours: 120, reminder1Hours: 24, reminder2Hours: 72 },
-    aibot_settings: { fileUploadLimit: 5, storeQuestions: false, storeQuestionsDays: 30 },
-    ai_pause: { paused: false },
     index_cleanup: { itemIds: [] },
-    ai_text_cleanup: { removed: 0 },
-    branding: { productTitle: '', logoUrl: '', assistantName: '' },
-    assistant_texts: { loading: ['Looking through the articles you can open', 'Writing a short answer'] },
+    branding: { productTitle: '', logoUrl: '' },
     schemaVersion: { version: 1, lastRunAt: SETUP_AT, by: 'Nadia Kowalczyk' },
   };
   return withIds(Object.entries(values).map(([Title, value]) => ({ Title, ConfigValue: JSON.stringify(value), ...setupRow })));
@@ -115,36 +109,10 @@ function configurationAudit() {
     row('2026-05-04T08:20', 51, 'Config Added', 'Standard settings', '', 'Created by Setup'),
     row('2026-08-24T15:10', 41, 'Config Updated', 'sla_config: holidays', '["2026-12-25","2026-12-28"]', '["2026-08-31","2026-12-25","2026-12-28"]'),
     row('2026-09-30T16:00', 41, 'Config Disabled', 'Agent Peter Gallant', 'Active', 'Inactive'),
-    row('2026-10-26T14:05', 51, 'AI Connected', 'Azure backend', '', 'Connected'),
-    row('2026-10-28T08:00', 41, 'AI State Changed', 'Assistant', 'admins', 'everyone'),
     row('2026-12-07T10:30', 41, 'Config Updated', 'sla_config: holidays', '["2026-08-31","2026-12-25","2026-12-28"]', '["2026-08-31","2026-12-25","2026-12-28","2027-01-01"]'),
     row('2026-12-18T16:30', 42, 'Config Updated', 'Agent Yuki Tanabe', 'Available', 'Unavailable'),
     row('2026-12-23T09:00', 42, 'Config Updated', 'Agent Rafael Costa', 'Available', 'Busy'),
   ];
-}
-
-/** Sessions of the assistant: the written conversations plus a steady flow of short ones. */
-function aiSessions(tickets) {
-  const ticketNumber = (title) => tickets.find((ticket) => ticket.Title === title).TicketID0;
-  const row = (session, userId, at, minutes, Outcome, extra = {}) => ({
-    Title: `AI session ${iso(at).slice(0, 10)}`, QueryText: '', AISummary: '', RequesterId: userId, QueryDate: iso(at), WasHelpful: Outcome === 'solved', SessionId: uuid(session), Outcome,
-    Reason: '', RequestId: uuid(500_000 + session), TicketNumber: '', EndedAt: Outcome === 'open' ? null : iso(at + minutes * 60_000), AuthorId: userId, Created: iso(at), ...extra });
-
-  const rows = CONVERSATIONS.map((talk) => row(talk.session, talk.userId, parse(talk.at), 4, talk.outcome, {
-    RequestId: FIXTURES.find((item) => item.id === talk.turns.at(-1)).response.body.request_id, Reason: talk.reason ?? '', TicketNumber: talk.ticket ? ticketNumber(talk.ticket) : '' }));
-  rows.push(row(14, 12, parse('2026-11-02T08:15'), 5, 'ticket_created', { TicketNumber: ticketNumber('VPN does not connect after the password change') }));
-
-  rows.push(row(15, 13, parse('2026-12-21T08:49'), 6, 'ticket_created', { TicketNumber: ticketNumber('Shared mailbox for job applications') }));
-
-  const outcomes = ['solved', 'solved', 'not_found', 'solved', 'not_helpful', 'solved', 'open', 'solved', 'solved', 'error', 'not_found', 'solved', 'not_helpful'];
-  const people = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
-  let day = Date.parse(AI_FROM);
-  for (let index = 0; index < 32; index += 1) {
-    const at = day + (90 + ((index * 97) % 420)) * 60_000;
-    rows.push(row(100 + index, people[(index * 5) % people.length], at, 2 + (index % 5), outcomes[index % outcomes.length], outcomes[index % outcomes.length] === 'not_helpful' ? { Reason: index % 2 ? 'Too general' : 'Steps do not fit' } : {}));
-    do day += 86_400_000; while ([0, 6].includes(new Date(day).getUTCDay()) || (index % 4 === 0 && new Date(day).getUTCDay() === 3));
-  }
-  return withIds(rows.sort(byDate('QueryDate')));
 }
 
 function articleNotifications() {
@@ -152,7 +120,6 @@ function articleNotifications() {
     HD_Role: recipient ? 'Agent' : 'Supervisor', NotificationType: event, Message: message, IsRead: false, CreatedDate: `${at}:00.000Z`, TicketIDId: null, KBArticleKey, AuthorId: by, Created: `${at}:00.000Z` });
   return [
     row('2026-12-22T11:20', 31, 'Submitted for Approval', 'Article Use the camera in the meeting rooms by Maya Thornbury waits for approval.', undefined, articleKey(ARTICLES.find((article) => article.title === 'Use the camera in the meeting rooms'))),
-    row('2026-12-22T09:45', 19, 'AI answer reported', 'A user reported an AI answer. Please review it.'),
   ];
 }
 
@@ -184,7 +151,6 @@ export function buildAll() {
     ]),
     HD_KnowledgeDocuments: [...knowledgeList(ARTICLES, 'HD_KnowledgeDocuments'), attachedForm()],
     HD_KnowledgeArchive: knowledgeList(ARCHIVED, 'HD_KnowledgeArchive'),
-    HD_AIResolutionLog: aiSessions(tickets),
   };
   // SharePoint cannot use an index on a lookup or person column below its limit of 5,000 rows, so these lists keep the number as well.
   const addNumber = (list, name, source, defaults = {}) => { lists[list] = lists[list].map((row) => ({ ...row, [name]: row[source], ...Object.fromEntries(Object.entries(defaults).filter(([key]) => !(key in row))) })); };
@@ -199,9 +165,6 @@ export function buildAll() {
   outputs.set('users.json', json(USERS));
   outputs.set('groups.json', json(GROUPS));
   for (const [name, rows] of Object.entries(lists)) outputs.set(`lists/${name}.json`, json(rows));
-  outputs.set('ai/fixtures.json', json(FIXTURES));
-  outputs.set('ai/test-articles.json', json(TEST_ARTICLES));
-  outputs.set('ai/conversations.json', json(CONVERSATIONS.map(({ session, at, ticket, ...talk }) => ({ ...talk, sessionId: uuid(session), startedAt: iso(parse(at)), ticketNumber: ticket ? tickets.find((item) => item.Title === ticket).TicketID0 : '' }))));
   for (const file of files) outputs.set(`files/${file.path}`, file.text);
   return outputs;
 }

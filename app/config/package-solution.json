@@ -3,7 +3,7 @@
   "solution": {
     "name": "Helpdesk Hub",
     "id": "5a8a66ea-50eb-4591-b8b2-2f2a09322432",
-    "version": "2.3.0.0",
+    "version": "3.0.0.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
@@ -18,7 +18,7 @@
         "default": "Ticketing and knowledge base for internal service teams, inside your own Microsoft 365 site."
       },
       "longDescription": {
-        "default": "<p>A complete helpdesk inside your own Microsoft 365 site: employees raise and follow tickets, agents work through queues with due dates, and supervisors manage assignment, categories and reports. Tickets, articles and settings are stored in lists and libraries of your SharePoint site.</p><p>The package contains a <b>web part</b> with the complete helpdesk, for a SharePoint page, a full page or a Teams tab, and a <b>library component</b> that lets another web part or chatbot of your organization create and show a person's own tickets.</p><p>Optional: an assistant that answers from your approved knowledge articles. It runs in your own Azure subscription, and Microsoft bills you for those Azure resources. The app finds the articles with the rights of the person who asks and keeps no copy of them in Azure. Questions, the last answers of the conversation and matching article text go to an AI model there; depending on the area you choose, Microsoft may process this text in other countries of that area. The helpdesk works fully without the assistant.</p>"
+        "default": "<p>A complete helpdesk inside your own Microsoft 365 site: employees raise and follow tickets, agents work through queues with due dates, and supervisors manage assignment, categories and reports. Tickets, articles and settings are stored in lists and libraries of your SharePoint site.</p><p>The package contains a <b>web part</b> with the complete helpdesk, for a SharePoint page, a full page or a Teams tab, and a <b>library component</b> that lets another web part of your organization create and show a person's own tickets.</p>"
       },
       "screenshotPaths": [],
       "videoUrl": "",
@@ -32,7 +32,7 @@
         "title": "Helpdesk Hub",
         "description": "Ticketing and knowledge base for internal service teams, inside your own Microsoft 365 site.",
         "id": "86feeafe-4167-4dc9-bce1-1369ec547178",
-        "version": "2.3.0.0"
+        "version": "3.0.0.0"
       }
     ],
     "supportedLocales": [
@@ -41,16 +41,8 @@
     "isDomainIsolated": false,
     "webApiPermissionRequests": [
       {
-        "resource": "Helpdesk Hub AI API",
-        "scope": "Helpdesk.Use"
-      },
-      {
         "resource": "Microsoft Graph",
         "scope": "Mail.Send"
-      },
-      {
-        "resource": "797f4846-ba00-4fd7-ba43-dac1f8f63013",
-        "scope": "user_impersonation"
       }
     ],
     "iconPath": "images/icon.png"

@@ -63,10 +63,10 @@ describe('the whole app on a simulated SharePoint', () => {
     // The start page of supervisors, whose menu has the configuration. The person also gets the tab for admins.
     expect((await screen.findByRole('link', { name: 'Configuration' })).getAttribute('href')).toBe('#/supervisor/configuration');
     await userEvent.click(within(screen.getByRole('group', { name: 'Role' })).getByRole('button', { name: 'Admin' }));
-    expect((await screen.findByRole('link', { name: 'AI assistant' })).getAttribute('href')).toBe('#/supervisor/ai');
+    expect((await screen.findByRole('link', { name: 'System health' })).getAttribute('href')).toBe('#/supervisor/setup');
   }, 90000);
 
-  it('lets a requester create a ticket on screen, staff answer it, and the chatbot library see the same', async () => {
+  it('lets a requester create a ticket on screen, staff answer it, and the library see the same', async () => {
     const world = new World();
     await fillSite(world);
     open(world, REQUESTER, '#/requester/tickets/new');
@@ -107,7 +107,7 @@ describe('the whole app on a simulated SharePoint', () => {
   it.each(Object.keys(people) as Role[])('shows every %s screen without an error', async role => {
     const world = new World();
     const ticketId = await fillSite(world);
-    const paths = allRoutes.filter(route => route.roles.indexOf(role) >= 0 && ['/ai', '/setup'].indexOf(route.path) < 0)
+    const paths = allRoutes.filter(route => route.roles.indexOf(role) >= 0 && route.path !== '/setup')
       .map(route => route.path.replace('/tickets/:id', `/tickets/${ticketId}`).replace('/:id', '/1'));
     for (const path of [...paths, ...(extra[role] ?? [])]) {
       open(world, people[role], `#/${role}${path}`);
@@ -130,12 +130,12 @@ describe('the whole app on a simulated SharePoint', () => {
     expect(await screen.findByText(/Something went wrong|could not be completed/, undefined, { timeout: 10000 })).toBeInTheDocument();
   }, 60000);
 
-  it('shows the site owner the health of the site and the page for AI and Azure', async () => {
+  it('shows the site owner the health of the site and the error log', async () => {
     const world = new World();
     await fillSite(world);
     open(world, OWNER, '#/supervisor/setup');
     expect(await screen.findByRole('heading', { level: 1 }, { timeout: 10000 })).toBeInTheDocument();
-    open(world, OWNER, '#/supervisor/ai');
-    expect(await screen.findByRole('heading', { level: 1, name: 'AI assistant' }, { timeout: 10000 })).toBeInTheDocument();
+    open(world, OWNER, '#/supervisor/errors');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Error log' }, { timeout: 10000 })).toBeInTheDocument();
   }, 60000);
 });

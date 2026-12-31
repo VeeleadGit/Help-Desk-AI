@@ -6,7 +6,7 @@
  * (linked tickets). Differences from the sample are listed in README.md.
  */
 import type { WorkingCalendar } from './calendar';
-import { HOUR, timeOf } from './calendar';
+import { timeOf } from './calendar';
 import { articleAge } from './articles';
 import type { IRuleArticle } from './articles';
 import { isEscalationRunning } from './escalation';
@@ -487,46 +487,6 @@ export function analyticsNumbers(
     firstReplyMetPercent: firstReplyMetPercent(done),
     averageResolutionMinutes: averageResolutionMinutes(done, calendar),
     satisfaction: satisfactionSummary(tickets.filter(ticket => isWithin(finishedAt(ticket), range)))
-  };
-}
-
-// Assistant ----------------------------------------------------------------------------------------------------------
-
-export type SessionOutcome =
-  | 'open' | 'solved' | 'not_helpful' | 'reported_harmful' | 'ticket_created' | 'not_found' | 'blocked' | 'limit'
-  | 'error';
-export type QualityOutcome = SessionOutcome | 'abandoned';
-
-export interface IMeasuredSession {
-  outcome: SessionOutcome;
-  startedAt: string;
-}
-
-/** An open session older than this counts as abandoned. */
-export const ABANDONED_AFTER_HOURS = 24;
-
-export interface IAssistantQuality {
-  sessions: number;
-  byOutcome: Record<QualityOutcome, number>;
-  /** Solved without a ticket as a percentage of all sessions; undefined without sessions. */
-  deflectionPercent?: number;
-}
-
-export function assistantQuality(sessions: IMeasuredSession[], range: IRange, now: Date): IAssistantQuality {
-  const byOutcome: Record<QualityOutcome, number> = {
-    open: 0, solved: 0, not_helpful: 0, reported_harmful: 0, ticket_created: 0, not_found: 0, blocked: 0, limit: 0,
-    error: 0, abandoned: 0
-  };
-  const chosen = sessions.filter(session => isWithin(session.startedAt, range));
-  chosen.forEach(session => {
-    const isAbandoned = session.outcome === 'open'
-      && now.getTime() - timeOf(session.startedAt) > ABANDONED_AFTER_HOURS * HOUR;
-    byOutcome[isAbandoned ? 'abandoned' : session.outcome]++;
-  });
-  return {
-    sessions: chosen.length,
-    byOutcome,
-    deflectionPercent: chosen.length > 0 ? percent(byOutcome.solved, chosen.length) : undefined
   };
 }
 

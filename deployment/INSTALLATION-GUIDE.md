@@ -1,6 +1,6 @@
 # Install Helpdesk Hub in a Microsoft 365 environment
 
-Package: `HelpdeskHub-2.3.0.sppkg`
+Package: `HelpdeskHub-3.0.0.sppkg`
 
 ## 1. What the environment needs
 
@@ -10,8 +10,7 @@ Package: `HelpdeskHub-2.3.0.sppkg`
 | SharePoint Administrator | Uploads the package | Always |
 | Site owner | Runs the setup. Every owner of the site is an administrator of the helpdesk | Always |
 | One new, empty communication site | Only for the helpdesk, not the intranet: everybody who uses the helpdesk can read this site | Always |
-| Global Administrator | Approves permissions under API access | E-mail and AI only |
-| Azure subscription | Owner of the subscription, for the installation of the AI services. These cost money | AI only |
+| Global Administrator | Approves permissions under API access | E-mail only |
 
 Nothing has to be installed on a server or a PC. No password and no API key is needed.
 
@@ -34,22 +33,21 @@ Nothing has to be installed on a server or a PC. No password and no API key is n
 | Page without the title area of SharePoint (recommended, opens faster) | PowerShell with PnP: `Set-PnPPage -Identity "<page name>" -LayoutType SingleWebPartAppPage`, then publish the page |
 | Home page of the site (optional) | SharePoint: Pages > the helpdesk page > Make homepage |
 | E-mail (optional) | SharePoint admin center > Advanced > API access: approve **Microsoft Graph, Mail.Send** |
-| AI (optional) | Approve **Helpdesk.Use** and **Azure Resource Manager, user_impersonation** (it can be shown as "Windows Azure Service Management API"), then Admin > AI assistant > **Start setup** |
 
 An approval under API access counts for every SharePoint Framework app of the organization. Leave requests that you do not need **pending**.
-
-**AI in another environment.** The package holds the application ID of the AI registration, the address of the setup files and the public key that checks them. The setup files are at `https://helpdeskhubsetup.blob.core.windows.net` (resource group `rg-helpdesk-hub-setup-files`, subscription Azure Learning). They must stay there. The site keeps the address in **HD_AppSettings**, row `ReleaseBaseUrl`: after a move of the files, change this row too, a new package does not change it. For another organization the registration must allow other organizations or be created there, the setup files must be published at a permanent address, and the package must be built with these values (`app/.env.example`). Without them the helpdesk works with the article search. Steps for the setup: `../app/docs/AZURE-SETUP-GUIDE.md`.
 
 ## 4. What the setup creates (you create nothing by hand)
 
 | Kind | Items |
 |---|---|
-| Lists | HD_Tickets, HD_TicketLinks, HD_TicketComments, HD_TicketNotes, HD_AuditLog, HD_Notification, HD_UserState, HD_Categories, HD_SubCategories, HD_Agents, HD_AIResolutionLog, HD_AIConnection, HD_SystemConfig, **HD_AppSettings** (addresses of the Azure backend, site owners only), **HD_EmailLog** (one row for each e-mail with the flag "E-mail sent"), **HD_ErrorLog** (errors with a screenshot) |
+| Lists | HD_Tickets, HD_TicketLinks, HD_TicketComments, HD_TicketNotes, HD_AuditLog, HD_Notification, HD_UserState, HD_Categories, HD_SubCategories, HD_Agents, HD_SystemConfig, **HD_EmailLog** (one row for each e-mail with the flag "E-mail sent"), **HD_ErrorLog** (errors with a screenshot) |
 | Document libraries | HD_KnowledgeDocuments (published articles), HD_KnowledgeArchive (drafts and old) |
 | SharePoint groups | HD-Requesters (employees), HD-Agents, HD-Supervisors. Admins are the existing site owners |
 | Permission levels | 5, all beginning with "Helpdesk" |
 
 **Update from an older version:** upload the new package with the same file name as the installed one, open the page as site owner, select **Open "System health"** in the notice and run **Repair**. It tightens the permissions; tickets and settings stay.
+
+**Update from 2.3.0 or older, which had an AI assistant:** the assistant disappears. The lists HD_AIConnection, HD_AppSettings and HD_AIResolutionLog stay on the site but are not used; a site owner can delete them. In the SharePoint admin center > Advanced > API access, **Helpdesk.Use** and **Azure Resource Manager** are no longer needed by this app and can be removed if no other app uses them. Services in Azure are not deleted by the update.
 
 **Full window:** the app covers the SharePoint menus. The button beside the bell shows them again, for example to edit the page. To switch it off for everybody: edit the page > settings of the web part > **Fill the whole window**.
 

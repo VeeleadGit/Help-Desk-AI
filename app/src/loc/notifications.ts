@@ -42,5 +42,4 @@ export const notificationStrings = defineStrings('notifications', {
   eventApprovedPublished: 'Article published',
   eventRejectedReturned: 'Article returned',
   eventWithdrawn: 'Article withdrawn',
-  eventAIanswerreported: 'Assistant answer reported'
 });

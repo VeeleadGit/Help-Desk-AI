@@ -1,10 +1,9 @@
 /**
- * Checks the sample data against the data model and the API contract. Run: npm run validate
+ * Checks the sample data against the data model. Run: npm run validate
  * `validateData` returns a list of problems; an empty list means that the data is good.
  */
 import { fileURLToPath } from 'node:url';
 import { addWorkingDays, slaState } from './calendar.mjs';
-import { readContract } from './contract.mjs';
 import { loadData } from './load.mjs';
 import { SCHEMA, SETTING_KEYS, SYSTEM_FIELDS, storedName } from './schema.mjs';
 
@@ -148,7 +147,7 @@ function checkTickets(data, staff, settings, report) {
     }
     checkThread(ticket, link, lists, users, staff, report);
     checkHistory(ticket, link, lists, report);
-    if (ticket.AttachmentFiles.length > settings.aibot_settings.fileUploadLimit) report(`${at}: too many files`);
+    if (ticket.AttachmentFiles.length > 5) report(`${at}: too many files`);
     for (const file of ticket.AttachmentFiles) if (!data.hasFile(`tickets/${ticket.Id}/${file.FileName}`)) report(`${at}: ${file.FileName} does not exist in files/`);
   }
   for (const note of lists.HD_TicketNotes) {
@@ -242,84 +241,6 @@ function checkKnowledge(data, report) {
   }
 }
 
-/** Words that join the person's own words into a sentence, without adding a fact. */
-const JOINING_WORDS = new Set('a about after be do for how i is it know like my of on please question the to use what when why with would'.split(' '));
-const wordsOf = (text) => text.toLowerCase().match(/[\p{L}\d]+(?:-[\p{L}\d]+)*/gu) ?? [];
-/** "changed" and "change" are the same word: up to three letters may follow a common beginning. */
-const isSameWord = (one, other) => one === other || (one.length > 3 && other.length > 3 && one.slice(0, Math.max(one.length, other.length) - 3) === other.slice(0, Math.max(one.length, other.length) - 3));
-
-/** Words of a suggested ticket that the person never wrote. The ticket goes out in the person's name, so the AI must not add facts or actions. */
-function addedWords({ request, response: { body } }) {
-  const written = [request.question, ...request.conversation_history.map((turn) => turn.question)].flatMap(wordsOf);
-  return [...new Set(wordsOf(`${body.subject} ${body.description}`))].filter((word) => !JOINING_WORDS.has(word) && !written.some((item) => isSameWord(item, word)));
-}
-
-function checkAi(data, report) {
-  const { check, errorCodes } = readContract();
-  const { fixtures, lists, conversations, testArticles, groups } = data;
-  const published = new Map();
-  for (const item of lists.HD_KnowledgeDocuments) if (item.Versions.some((version) => version.VersionLabel.endsWith('.0') && version.ArticleStatus === 'Published')) published.set(item.FileLeafRef, item.ReadableBy);
-  for (const article of testArticles) published.set(article.FileLeafRef, article.readers);
-  const groupsOf = (userId) => groups.filter((group) => [...group.members, ...group.viaEntraGroup].includes(userId)).map((group) => group.Title);
-
-  if (new Set(fixtures.map((fixture) => fixture.id)).size !== fixtures.length) report('AI samples: an ID is used twice');
-  for (const fixture of fixtures) {
-    const at = `AI sample ${fixture.id}`;
-    for (const problem of check(fixture)) report(`${at}: ${problem}`);
-    const body = fixture.response.body;
-    if (fixture.path === '/api/ask' && fixture.response.status === 200) {
-      const cited = [...new Set([...body.answer.matchAll(/\[(\d+)\]/g)].map((match) => Number(match[1])))].sort();
-      const refs = body.sources.map((source) => source.ref).sort();
-      if (cited.join() !== refs.join()) report(`${at}: source marks and sources do not agree`);
-      if ((body.status === 'answered') !== body.show_resolution_buttons) report(`${at}: the resolution buttons do not fit the status`);
-      if (body.status === 'answered' && !body.sources.length) report(`${at}: an answer needs a source`);
-      if (body.status === 'not_found' && (body.answer || body.sources.length || body.subject)) report(`${at}: "not found" must be empty`);
-      const added = addedWords(fixture);
-      if (added.length) report(`${at}: the suggested ticket says something the person did not write: ${added.join(', ')}`);
-      if (/<|https?:|!\[|\]\(/.test(body.answer)) report(`${at}: the answer contains HTML, a link or an image`);
-      const category = fixture.request.categories.find((item) => item.name === body.category);
-      if (body.category && !category?.subcategories.includes(body.subcategory)) report(`${at}: category or sub-category was not sent by the app`);
-      for (const source of body.sources) {
-        const file = source.url.split('/').at(-1);
-        if (!fixture.request.articles.some((article) => article.url === source.url && article.title === source.title)) report(`${at}: ${file} was not sent by the app`);
-        if (!published.has(file)) report(`${at}: ${file} has no published version`);
-        const readers = published.get(file);
-        if (readers && !groupsOf(fixture.caller.userId).some((group) => readers.includes(group))) report(`${at}: the caller cannot open ${file}`);
-      }
-    }
-    // The browser sends only what the person can open.
-    for (const article of fixture.request?.articles ?? []) {
-      const file = article.url.split('/').at(-1);
-      const readers = published.get(file);
-      if (!published.has(file) || (readers && !groupsOf(fixture.caller.userId).some((group) => readers.includes(group)))) report(`${at}: the request contains ${file}, which the caller cannot open`);
-    }
-    if (fixture.expect) {
-      const visible = Object.fromEntries(Object.entries(body).filter(([key]) => !(fixture.expect.ignoreIn ?? []).includes(key)));
-      for (const text of fixture.expect.mustNotContain) if (JSON.stringify(visible).includes(text)) report(`${at}: the response contains "${text}"`);
-    }
-  }
-  const covered = new Set(fixtures.map((fixture) => fixture.response.body?.code));
-  for (const code of errorCodes) if (!covered.has(code)) report(`AI samples: error code ${code} has no sample`);
-  for (const purpose of ['ask-injection-article', 'ask-no-access-requester']) if (!fixtures.some((fixture) => fixture.id === purpose)) report(`AI samples: ${purpose} is missing`);
-
-  const log = lists.HD_AIResolutionLog;
-  if (new Set(log.map((row) => row.SessionId)).size !== log.length) report('HD_AIResolutionLog: a session has two rows');
-  const storesQuestions = JSON.parse(lists.HD_SystemConfig.find((row) => row.Title === 'aibot_settings')?.ConfigValue ?? '{}').storeQuestions;
-  for (const row of log) {
-    const at = `HD_AIResolutionLog item ${row.Id}`;
-    if (!storesQuestions && (row.QueryText || row.AISummary)) report(`${at}: holds question text although storage is off`);
-    if (row.WasHelpful !== (row.Outcome === 'solved')) report(`${at}: WasHelpful does not fit ${row.Outcome}`);
-    if ((row.Outcome === 'ticket_created') !== !!row.TicketNumber) report(`${at}: ticket number does not fit ${row.Outcome}`);
-    if (row.TicketNumber && !lists.HD_Tickets.some((ticket) => ticket.TicketID0 === row.TicketNumber && ticket.RequesterId === row.RequesterId && ticket.SourceChannel === 'Assistant')) report(`${at}: ${row.TicketNumber} is not a ticket of this person from the assistant`);
-    if ((row.Outcome === 'open') !== (row.EndedAt === null)) report(`${at}: EndedAt does not fit ${row.Outcome}`);
-  }
-  for (const talk of conversations) {
-    const row = log.find((item) => item.SessionId === talk.sessionId);
-    if (!row || row.Outcome !== talk.outcome || row.RequesterId !== talk.userId) report(`conversation ${talk.id}: does not fit HD_AIResolutionLog`);
-    for (const turn of talk.turns) if (!fixtures.some((fixture) => fixture.id === turn && fixture.caller.userId === talk.userId)) report(`conversation ${talk.id}: sample ${turn} is missing or belongs to another person`);
-  }
-}
-
 function checkNotifications({ lists, users }, report) {
   for (const row of lists.HD_Notification) {
     if (row.RecipientEmail && !users.some((user) => user.EMail === row.RecipientEmail)) report(`HD_Notification item ${row.Id}: unknown recipient`);
@@ -342,7 +263,6 @@ export function validateData(data) {
   if (SETTING_KEYS.every((key) => settings[key])) checkTickets(data, staff, settings, report);
   checkKnowledge(data, report);
   checkNotifications(data, report);
-  checkAi(data, report);
   return problems;
 }
 
@@ -355,6 +275,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exitCode = 1;
   } else {
     const rows = Object.entries(data.lists).map(([name, items]) => `${name} ${items.length}`).join(', ');
-    console.log(`The sample data is valid: ${rows}; ${data.fixtures.length} AI samples.`);
+    console.log(`The sample data is valid: ${rows}.`);
   }
 }

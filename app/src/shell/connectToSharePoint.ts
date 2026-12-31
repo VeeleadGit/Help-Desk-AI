@@ -1,5 +1,4 @@
 import type { BaseComponentContext } from '@microsoft/sp-component-base';
-import { HttpClient } from '@microsoft/sp-http';
 import { createSharePointData } from '../data/sharepoint';
 import type { IAppParts } from './context';
 import { createAppParts } from './createAppParts';
@@ -30,19 +29,13 @@ export async function connectToSharePoint({ context, appVersion, dataSiteUrl, pa
     pageUrl,
     cultureName: pageContext.cultureInfo.currentUICultureName,
     openedIn,
-    getAccessToken: async (resource, claims) => {
-      const provider = await context.aadTokenProviderFactory.getTokenProvider();
-      return provider.getToken(resource, claims ? { claims, useCachedToken: false } : undefined);
-    },
     sendMail: async ({ to, subject, html }) => {
       const graph = await context.msGraphClientFactory.getClient('3');
       await graph.api('/me/sendMail').post({
         message: { subject, body: { contentType: 'HTML', content: html }, toRecipients: [{ emailAddress: { address: to } }] },
         saveToSentItems: true
       });
-    },
-    // HttpClient and not AadHttpClient: the latter sends every call that returns 403 a second time.
-    fetch: (url, init = {}) => context.httpClient.fetch(url, HttpClient.configurations.v1, { ...init, redirect: 'error', credentials: 'omit' })
+    }
   };
   const { data, provisioner } = await createSharePointData({ context, siteUrl, pageUrl });
   return createAppParts({ host, data, provisioner });

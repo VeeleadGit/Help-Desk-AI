@@ -5,7 +5,7 @@ import { groupActivity } from './activity';
 import { agentsToCsv, sortAgents } from './agentColumns';
 import { changeText, parseTicketNumber } from './AuditScreen';
 import { addDays, type IPeriodChoice, isDate, isValidChoice, monthOf, resolvePeriod, siteDate } from './periods';
-import { auditActionsOf, auditActionText, outcomeText, periodText, withShare } from './texts';
+import { auditActionsOf, auditActionText, periodText, withShare } from './texts';
 
 describe('periods', () => {
   it('knows real calendar dates only', () => {
@@ -120,9 +120,8 @@ describe('audit log and texts', () => {
       .toBe('Working days: Mon, Tue to Working days: Mon, Wed');
   });
 
-  it('has a text for every period and outcome, and no share of nothing', () => {
+  it('has a text for every period, and no share of nothing', () => {
     expect((['today', 'last7Days', 'thisWeek', 'thisMonth', 'lastMonth', 'last30Days', 'last12Months', 'all', 'custom'] as const).every(key => !!periodText(key))).toBe(true);
-    expect(outcomeText('abandoned')).toBe('No response for more than 24 hours');
     expect([withShare(1, 3), withShare(0, 0)]).toEqual(['1 (33%)', '0']);
   });
 });

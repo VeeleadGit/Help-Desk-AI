@@ -10,8 +10,6 @@ export * from './ticketDetail';
 export * from './supervisor';
 export * from './admin';
 export * from './agent';
-export * from './assistant';
-export * from './aiAdmin';
 export * from './standardMessages';
 export * from './configuration';
 export * from './setup';

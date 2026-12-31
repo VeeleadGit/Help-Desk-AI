@@ -1,7 +1,6 @@
 import { initializeIcons } from '@fluentui/react';
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { FakeRelease } from '../../app/src/ai/fake/FakeRelease';
 import type { IAppParts } from '../../app/src/shell/context';
 import { HelpdeskApp } from '../../app/src/shell/HelpdeskApp';
 import { DemoBar } from './DemoBar';
@@ -23,14 +22,13 @@ interface ISession {
   key: number;
 }
 
-const Demo: React.FC<{ initial: IDemoOptions; firstWorld: DemoWorld; release: FakeRelease }> = ({ initial, firstWorld, release }) => {
+const Demo: React.FC<{ initial: IDemoOptions; firstWorld: DemoWorld }> = ({ initial, firstWorld }) => {
   const [options, setOptions] = React.useState(initial);
   const [session, setSession] = React.useState<ISession>(() => ({ world: firstWorld, parts: firstWorld.signIn(initial.personId), key: 0 }));
   const [message, setMessage] = React.useState('');
   const { world } = session;
 
   const restart = async (next: IDemoOptions, nextWorld: DemoWorld, keepAddress: boolean): Promise<void> => {
-    await nextWorld.prepare();
     nextWorld.setNetwork(next.network);
     applyLanguage(next.language);
     // The address of another person's screen would show "This page does not exist".
@@ -48,7 +46,7 @@ const Demo: React.FC<{ initial: IDemoOptions; firstWorld: DemoWorld; release: Fa
       setOptions(next);
       return;
     }
-    void restart(next, 'site' in values || 'ai' in values ? new DemoWorld(next, release) : world, !('site' in values) && !('personId' in values));
+    void restart(next, 'site' in values ? new DemoWorld(next) : world, !('site' in values) && !('personId' in values));
   };
 
   // Links to the pretended SharePoint site open the sample file or the article instead.
@@ -58,10 +56,6 @@ const Demo: React.FC<{ initial: IDemoOptions; firstWorld: DemoWorld; release: Fa
       return;
     }
     const { origin } = new URL(link.href, window.location.href);
-    if (origin === 'https://portal.azure.com') {
-      event.preventDefault();
-      setMessage(texts.portalLink);
-    }
     if (origin !== siteOrigin) {
       return;
     }
@@ -88,7 +82,7 @@ const Demo: React.FC<{ initial: IDemoOptions; firstWorld: DemoWorld; release: Fa
           world.skipHours(hours);
           void restart(options, world, true);
         }}
-        onReset={() => void restart(options, new DemoWorld(options, release), false)} />}
+        onReset={() => void restart(options, new DemoWorld(options), false)} />}
       <HelpdeskApp key={session.key} parts={session.parts} theme={hostThemes[options.theme]} canFillWindow={!DEMO_HAS_BAR} />
     </div>
   );
@@ -97,24 +91,24 @@ const Demo: React.FC<{ initial: IDemoOptions; firstWorld: DemoWorld; release: Fa
 // The icon font comes from the demo folder, not from a Microsoft server.
 initializeIcons('./fonts/', { disableWarnings: true });
 
-async function open(): Promise<void> {
+function open(): void {
   const element = document.getElementById('demo');
   if (!element) {
     return;
   }
-  const release = await FakeRelease.create();
   // The live host opens as the site owner, who holds every role, as an owner does in SharePoint.
   const search = DEMO_HAS_BAR || /[?&]person=/.test(window.location.search) ? window.location.search : `?person=${OWNER_ID}&${window.location.search.slice(1)}`;
-  const options = readOptions(search, new DemoWorld({ site: 'ready', ai: 'none' }, release).people.map(person => person.id));
-  const world = new DemoWorld(options, release);
+  const options = readOptions(search, new DemoWorld({ site: 'ready' }).people.map(person => person.id));
+  const world = new DemoWorld(options);
   if (!DEMO_HAS_BAR) {
     world.addLowerRoles(options.personId);
   }
-  await world.prepare();
   world.setNetwork(options.network);
   applyLanguage(options.language);
-  createRoot(element).render(<Demo initial={options} firstWorld={world} release={release} />);
+  createRoot(element).render(<Demo initial={options} firstWorld={world} />);
 }
-open().catch(error => {
+try {
+  open();
+} catch (error) {
   document.body.textContent = String(error);
-});
+}

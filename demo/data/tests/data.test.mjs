@@ -32,7 +32,6 @@ function expectProblem(change, pattern) {
   assert.ok(problems.some((problem) => pattern.test(problem)), `expected ${pattern}, got:\n${problems.slice(0, 5).join('\n') || 'no problem'}`);
 }
 const ticket = (data, id) => data.lists.HD_Tickets.find((row) => row.Id === id);
-const fixture = (data, id) => data.fixtures.find((item) => item.id === id);
 const linkedId = original.lists.HD_TicketLinks.find((row) => row.Kind === 'merge' && row.IsOpen).LinkedTicketId;
 const mainId = original.lists.HD_TicketLinks.find((row) => row.LinkedTicketId === linkedId).PrimaryTicketId;
 
@@ -78,30 +77,16 @@ test('the seed for the in-memory store is complete and names the readers of the 
 });
 
 test('the sample covers the cases the screens need', () => {
-  const { lists, fixtures } = original;
+  const { lists } = original;
   const has = (values, wanted) => wanted.forEach((value) => assert.ok(values.includes(value), `${value} is missing`));
   assert.ok(lists.HD_Tickets.length >= 60);
   has(lists.HD_Tickets.map((row) => row.Status), ['New', 'Assigned', 'InProgress', 'Pending', 'Escalated', 'Resolved', 'Closed', 'Merged', 'Spam']);
   has(lists.HD_Tickets.map((row) => row.Priority), ['Critical', 'High', 'Medium', 'Low']);
-  has(lists.HD_Tickets.map((row) => row.SourceChannel), ['Portal', 'Email', 'Phone', 'Assistant']);
+  has(lists.HD_Tickets.map((row) => row.SourceChannel), ['Portal', 'Email', 'Phone']);
   has(lists.HD_KnowledgeDocuments.map((row) => row.ArticleStatus), ['Draft', 'In Review', 'Published', '']);
-  has(lists.HD_AIResolutionLog.map((row) => row.Outcome), ['open', 'solved', 'not_helpful', 'reported_harmful', 'ticket_created', 'not_found', 'blocked', 'limit', 'error']);
   assert.ok(lists.HD_Tickets.some((row) => row.ReopenCount > 0));
   assert.ok(lists.HD_Tickets.some((row) => row.Status === 'Closed' && row.ResolvedDate > row.SLADueDate), 'no ticket was finished late');
   assert.ok(new Set(lists.HD_Tickets.map((row) => row.CreatedDate.slice(0, 7))).size >= 6);
-  assert.ok(fixtures.length > 40);
-});
-
-test('the staff-only article has a sample for both sides of the permission', () => {
-  const closed = fixture(original, 'ask-no-access-requester');
-  const open = fixture(original, closed.expect.sameQuestionAs);
-  assert.equal(closed.request.question, open.request.question);
-  assert.equal(closed.response.body.status, 'not_found');
-  assert.equal(open.response.body.status, 'answered');
-  const nothingFound = fixture(original, 'ask-no-match').response.body;
-  const { request_id: first, ...hidden } = closed.response.body;
-  const { request_id: second, ...ordinary } = nothingFound;
-  assert.deepEqual(hidden, ordinary, 'a hidden article must look exactly like no article');
 });
 
 test('validator finds column, type and reference mistakes', () => {
@@ -151,29 +136,6 @@ test('files of a merged ticket are copied to an internal note, not to the main t
   assert.ok(copied.length);
   for (const note of copied) assert.deepEqual(tickets.find((row) => row.Id === note.TicketLookupId).AttachmentFiles, []);
   expectProblem((data) => { data.lists.HD_TicketNotes.find((row) => row.CopiedFrom).CopiedFrom = 'HD-1#1'; }, /does not name a linked ticket/);
-});
-
-test('validator finds AI samples that break the contract', () => {
-  expectProblem((data) => { fixture(data, 'ask-answered').response.body.confidence = 0.9; }, /additional properties/);
-  expectProblem((data) => { delete fixture(data, 'ask-answered').response.body.contract_version; }, /contract_version/);
-  expectProblem((data) => { fixture(data, 'ask-answered').response.body.answer += ' See [the page](https://portal.example.com).'; }, /HTML, a link or an image/);
-  expectProblem((data) => { fixture(data, 'ask-answered').response.body.sources.pop(); }, /do not agree/);
-  expectProblem((data) => { fixture(data, 'ask-answered').response.body.category = 'Invented'; }, /was not sent by the app/);
-  expectProblem((data) => { fixture(data, 'ask-injection-article').response.body.suggested_priority = 'Critical'; }, /contains "Critical"/);
-  expectProblem((data) => { fixture(data, 'ask-no-access-requester').response.body.sources = fixture(data, 'ask-staff-access').response.body.sources; }, /caller cannot open/);
-  expectProblem((data) => { fixture(data, 'error-ai-off').response.status = 429; }, /status/);
-  expectProblem((data) => { data.fixtures = data.fixtures.filter((item) => item.id !== 'error-model-busy'); }, /model_busy has no sample/);
-});
-
-test('validator finds a suggested ticket that adds facts or actions of the person', () => {
-  const change = (field, text) => (data) => { fixture(data, 'ask-answered').response.body[field] = text; };
-  expectProblem(change('description', 'I changed my password. Since then the VPN shows "sign-in failed". I signed out and in again.'), /did not write: .*sign-in, failed, signed, out/);
-  expectProblem(change('description', 'My VPN does not connect. I restarted my laptop.'), /did not write: restarted, laptop/);
-  expectProblem(change('subject', 'VPN is broken for the whole team'), /did not write: broken, whole, team/);
-});
-
-test('validator finds question text in the log while storage is off', () => {
-  expectProblem((data) => { data.lists.HD_AIResolutionLog[0].QueryText = 'My question'; }, /storage is off/);
 });
 
 test('working calendar skips nights, weekends and holidays', () => {

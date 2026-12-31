@@ -1,5 +1,4 @@
 import * as React from 'react';
-import type { IAiModule } from '../ai';
 import type { ISiteInfo } from '../data/contracts';
 import type { IBranding, ICurrentUser, Role } from '../domain';
 import type { IProvisioner } from '../provisioning/contracts';
@@ -10,7 +9,6 @@ import type { IHostContext } from './hostContext';
 export interface IAppParts {
   host: IHostContext;
   services: IServices;
-  ai: IAiModule;
   provisioner: IProvisioner;
 }
 
@@ -38,8 +36,4 @@ export function useApp(): IAppContext {
 
 export function useServices(): IServices {
   return useApp().services;
-}
-
-export function useAi(): IAiModule {
-  return useApp().ai;
 }

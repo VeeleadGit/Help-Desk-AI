@@ -25,12 +25,11 @@ Status: ready to paste after the blanks are filled. Source codes such as [POL] a
 
 **Consequence the sponsor should know.** Options A and B need the statement in `03-certification-notes.md`, section 1, that the app targets larger organisations. Such an app does **not** appear on the Marketplace home pages; it is found by search and by our own links [FAQ]. For a product that an administrator must install, I consider this acceptable.
 
-**Three names, do not mix them**
+**Two names, do not mix them**
 
 | Name | Can it change? |
 |---|---|
 | `{PRODUCT}`: listing and package title | Yes, with a new submission |
-| `{API_NAME}`: Entra app in the customer's tenant, named in the package's permission request | **No.** Existing customers have an app with the old name |
 | Publisher of the offer | **No.** Fixed when the offer is created [GUI] |
 
 ## 2. Summary
@@ -39,25 +38,21 @@ Limit 100 characters, 70 recommended, most important words first [LST][POL 100.1
 
 | Use | Text | Length |
 |---|---|---|
-| **Launch with AI** | IT tickets and knowledge in your SharePoint, with optional AI in your own Azure | 79 |
-| Launch without AI | IT support tickets and approved answers, in your own SharePoint | 63 |
+| Summary | IT support tickets and approved answers, in your own SharePoint | 63 |
 
 ## 3. Description
 
-Paste `listing-description.html`. It has about 490 words and 3,600 characters including tags; Microsoft's page names both 4,000 and 10,000 as the limit, so it fits either [LST].
+Paste `listing-description.html`. It stays below both limits that Microsoft's pages name, 4,000 and 10,000 characters [LST].
 
 | Must be in the description | Rule | Where it is |
 |---|---|---|
 | Audience, value, supported Microsoft products, prerequisites | 100.1.3 | First paragraphs, "You need" |
 | Component types in the package | 1170.1 | "In the package" |
-| Extra charges and other services, with links to get them | 100.4, 1100.1, [PRE] | "Cost and optional AI" |
+| Extra charges and other services | 100.4, 1100.1, [PRE] | None: the app needs no paid service besides Microsoft 365 ("Cost") |
 | Limits, before the customer installs | 100.1.3 | "Limits" |
-| Software that is installed outside SharePoint | 100.11 | "Cost and optional AI" |
 | No advertising, competitors, partner programs or other marketplaces | 100.1.3, 100.4, 100.7, 1170.4 | Not present; keep it so |
 
-- **Limits.** Seven of the eight limits in the architecture (section 2) are used word for word, in American spelling. "Installations of earlier versions are not converted" is left out, because the public listing has no earlier version. It stays in the documentation.
-- **If the launch is without AI,** remove: the "Optional" bullet; the paragraph "Cost and optional AI"; the sentence about Azure in "Your data"; the AI limits; the last line about AI answers. In the package, remove the request for `{API_NAME}`. In Partner Center, do not tick "additional purchases".
-- **Cost link.** It must lead to a page with a date, assumptions, region and currency. No figure exists today. Do not submit with this blank, and do not replace it with a guess.
+- **Limits.** "Installations of earlier versions are not converted" is left out, because the public listing has no earlier version. It stays in the documentation.
 
 ## 4. Categories, industry, keywords
 
@@ -70,7 +65,7 @@ Paste `listing-description.html`. It has about 490 words and 3,600 characters in
 Policy 100.2.1 allows two categories, the submission guide three [POL][GUI]. **Use two.** In the store the app always appears under SharePoint [AFT].
 
 **Keywords** (optional field; policy 100.2.2: relevant, no competitor names, no category or title words). In order of priority, because the number of fields was not visible without an account:
-1. ticketing 2. knowledge base 3. employee support 4. SLA 5. self-service 6. AI answers *(only with AI)*
+1. ticketing 2. knowledge base 3. employee support 4. SLA 5. self-service
 
 Remove any keyword that repeats a word of the final title.
 

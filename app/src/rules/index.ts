@@ -1,7 +1,6 @@
 /** Business rules of the helpdesk. See README.md. Value types that also exist in `src/domain` are exported from there. */
 export * from './access';
 export * from './actions';
-export * from './appHelp';
 export * from './articles';
 export * from './assignment';
 export * from './audit';

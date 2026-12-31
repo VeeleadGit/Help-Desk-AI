@@ -15,7 +15,7 @@ const SOURCE = join(APP, 'src');
 /** Same table as app/OWNERSHIP.md; the first match counts. */
 const OWNERS = [
   [/^features\/(requester|knowledgeReader)\//, 'jr'], [/^features\/(ticketDetail|agent)\//, 'fe1'], [/^features\/supervisor\//, 'fe2'],
-  [/^(ai|features\/(assistant|aiAdmin))\//, 'ai'], [/^(rules|data\/sharepoint|provisioning|libraries|features\/(configuration|setup))\//, 'spfx'], [/./, 'tl']
+  [/^(rules|data\/sharepoint|provisioning|libraries|features\/(configuration|setup))\//, 'spfx'], [/./, 'tl']
 ];
 export const ownerOf = (file) => OWNERS.find(([pattern]) => pattern.test(file))[1];
 
@@ -116,13 +116,13 @@ export function findUnusedTexts(files) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const all = listFiles(SOURCE).filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$|^testing\/|^types\/|\.d\.ts$|^ai\/contract\//.test(file)).map((file) => ({ file, code: readFileSync(join(SOURCE, file), 'utf8') }));
+  const all = listFiles(SOURCE).filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$|^testing\/|^types\/|\.d\.ts$/.test(file)).map((file) => ({ file, code: readFileSync(join(SOURCE, file), 'utf8') }));
   const only = process.argv.slice(2).find((value) => !value.startsWith('--'))?.replace(/^.*app\/src\//, '');
   const isAsked = ({ file }) => !only || file.startsWith(only);
   const problems = all.filter(({ file }) => !file.startsWith('loc/')).filter(isAsked).flatMap(({ file, code }) => checkSource(file, code));
   const unused = findUnusedTexts(all).filter(isAsked);
   const sentences = all.filter(({ file }) => !/^loc\/|\/fake\/|\/testing\/|testData/.test(file) && file.endsWith('.ts')).filter(isAsked).flatMap(({ file, code }) => findSentences(file, code));
-  const print = (list) => list.forEach(({ file, line, kind, detail }) => console.log(`[${ownerOf(file.startsWith('loc/') ? `${{ requester: 'features/requester', knowledgeReader: 'features/requester', agent: 'features/agent', ticketDetail: 'features/agent', supervisor: 'features/supervisor', ai: 'ai', assistant: 'ai', aiAdmin: 'ai', configuration: 'rules', setup: 'rules' }[file.slice(4, -3)] ?? 'shell'}/` : file)}] ${kind}  app/src/${file}:${line}  ${detail}`));
+  const print = (list) => list.forEach(({ file, line, kind, detail }) => console.log(`[${ownerOf(file.startsWith('loc/') ? `${{ requester: 'features/requester', knowledgeReader: 'features/requester', agent: 'features/agent', ticketDetail: 'features/agent', supervisor: 'features/supervisor', configuration: 'rules', setup: 'rules' }[file.slice(4, -3)] ?? 'shell'}/` : file)}] ${kind}  app/src/${file}:${line}  ${detail}`));
   print(problems);
   if (process.argv.includes('--unused')) print(unused);
   if (process.argv.includes('--sentences')) print(sentences);

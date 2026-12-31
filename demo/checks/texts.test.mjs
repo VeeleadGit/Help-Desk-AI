@@ -24,7 +24,7 @@ test('finds unused texts, but not those with a composed key', () => {
   assert.deepEqual(findUnusedTexts(files).map((item) => item.detail), ['old']);
 });
 test('names the owner of a file', () => {
-  assert.deepEqual(['features/agent/A.tsx', 'features/setup/A.tsx', 'ai/a.ts', 'components/A.tsx'].map(ownerOf), ['fe1', 'spfx', 'ai', 'tl']);
+  assert.deepEqual(['features/agent/A.tsx', 'features/setup/A.tsx', 'components/A.tsx'].map(ownerOf), ['fe1', 'spfx', 'tl']);
 });
 test('finds sentences that a service stores, but not messages for support', () => {
   const code = "const a = `Merged into ${b}. Reason: ${c}`; logProblem('Save the last role now.', e); new AppError('x', 'The row was not found.'); const d = 'Resolved';";

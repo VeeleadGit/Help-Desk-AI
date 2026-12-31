@@ -52,12 +52,6 @@ export class KnowledgeService implements IKnowledgeService {
     return { ...content, html: sanitizeHtml(content.html, { imageOrigin: location.origin }) };
   }
 
-  public async getPublishedHtml({ id, version }: IArticle): Promise<string> {
-    const { knowledge } = this._context.data;
-    // 2.1 is a draft on top of the approved version 2.0.
-    return /\.0$/.test(version) ? (await knowledge.getContent(id)).html : knowledge.getVersionHtml(id, `${version.split('.')[0]}.0`);
-  }
-
   public async find(idOrKey: string): Promise<IArticle> {
     if (/^\d+$/.test(idOrKey)) {
       return this._context.data.knowledge.get(Number(idOrKey));
@@ -67,10 +61,6 @@ export class KnowledgeService implements IKnowledgeService {
       throw new AppError('not_found', 'The article was not found.');
     }
     return article;
-  }
-
-  public findByUrl(url: string): Promise<IArticle | undefined> {
-    return this._context.data.knowledge.getByUrl(url);
   }
 
   public async search(text: string, top: number = SEARCH_TOP): Promise<IArticle[]> {

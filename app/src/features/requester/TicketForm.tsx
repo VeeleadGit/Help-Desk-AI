@@ -1,12 +1,12 @@
 import { ProgressIndicator } from '@fluentui/react';
 import * as React from 'react';
-import { type AppError, type IFileUpload, type ITicket, TICKET_FILE_LIMITS, TITLE_MAX_LENGTH } from '../../domain';
+import { type AppError, type IFileUpload, type ITicket, TITLE_MAX_LENGTH } from '../../domain';
 import {
   AsyncView, categoryIcon, DefaultButton, describeError, FilePicker, FormButtons, InlineMessage, PrimaryButton,
   RichTextEditor, TextInput, TileInput, useAction, useAsync, useConfirm, useMessages
 } from '../../components';
 import { format, plural, requesterStrings } from '../../loc';
-import { clearTicketDraft, onTicketDraftOffered, readTicketDraft, saveTicketDraft, takeOfferedFiles } from '../../services';
+import { clearTicketDraft, readTicketDraft, saveTicketDraft } from '../../services';
 import { useServices } from '../../shell/context';
 import { useUnsavedChanges } from '../../shell/router';
 import styles from './Requester.module.scss';
@@ -41,8 +41,8 @@ const Form: React.FC<IFormProps> = ({ onCreated, onSubject, options }) => {
   const messages = useMessages();
   const { isBusy, run } = useAction();
   const [form, setForm] = React.useState<ITicketForm>(() => fromDraft(readTicketDraft(), options));
-  const [isRestored, setIsRestored] = React.useState(() => form.origin === 'user' && !isBlank(form));
-  const [files, setFiles] = React.useState<IFileUpload[]>(takeOfferedFiles);
+  const [isRestored, setIsRestored] = React.useState(() => !isBlank(form));
+  const [files, setFiles] = React.useState<IFileUpload[]>([]);
   const [errors, setErrors] = React.useState<TicketFormErrors>({});
   const [failure, setFailure] = React.useState<AppError | undefined>();
   const [incomplete, setIncomplete] = React.useState<{ ticket: ITicket; files: IFileUpload[] } | undefined>();
@@ -82,26 +82,6 @@ const Form: React.FC<IFormProps> = ({ onCreated, onSubject, options }) => {
     setIsGuessed(false);
     change(next);
   };
-
-  // The assistant can offer another text while this form is open. Offering has already replaced the stored draft.
-  React.useEffect(() => onTicketDraftOffered(() => {
-    const mine = latest.current;
-    const next = fromDraft(readTicketDraft(), options);
-    const offered = takeOfferedFiles();
-    const useNext = (): void => {
-      setForm(next);
-      setFiles(current => [...current.filter(file => !offered.some(item => item.fileName === file.fileName)), ...offered].slice(0, TICKET_FILE_LIMITS.maxFiles));
-      setErrors({});
-      setIsRestored(false);
-    };
-    if (isBlank(mine)) {
-      useNext();
-    } else if (next.title !== mine.title || next.descriptionHtml !== mine.descriptionHtml) {
-      confirm({
-        title: requesterStrings.replaceTitle, text: requesterStrings.replaceText, confirmText: requesterStrings.replaceYes, cancelText: requesterStrings.replaceNo
-      }).then(isAccepted => (isAccepted ? useNext() : store(latest.current))).catch(() => undefined);
-    }
-  }), [options, confirm]);
 
   // After a refused attempt the focus goes to the first field that needs attention.
   const [refused, setRefused] = React.useState(0);
@@ -181,7 +161,6 @@ const Form: React.FC<IFormProps> = ({ onCreated, onSubject, options }) => {
       event.preventDefault();
       send();
     }}>
-      {form.origin === 'assistant' && <InlineMessage kind="info">{requesterStrings.fromAssistant}</InlineMessage>}
       {isRestored && <InlineMessage kind="info" onDismiss={() => setIsRestored(false)}>{requesterStrings.restored}</InlineMessage>}
       <TextInput label={requesterStrings.fieldTitle} isRequired hint={requesterStrings.fieldTitleHint} error={errors.title} maxLength={TITLE_MAX_LENGTH}
         value={form.title} disabled={isBusy} onChange={changeTitle} />

@@ -3,11 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import * as React from 'react';
 import { AppError, type INewTicket, type ITicket } from '../../domain';
-import { clearTicketDraft, offerTicketDraft, readTicketDraft, saveTicketDraft } from '../../services';
+import { clearTicketDraft, readTicketDraft, saveTicketDraft } from '../../services';
 import { createWorld, type ITestWorld } from '../../testing/harness';
 import { type IRenderOptions, renderScreen } from '../../testing/renderScreen';
 import { NETWORK, people, VPN } from '../../testing/seed';
-import { AssistantHost } from '../assistant';
 import HomeScreen, { greeting } from './HomeScreen';
 import MyTicketsScreen from './MyTicketsScreen';
 import NewTicketScreen from './NewTicketScreen';
@@ -80,10 +79,16 @@ describe('Home', () => {
     expect(greeting('Rita Requester', new Date(2026, 11, 1, hour))).toBe(text);
   });
 
-  it('opens the assistant with a common question and does not send it', async () => {
-    await renderScreen(<><HomeScreen /><AssistantHost hasButton={false} /></>, requester());
-    await userEvent.click(await screen.findByRole('button', { name: 'Slow laptop performance' }));
-    expect(await screen.findByRole('textbox')).toHaveValue('Slow laptop performance');
+  it('shows the figures once there is a ticket, and before that how it works', async () => {
+    const world = createWorld();
+    const first = await renderScreen(<HomeScreen />, requester({ world }));
+    expect(await screen.findByText('Create a ticket with the details of your issue.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Tickets by category' })).not.toBeInTheDocument();
+    first.unmount();
+    await raise(world, 'VPN');
+    await renderScreen(<HomeScreen />, requester({ world }));
+    expect(await screen.findByRole('heading', { name: 'Tickets by category' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tickets by month' })).toBeInTheDocument();
   });
 
   it('counts only own tickets that wait for a reply, and leads to them', async () => {
@@ -101,7 +106,7 @@ describe('My tickets', () => {
   it('finds, filters and clears, with the filters in the address', async () => {
     const world = createWorld();
     await raise(world, 'Printer', { priority: 'Low' });
-    const vpn = await raise(world, 'VPN', { channel: 'Assistant' });
+    const vpn = await raise(world, 'VPN', { channel: 'Phone' });
     await resolve(world, vpn.id);
     const { container } = await renderScreen(<MyTicketsScreen />, requester({ world, path: '/tickets' }));
     expect(await screen.findByRole('link', { name: 'Printer' })).toHaveAttribute('href', '#/requester/tickets/1');
@@ -121,7 +126,7 @@ describe('My tickets', () => {
     expect(window.location.hash).toBe('#/requester/tickets');
 
     await userEvent.click(screen.getByRole('button', { name: 'Filters' }));
-    await choose(/^Channel/, 'Assistant');
+    await choose(/^Channel/, 'Phone');
     await waitFor(() => expect(screen.queryByRole('link', { name: 'Printer' })).not.toBeInTheDocument());
   });
 
@@ -266,7 +271,7 @@ describe('New ticket', () => {
   });
 
   it('restores the text after a reload and clears it only after a question', async () => {
-    saveTicketDraft({ title: 'Half a text', descriptionHtml: '<p>x</p>', origin: 'user' });
+    saveTicketDraft({ title: 'Half a text', descriptionHtml: '<p>x</p>' });
     await renderScreen(<NewTicketScreen />, requester({ path: '/tickets/new' }));
     expect(await screen.findByText(/Your unsent draft was restored/)).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: /Subject/ })).toHaveValue('Half a text');
@@ -274,31 +279,6 @@ describe('New ticket', () => {
     await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Clear form' }));
     await waitFor(() => expect(screen.getByRole('textbox', { name: /Subject/ })).toHaveValue(''));
     expect(readTicketDraft()).toBeUndefined();
-  });
-
-  it('shows the text of the assistant for checking, and asks before it replaces own text', async () => {
-    saveTicketDraft({ title: 'From chat', descriptionHtml: '<p>chat</p>', categoryId: NETWORK, subCategoryId: VPN, priority: 'High', origin: 'assistant', aiAnswerText: 'Restart', aiSessionId: 's-1' });
-    const { world } = await renderScreen(<NewTicketScreen />, requester({ path: '/tickets/new' }));
-    expect(await screen.findByText(/completed from your conversation with the assistant/)).toBeInTheDocument();
-    expect(world.db.tables.tickets).toHaveLength(0);
-
-    act(() => offerTicketDraft({
-      title: 'Second text', descriptionHtml: '<p>chat 2</p>', categoryId: NETWORK, subCategoryId: VPN, origin: 'assistant'
-    }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Keep draft' }));
-    expect(screen.getByRole('textbox', { name: /Subject/ })).toHaveValue('From chat');
-    expect(readTicketDraft()?.title).toBe('From chat');
-    await userEvent.click(screen.getByRole('button', { name: 'Submit ticket' }));
-    await waitFor(() => expect(world.db.tables.tickets).toHaveLength(1));
-    expect(world.db.tables.tickets[0]).toMatchObject({ channel: 'Assistant', aiAnswerShown: true, aiAnswerText: 'Restart', priority: 'High' });
-  });
-
-  it('takes the text of the assistant into an empty form at once', async () => {
-    await renderScreen(<NewTicketScreen />, requester({ path: '/tickets/new' }));
-    await screen.findByRole('textbox', { name: /Subject/ });
-    act(() => offerTicketDraft({ title: 'From chat', descriptionHtml: '<p>chat</p>', origin: 'assistant' }));
-    expect(screen.getByRole('textbox', { name: /Subject/ })).toHaveValue('From chat');
-    expect(screen.queryByText('Replace the draft?')).not.toBeInTheDocument();
   });
 
   it('works without categories', async () => {

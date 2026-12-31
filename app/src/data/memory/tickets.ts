@@ -58,8 +58,6 @@ export class MemoryTicketStore implements ITicketStore {
         resolutionHtml: '',
         satisfactionComment: '',
         channel: 'Portal',
-        aiAnswerShown: false,
-        aiAnswerText: '',
         mergedCount: 0,
         hasAttachments: false
       };

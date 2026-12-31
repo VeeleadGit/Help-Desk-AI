@@ -266,7 +266,7 @@ export function simulateTickets() {
         CreatedDate: iso(at), AssignedDate: null, InProgressDate: null, ResolvedDate: null, ClosedDate: null,
         SLADueDate: iso(addWorkingDays(at, SLA_DAYS[story.priority], SLA_CONFIG)), PendingSince: null, FirstReplyDue: null, FirstReplyDate: null, IsEscalated: false, ReopenCount: 0,
         ResolutionNotes: '', SatisfactionScore: null, SatisfactionComment: '', SourceChannel: options.source ?? 'Portal',
-        AIResolutionShown: !!options.ai, AIResolutionText: options.ai ?? '', MergedIntoTicketID: null, MergedTicketCount: 0,
+        MergedIntoTicketID: null, MergedTicketCount: 0,
         TicketID0: number(id), ConvertToKB: 'Pending', PublicThread: '',
         RaisedForId: options.raisedBy ? story.requester : null, RaisedForEmail: options.raisedBy ? mailOf(story.requester) : '',
         SourceTicketNumber: options.confirms ? number(idByKey.get(options.confirms)) : '',

@@ -1,7 +1,7 @@
 /** Texts of the demo bar only. The app's own texts are in ../../app/src/loc. */
 export const texts = {
   region: 'Demo controls',
-  banner: 'Demo with fictional data. Nothing is saved or sent, and no AI model is used.',
+  banner: 'Demo with fictional data. Nothing is saved or sent.',
   person: 'Signed in as',
   requesters: 'Employees',
   agents: 'Agents',
@@ -15,8 +15,6 @@ export const texts = {
   languages: { en: 'English', test: 'Test language (finds text that cannot be translated)' },
   start: 'Site',
   starts: { ready: 'Helpdesk in use', empty: 'Before the first setup' },
-  ai: 'Azure AI',
-  aiStates: { connected: 'Connected (sample answers)', none: 'Not connected' },
   network: 'Connection',
   networks: { normal: 'Normal', slow: 'Slow (2 seconds per call)', failing: 'Broken (every call fails)' },
   clock: 'Demo time',
@@ -24,6 +22,5 @@ export const texts = {
   addDay: '+1 day',
   reset: 'Start again',
   resetHint: 'Changes that start the demo again are marked with *.',
-  sharePointLink: 'In the product this link opens a page in SharePoint. The demo has no such page.',
-  portalLink: 'In the product this link opens the Azure portal. The demo has no Azure resources.'
+  sharePointLink: 'In the product this link opens a page in SharePoint. The demo has no such page.'
 };

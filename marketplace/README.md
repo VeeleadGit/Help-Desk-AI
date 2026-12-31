@@ -1,6 +1,6 @@
 # Marketplace pack: index, blanks and open points
 
-Owner: Marketplace readiness lead (rdy). Date: 25 December 2026. Status: **prepared for submission, not submitted.** Nobody has signed in to Partner Center, and nothing here has been tested in a Microsoft 365 tenant or in Azure.
+Owner: Marketplace readiness lead (rdy). Date: 25 December 2026. Status: **prepared for submission, not submitted.** Nobody has signed in to Partner Center, and nothing here has been tested in a Microsoft 365 tenant.
 
 | File | Use |
 |---|---|
@@ -19,7 +19,6 @@ Nothing about the company was invented. Every blank is written `{LIKE_THIS}`. Fi
 | Blank | Meaning | Who supplies it |
 |---|---|---|
 | `{PRODUCT}`, `{BRAND}` | Final marketplace name; brand or company name inside it. The code uses the working name "Helpdesk Hub", which must not be submitted: see `01-listing.md`, section 1 | Sponsor |
-| `{API_NAME}` | Name of the customer's Entra app, such as "`{PRODUCT}` AI API". **Can never change after the first submission** | Sponsor, tl |
 | `{PUBLISHER}` | Publisher name that customers see in Partner Center | Sponsor |
 | `{PUBLISHER_LEGAL_NAME}`, `{PUBLISHER_ADDRESS}`, `{COUNTRY}` | Registered company details | Sponsor |
 | `{PARTNER_ID}` | Location Partner ID for the package field `mpnId` | Partner Center account owner |
@@ -27,7 +26,6 @@ Nothing about the company was invented. Every blank is written `{LIKE_THIS}`. Fi
 | `{RELEASE_HOST}` | Host of the signed release files | ops |
 | `{PRIVACY_CONTACT}`, `{SECURITY_CONTACT}`, `{SUPPORT_CONTACT}` | Monitored contact routes. Not one person's mailbox | Sponsor |
 | `{SUPPORT_HOURS}`, `{RESPONSE_TARGET}` | Only what the company can really keep | Sponsor |
-| `{COST_ESTIMATE_URL}` | Page with a dated Azure cost estimate. **No figure exists yet** | az |
 | `{EFFECTIVE_DATE}`, `{GOVERNING_LAW}`, `{LIABILITY_TEXT}`, `{TRANSFER_TEXT}`, `{LEGAL_BASIS}`, `{DPO_OR_NONE}`, `{HOST_LOG_DAYS}`, `{SUPPORT_RETENTION}`, `{HOST_PROVIDER}` | Legal and data protection details | Lawyer, sponsor |
 | `{VERSION}` | Four-part package version, the same in package and form | tl |
 | `{REVIEW_SITE}`, `{REVIEW_PLAIN_SITE}`, `{VIDEO_URL}` | Review environment and video | rdy, ops |
@@ -42,17 +40,14 @@ Passwords for reviewers are typed **only** into Partner Center. They never go in
 | 2 | The package schema requires all five developer values, **including `mpnId`**. The checklist page writes `termOfUseUrl`; the real name is `termsOfUseUrl` [SCH][CHK]. **Confirmed** | tl sets them |
 | 3 | A brand name in the title is allowed only if the offer targets larger organisations. If we declare that, the app is **not shown on the Marketplace home pages**, only in search [FAQ]. **Confirmed** | Sponsor should know; see `01-listing.md` |
 | 4 | A reserved name expires **three months** after reservation without a submission [RES]. **Confirmed** | Reserve late, not today |
-| 5 | Every account that installs in the Azure portal must pass multifactor authentication, and exclusions no longer apply [MFA]. **Confirmed.** A reviewer therefore cannot do the Azure step with a password alone (Inferred) | The Azure step is shown by PDF and video; its result is ready in the review tenant |
 | 6 | When an administrator clicks "Install" or "Check for updates", our release host receives a web request, including an IP address (Inferred, normal web behaviour). "Nothing is sent to the publisher" is too broad for a legal text | The privacy draft says this exactly. sec and arch informed |
-| 7 | Microsoft's pages now call Azure AI Search "**Foundry IQ (Azure AI Search)**" [IQ]. **Confirmed** | Listing uses both names |
 | 8 | If an **update** is scheduled for a future date, the existing app is unpublished until then [FAQ]. Written for Office add-ins; assume it applies | Never schedule an update |
 
 ## 3. What still blocks submission
 
 1. **Written rights** to sell a product rebuilt from the sample (sponsor).
 2. Publisher decision, Partner Center enrolment and verification (sponsor).
-3. Tests L1 to L9 and ST-1 to ST-10 in a real tenant and Azure subscription. None has run.
-4. Dated Azure cost estimate (az). The listing must not be submitted with a blank.
+3. Tests L1 to L9 and ST-1 to ST-10 in a real tenant. None has run.
 5. Final name, the five public pages online, legal review of the three drafts.
 6. Permanent review environment, and final screenshots taken from the real app.
 7. One question to Microsoft partner support: does an API that the customer creates later satisfy policy 1170.2? Text in `SUBMISSION-STEPS.md`, step 2.

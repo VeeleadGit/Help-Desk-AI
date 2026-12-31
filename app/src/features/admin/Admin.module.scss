@@ -300,25 +300,6 @@
   border-radius: 12px;
   background: var(--hd-marker-bg);
 }
-.quota {
-  display: grid;
-  gap: 5px;
-  min-width: 120px;
-  color: var(--hd-text-subtle);
-  font-size: 12px;
-  > span {
-    height: 5px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: var(--hd-bg-hover);
-  }
-  i {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--hd-accent);
-  }
-}
 /* ==== Error log: the picture first ==== */
 .errors {
   display: grid;
@@ -404,53 +385,3 @@ button.shot {
 }
 
 /* ==== Knowledge sources: what is added on the left, what is there on the right ==== */
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  &.split > section {
-    margin-bottom: 0;
-  }
-  // The cards share the whole line, however few there are.
-  > :last-child > ul {
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  }
-}
-@container (min-width: 900px) {
-  .split {
-    grid-template-columns: 360px minmax(0, 1fr);
-  }
-  .split .add {
-    display: block;
-    > * {
-      margin: 0 0 10px;
-    }
-    > :last-child {
-      width: 100%;
-      margin: 4px 0 0;
-    }
-  }
-}
-.howTitle {
-  margin: 18px 0 8px;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 600;
-}
-.how {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  li {
-    display: flex;
-    gap: 12px;
-  }
-  strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-  }
-}

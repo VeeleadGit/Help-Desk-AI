@@ -1,6 +1,5 @@
 import { adminRoutes } from '../features/admin/routes';
 import { agentRoutes } from '../features/agent/routes';
-import { aiAdminRoutes } from '../features/aiAdmin/routes';
 import { configurationRoutes } from '../features/configuration/routes';
 import { knowledgeReaderRoutes } from '../features/knowledgeReader/routes';
 import { notificationRoutes } from '../features/notifications/routes';
@@ -20,7 +19,6 @@ export const allRoutes: readonly IRoute[] = [
   ...knowledgeReaderRoutes,
   ...notificationRoutes,
   ...configurationRoutes,
-  ...aiAdminRoutes,
   ...setupRoutes,
   ...adminRoutes,
   { path: '/search', roles: ROLES, title: () => shellStrings.searchLabel, load: () => import(/* webpackChunkName: 'hd-search' */ './SearchScreen') },

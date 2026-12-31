@@ -14,7 +14,7 @@ import { MergeTab } from './MergeTab';
 import { NotificationsTab } from './NotificationsTab';
 import { TimeTab } from './TimeTab';
 
-/** Settings that a page here can repair. The others belong to "AI and Azure" and to Setup, which name them too. */
+/** Settings that a page here can repair. The others belong to Setup, which names them too. */
 const OWN_SETTINGS: readonly SettingKey[] = [
   'sla_config', 'sla_targets', 'reopening', 'escalation', 'pending_user', 'notification_rules', 'auto_assignment', 'merge_settings', 'branding'
 ];

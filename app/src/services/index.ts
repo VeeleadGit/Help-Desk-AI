@@ -1,9 +1,8 @@
 import type { IDataContext } from '../data/contracts';
-import { AiLogService, AuditService, ConfigurationService, UserService } from './basicServices';
+import { AuditService, ConfigurationService, UserService } from './basicServices';
 import type { IServices } from './contracts';
 import { ErrorLogService } from './ErrorLogService';
 import { KnowledgeService } from './KnowledgeService';
-import { KnowledgeSourceService } from './KnowledgeSourceService';
 import { Mailer, type SendMail } from './Mailer';
 import { NotificationService } from './NotificationService';
 import { ReportService } from './ReportService';
@@ -31,7 +30,6 @@ export function createServices(data: IDataContext, options: IServiceOptions = {}
   const knowledge = new KnowledgeService(context, audit, notifications, { configuration });
   const tickets = new TicketService(context, audit, notifications, { getKnowledge: () => knowledge });
   return {
-    sources: new KnowledgeSourceService(context, audit),
     errors: new ErrorLogService(context, options.appVersion ?? ''),
     tickets,
     knowledge,
@@ -39,7 +37,6 @@ export function createServices(data: IDataContext, options: IServiceOptions = {}
     configuration,
     audit,
     users: new UserService(context),
-    reports: new ReportService(context, tickets),
-    aiLog: new AiLogService(context, notifications)
+    reports: new ReportService(context, tickets)
   };
 }

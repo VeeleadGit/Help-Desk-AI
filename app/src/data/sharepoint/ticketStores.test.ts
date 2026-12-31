@@ -27,8 +27,8 @@ describe('Tickets on SharePoint', () => {
     const alex = await agent.site.getCurrentUser();
     const fields = ticket({
       categoryId: category.id, assignedAgent: alex, dueAt: '2026-12-24T10:00:00Z', pendingSince: '2026-12-23T10:00:00Z', assignedAt: '2026-12-23T09:30:00Z',
-      isEscalated: true, reopenCount: 2, resolutionHtml: '<p>Done</p>', satisfactionScore: 4, satisfactionComment: 'Good', aiAnswerShown: true,
-      aiAnswerText: 'Try this', knowledgeDraft: 'Pending', sourceTicketNumber: 'HD-9', mergedCount: 1
+      isEscalated: true, reopenCount: 2, resolutionHtml: '<p>Done</p>', satisfactionScore: 4, satisfactionComment: 'Good',
+      knowledgeDraft: 'Pending', sourceTicketNumber: 'HD-9', mergedCount: 1
     });
     const created = await agent.data.tickets.create(fields);
     expect(created).toMatchObject({ ...fields, number: `HD-${created.id}`, isNumberStored: false, categoryName: category.name, createdBy: alex, hasAttachments: false });

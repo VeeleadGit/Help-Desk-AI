@@ -28,17 +28,14 @@ Setup gives every list its own permissions. No role may delete a list, change a 
 | `HD_TicketLinks` | Merged tickets and tickets raised for somebody | **None** | Staff | Staff |
 | `HD_Notification` | Notices for staff | View, add **own** | Staff | Staff |
 | `HD_AuditLog` | History | View, add **own** | View all, add | View all, add |
-| `HD_AIResolutionLog` | Assistant sessions | View, add, edit **own** | View, add, edit **own** | Staff |
 | `HD_UserState` | Pins, bell, last view | View, add, edit **own** | Same | Same |
 | `HD_KnowledgeDocuments` | Articles | Read approved versions | Read | Read |
 | `HD_KnowledgeArchive` | Withdrawn articles | **None** | Read | Read |
 | `HD_Categories`, `HD_SubCategories`, `HD_Agents`, `HD_SystemConfig` | Settings | Read | Read | Settings |
-| `HD_AIConnection` | Address of the AI backend, never a key | Read | Read | Read |
-| `HD_AppSettings` | Function app URL, endpoints, release address | None | None | None |
 | `HD_EmailLog` | One row for each e-mail to a requester. Flags: `EmailSent` (yes/no), `EmailSentDate`, `EmailAttempts`, `EmailError`; also `TicketRef`, `EmailEvent`, `RecipientEmail` | Own, add and edit | Own, add and edit | Own, add and edit |
 | `HD_ErrorLog` | Errors of the app with a screenshot (attachment); columns `ErrorCode`, `ErrorMessage`, `AppPage`, `Reference`, `AppVersion`, `Browser` | Own, add and edit | Own, add and edit | Own, add and edit |
 
-*Staff* = view, add and edit all items, but delete none. *Settings* = the same with the right to delete. Only site owners change knowledge, because the assistant answers from it. *Own* = items created by the signed-in person. Site owners have full control. The app finds a person's role from these permissions: add on `HD_Tickets` = requester, view on `HD_TicketNotes` = agent, edit on `HD_SystemConfig` = supervisor. Each group also receives SharePoint's level *Read* on the site itself.
+*Staff* = view, add and edit all items, but delete none. *Settings* = the same with the right to delete. Only site owners change knowledge. *Own* = items created by the signed-in person. Site owners have full control. The app finds a person's role from these permissions: add on `HD_Tickets` = requester, view on `HD_TicketNotes` = agent, edit on `HD_SystemConfig` = supervisor. Each group also receives SharePoint's level *Read* on the site itself.
 
 **Permission levels that Setup creates.** None contains the right to manage lists.
 
@@ -56,8 +53,8 @@ The levels *Helpdesk Knowledge Author* and *Helpdesk Knowledge Approver* of vers
 
 | Setting | Lists |
 |---|---|
-| People read and change only their own items (staff levels override it) | `HD_Tickets`, `HD_TicketComments`, `HD_Notification`, `HD_AuditLog`, `HD_AIResolutionLog`, `HD_UserState` |
-| Version history | All, except `HD_AIResolutionLog` and `HD_UserState`: old versions would keep questions that the app has deleted on purpose |
+| People read and change only their own items (staff levels override it) | `HD_Tickets`, `HD_TicketComments`, `HD_Notification`, `HD_AuditLog`, `HD_UserState` |
+| Version history | All, except `HD_UserState` |
 | Drafts and approval; drafts visible to their author and to approvers | `HD_KnowledgeDocuments` only |
 | Appears in SharePoint and Microsoft 365 search | `HD_KnowledgeDocuments` only |
 | Mark `[hd-setup]` in the description | All. It tells Setup that the list is its own. Do not remove it |
@@ -94,11 +91,10 @@ Standard values: `Priority` Medium, `Status` New, `TicketType` Incident, `Source
 | `AssignedDate`, `InProgressDate` | Date and time |  | Confirmed | Inferred |
 | `ResolvedDate`, `ClosedDate`, `SLADueDate` | Date and time | indexed | Confirmed | Inferred |
 | `FirstReplyDue`, `FirstReplyDate`, `PendingSince` | Date and time |  | New | New |
-| `IsEscalated`, `AIResolutionShown` | Yes/No |  | Confirmed | Inferred |
+| `IsEscalated` | Yes/No |  | Confirmed | Inferred |
 | `ReopenCount`, `MergedTicketCount` | Number |  | Confirmed | Inferred |
 | `SatisfactionComment` | Multiple lines, plain |  | Confirmed | Confirmed |
-| `SourceChannel` | Choice: Portal, Email, Phone, Assistant |  | Confirmed | Inferred |
-| `AIResolutionText` | Multiple lines, plain |  | Confirmed | Inferred |
+| `SourceChannel` | Choice: Portal, Email, Phone |  | Confirmed | Inferred |
 | `MergedIntoTicketID` | Number | indexed | Confirmed | Inferred |
 | `TicketID0` | Single line of text |  | Confirmed | Inferred |
 | `ConvertToKB` | Choice: Pending, Yes, No |  | Confirmed | Inferred |
@@ -232,40 +228,12 @@ Standard values: `Priority` Medium, `Status` New, `TicketType` Incident, `Source
 | `RejectionReason` | Multiple lines, plain |  | Confirmed | Inferred |
 | `ArticleKey` | Single line of text | indexed | New | New |
 
-**`HD_AIResolutionLog`** (wp:142030-142088, 142150-142190)
-
-| Columns | Type | Settings | Name is | Type is |
-|---|---|---|---|---|
-| `Title` | Single line of text | required | Confirmed | Confirmed |
-| `QueryText`, `AISummary` | Multiple lines, plain |  | Confirmed | Inferred |
-| `Requester` | Person |  | Confirmed | Confirmed |
-| `QueryDate` | Date and time | indexed | Confirmed | Confirmed |
-| `WasHelpful` | Yes/No |  | Confirmed | Confirmed |
-| `SessionId` | Single line of text | indexed | New | New |
-| `Outcome` | Choice: open, solved, not_helpful, reported_harmful, ticket_created, not_found, blocked, limit, error |  | New | New |
-| `Reason`, `RequestId`, `TicketNumber` | Single line of text |  | New | New |
-| `EndedAt` | Date and time |  | New | New |
-
 **`HD_SystemConfig`** (wp:128325-128350, 129889-129925)
 
 | Columns | Type | Settings | Name is | Type is |
 |---|---|---|---|---|
 | `Title` | Single line of text | required, indexed | Confirmed | Confirmed |
 | `ConfigValue` | Multiple lines, plain | required | Confirmed | Confirmed |
-
-**`HD_AIConnection`** (new list)
-
-| Columns | Type | Settings | Name is | Type is |
-|---|---|---|---|---|
-| `Title` | Single line of text | required | New | New |
-| `ConfigValue` | Multiple lines, plain | required | New | New |
-
-**`HD_AppSettings`** (new list)
-
-| Columns | Type | Settings | Name is | Type is |
-|---|---|---|---|---|
-| `Title` | Single line of text | required, indexed | New | New |
-| `SettingValue`, `SettingDescription` | Multiple lines, plain |  | New | New |
 
 **`HD_EmailLog`** (new list)
 
@@ -295,11 +263,11 @@ Standard values: `Priority` Medium, `Status` New, `TicketType` Incident, `Source
 | Column | Values | Evidence |
 |---|---|---|
 | `HD_AuditLog.Action` | Created, Assigned, Unassigned, StatusChanged, Escalated, Resolved, Reopened, Merged, LinkedNotify, UrgentComment, AttachmentUploaded, FieldChanged, Draft Created, Submitted for Approval, Approved / Published, Rejected / Returned, Edited, Version Restored, Article Deleted, Config Added, Config Updated, Config Deleted, Config Enabled, Config Disabled | From the data model |
-| | Withdrawn, AI Connected, AI Disconnected, AI State Changed | New |
+| | Withdrawn | New |
 | `HD_Notification.NotificationType` | New, UnAssigned, Assigned, Reply, Attachment, Internal Note, In Progress, Pending Info, Resolved, Closed, Merged, Reopened, Escalated, SLA Warning, SLA Breached, Draft Created, Submitted for Approval, Resubmitted, Approved / Published, Rejected / Returned | From the data model. That the column is a choice is Confirmed (wp:138285-138300) |
-| | Withdrawn, AI answer reported | New |
+| | Withdrawn | New |
 | `HD_SystemConfig.Title` | `sla_config`, `auto_assignment`, `merge_settings`, `pending_user`, `aibot_settings` | Confirmed (wp:143299-144204) |
-| | `sla_days`, `escalation`, `notification_rules`, `ai_pause`, `ai_text_cleanup`, `index_cleanup`, `branding`, `assistant_texts`, `schemaVersion` | New |
+| | `sla_days`, `escalation`, `notification_rules`, `index_cleanup`, `branding`, `schemaVersion` | New |
 | `HD_UserState.Title` | `pins`, `bell`, `view`, `aiNotice` | New |
 
 ## 5. Columns with special rules
@@ -309,7 +277,7 @@ Standard values: `Priority` Medium, `Status` New, `TicketType` Incident, `Source
 - **`MergedIntoTicketID`** is a display copy. Only a row in `HD_TicketLinks` makes a link valid. A linked ticket copies the status of the main ticket and has no due date.
 - **`PublicThread`** holds a JSON list `{ id, at, by, kind, html }` with replies and news from staff. It never holds internal notes or the names of other requesters.
 - **`ConfigValue` and `StateValue`** hold JSON in a *plain* text column. In a rich text column SharePoint wraps the text in HTML; the sample had to repair this (wp:128328-128350).
-- **`ArticleStatus`** is empty for files attached to an article. Such files are not articles: never list them, search them or send them to the AI.
+- **`ArticleStatus`** is empty for files attached to an article. Such files are not articles: never list them, search them.
 - **`QueryText` and `AISummary`** stay empty while "store questions" is off, which is the default.
 
 ## 6. Names the sample does not settle
@@ -333,9 +301,6 @@ This matters only for a customer who wants to keep data from an existing install
 |---|---|
 | `site.json`, `users.json`, `groups.json` | One site, 22 people (one with no role, one in a group only through a nested Entra group) |
 | `lists/<list>.json` | One file per list. People and lookups are stored by ID (`AssignedAgentId`), as SharePoint returns them |
-| `ai/fixtures.json` | 54 requests and responses that follow the API contract: answers, "not found", every error code, prompt injection, no access |
-| `ai/test-articles.json` | Two hostile articles for AI tests, kept out of the demo library |
-| `ai/conversations.json` | Eight complete assistant sessions |
 | `files/` | Ticket files and Word articles |
 
 - **Clock.** The data is written for 23 December 2026, 14:30 UTC. `shift.mjs` moves it to today by whole weeks, so weekdays, holidays and due states stay right.
@@ -344,7 +309,6 @@ This matters only for a customer who wants to keep data from an existing install
 
 | Not in the sample | Reason |
 |---|---|
-| Rows in `HD_AIConnection` | The demo starts without a connection; the AI area defines the content |
 | More than 5,000 tickets | Paging needs its own generated data in the store tests |
 | Daylight saving time | The sample site runs on UTC; the calendar tests in `app/src/rules` cover time zones |
 | PDF and picture files | Only small text, CSV, log and Word files exist |
@@ -354,4 +318,4 @@ This matters only for a customer who wants to keep data from an existing install
 - **Verified by reading:** the permission table, levels, list settings and standard values above agree with `permissions.ts`, `schema.ts` and `SharePointProvisioner.ts`.
 - **Verified by running:** the validator finds no problem in the sample; all 18 tests pass (run again on 26 December 2026); many of them break the data on purpose to prove that the validator notices. Due dates, due states and agent rotation of all 66 tickets were compared once with the product's own rules in `app/src/rules`: no difference. The app's in-memory store loaded the data: a requester saw only own tickets and was refused internal notes and ticket links.
 - The in-memory store of the app now holds older article versions and the readers of single articles; a test covers the staff-only article.
-- **Not verified:** all of this against a real SharePoint site, a real installation of the sample, or a running AI backend. The AI samples are written by hand, not recorded.
+- **Not verified:** all of this against a real SharePoint site, a real installation of the sample.

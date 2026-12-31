@@ -1,5 +1,7 @@
 # Data model: lists, columns, settings and rules
 
+> **Version 3.0.0 has no AI and no Azure part** (decision D42, 31 December 2026). Everything below about AI, Azure, the assistant and their lists describes versions up to 2.3.0. The rest still applies.
+
 Owner: Solution architect (arch). Date: 25 December 2026, revised after the second check (R1 to R4, tl-r1 to tl-r7; see `04-review-log.md`). Status: reference for `app/src/provisioning`, `app/src/data` and `app/src/rules`. Read with `01-solution-architecture.md`, sections 10 and 11.
 
 **Source.** Names marked with nothing were read in the sample's queries and writes (Confirmed, `wp.js` 128340 to 145225). **Types, choices without a mark and indexes are my reading of how the code uses them (Inferred)**; the sample contains no schema. **N** = new in this product. All reads must work above 5,000 items: filter first on an indexed column, page by `Id`.

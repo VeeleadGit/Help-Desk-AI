@@ -1,6 +1,6 @@
 {
   "name": "helpdesk-app",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "private": true,
   "engines": {
     "node": ">=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
@@ -16,7 +16,6 @@
     "release": "bash scripts/release.sh",
     "notices": "node scripts/third-party-notices.mjs",
     "release-check": "node scripts/release-check.js",
-    "generate:api": "openapi-typescript ../design/02-api-contract.yaml -o src/ai/contract/api.ts",
     "sync-product": "node scripts/sync-product.js",
     "clean": "heft clean",
     "start": "heft start --clean"
@@ -59,7 +58,6 @@
     "jest": "30.3.0",
     "jest-axe": "10.0.0",
     "jest-environment-jsdom": "30.3.0",
-    "openapi-typescript": "7.13.0",
     "ts-jest": "29.4.15",
     "typescript": "~5.8.0"
   },
@@ -75,5 +73,5 @@
   "resolutions": {
     "@types/react": "18.2.79"
   },
-  "description": "Helpdesk for SharePoint, with optional AI answers in the customer's own Azure subscription"
+  "description": "Helpdesk for SharePoint"
 }

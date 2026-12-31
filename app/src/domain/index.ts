@@ -7,5 +7,4 @@ export * from './knowledge';
 export * from './reference';
 export * from './notification';
 export * from './settings';
-export * from './ai';
 export * from './user';

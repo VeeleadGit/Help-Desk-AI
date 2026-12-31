@@ -98,7 +98,7 @@ describe('text and export', () => {
 
   it('writes audit rows with the number of the ticket', () => {
     const t = ticket();
-    expect(createdAudit(t, 'New', 'Assistant')).toMatchObject({ action: 'Created', ticketId: 5, newValue: 'New', details: 'Source: Assistant.' });
+    expect(createdAudit(t, 'New', 'Phone')).toMatchObject({ action: 'Created', ticketId: 5, newValue: 'New', details: 'Source: Phone.' });
     expect(linkedNotifyAudit(t, 2).details).toContain('HD-2');
     expect(urgentCommentAudit(t)).toMatchObject({ action: 'UrgentComment', ticketId: 5 });
     expect(attachmentAudit(t, 'x'.repeat(300) + '.log').newValue).toHaveLength(255);

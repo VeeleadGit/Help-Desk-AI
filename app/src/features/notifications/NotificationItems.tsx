@@ -14,7 +14,7 @@ export const LOOKS: Partial<Record<NotificationEvent, [string, TileTone]>> = {
   'In Progress': ['Sync', 'info'], 'Pending Info': ['Clock', 'warning'], Resolved: ['Accept', 'success'], Closed: ['Completed', 'success'], Merged: ['Merge', 'marker'],
   'Draft Created': ['Document', 'marker'], 'Submitted for Approval': ['Send', 'info'], Resubmitted: ['Sync', 'info'], 'Approved / Published': ['Accept', 'success'],
   'Rejected / Returned': ['EditNote', 'warning'], Withdrawn: ['Cancel', 'warning'],
-  Reopened: ['Refresh', 'warning'], Escalated: ['Warning', 'danger'], 'SLA Warning': ['Clock', 'warning'], 'SLA Breached': ['Clock', 'danger'], 'AI answer reported': ['Robot', 'danger']
+  Reopened: ['Refresh', 'warning'], Escalated: ['Warning', 'danger'], 'SLA Warning': ['Clock', 'warning'], 'SLA Breached': ['Clock', 'danger']
 };
 
 /** Everybody can add a row to the list in SharePoint. This one did not come from a step of the app (security test, D3). */

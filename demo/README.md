@@ -1,6 +1,6 @@
 # Demo
 
-The real app shell and screens on fictional in-memory data. No Microsoft 365 tenant, no Azure and no server are needed. The demo is
+The real app shell and screens on fictional in-memory data. No Microsoft 365 tenant and no server are needed. The demo is
 never part of the SharePoint package.
 
 ## Build and open
@@ -38,7 +38,6 @@ The yellow bar at the top belongs to the demo, everything below it is the produc
 | Text | English, or a **test language** that marks every translatable text with ⟦ ⟧ and makes it a third longer |
 | Connection | Normal, slow (loading states), broken (error states) |
 | Site | In use, or before the first setup. Only the site owner, Nadia Kowalczyk, can start the setup |
-| Azure AI | Connected or not. "Copy sample codes" gives the two codes that the script and the Azure deployment would print |
 | E-mail approved | Whether the app may send mail. Nothing is really sent |
 | Demo time | The clock starts on the day of the sample. "+1 hour" and "+1 day" let due dates pass |
 
@@ -49,11 +48,6 @@ All choices except the clock are in the address, for example `?person=31&theme=d
 
 - **SharePoint**: lists are in memory with the same rules for own items, staff-only lists and article permissions. The SharePoint stores of
   the product are not used here, so the demo proves nothing about them.
-- **AI**: there is no model. The backend is the fake one of the AI tests (`../app/src/ai/fake`), which follows the API contract. Questions of
-  `data/ai/fixtures.json` get the prepared answer; others get the beginning of the best matching article that the person may read. This says
-  nothing about the quality of real answers. For AI administration sign in as Nadia Kowalczyk.
-- **Azure**: links to the Azure portal are stopped, because no files are published. The release list is signed with a key made for this page view,
-  so the app's own check really runs, but the files behind it are placeholders. The real ones are in `../azure`.
 - **Links to SharePoint** open the sample file or article, or say that the page does not exist.
 
 The page cannot reach other servers: its content policy forbids it, and fonts and icons are in the folder. The icon font has its own Microsoft
@@ -64,10 +58,10 @@ terms (<https://aka.ms/fluentui-assets-license>); read them before you publish t
 | Command | What it does |
 |---|---|
 | `npm run typecheck` | Types of the demo together with the app |
-| `npm test` | Sample data (also that a suggested ticket says only what the person wrote), its agreement with the lists that the product creates, and the text checks themselves. Installs missing packages first |
+| `npm test` | Sample data, its agreement with the lists that the product creates, and the text checks themselves. |
 | `node checks/texts.mjs [folder] [--unused] [--sentences]` | Reads the app's source: hard-coded text, controls without a name, date formats outside the shared functions. Counts unused texts and sentences that services store in English |
-| `node checks/screens.mjs [--role agent] [--path /tickets] [--quick]` | Opens every reachable screen, tab and dialog in Chromium as `requester`, `agent` and `supervisor`, and four states: `without-ai`, `before-setup`, `broken-network`, `no-access`: untranslated text (audit entries are stored in English by decision and do not count), axe-core rules for WCAG 2.2 A and AA (light, dark and high contrast; tabs and dialogs in light only), sideways scrolling at 320 pixels, console errors |
-| `node checks/journey.mjs` | Ten steps: from a new ticket to its answer, then the whole Azure setup, a question to the assistant and the ticket it suggests, then the first setup of an empty site |
+| `node checks/screens.mjs [--role agent] [--path /tickets] [--quick]` | Opens every reachable screen, tab and dialog in Chromium as `requester`, `agent` and `supervisor`, and three states: `before-setup`, `broken-network`, `no-access`: untranslated text (audit entries are stored in English by decision and do not count), axe-core rules for WCAG 2.2 A and AA (light, dark and high contrast; tabs and dialogs in light only), sideways scrolling at 320 pixels, console errors |
+| `node checks/journey.mjs` | From a new ticket to its answer, then the first setup of an empty site |
 
 The last two need a build first, and Playwright with Chromium as a global package. `screens.mjs` takes several minutes; `--quick` skips tabs and
 dialogs. An automatic check finds only a part of all accessibility problems: a test with keyboard and screen reader is still needed.

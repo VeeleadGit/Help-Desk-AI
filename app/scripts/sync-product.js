@@ -49,11 +49,6 @@ solution.metadata.longDescription = { default: product.longDescription };
 solution.features[0].title = product.name;
 solution.features[0].description = product.shortDescription;
 solution.features[0].version = solution.version;
-// The publisher's registration. When an administrator approves the request, Entra ID adds this application to the organization.
-solution.webApiPermissionRequests[0] = {
-  resource: product.apiName, scope: product.apiScope,
-  ...(product.apiAppId && { appId: product.apiAppId, replyUrl: product.publisher.websiteUrl })
-};
 write(packageFile, `${JSON.stringify(config, null, 2)}\n`);
 
 const manifestFile = 'src/webparts/helpdesk/HelpdeskWebPart.manifest.json';
@@ -68,16 +63,6 @@ entry.fullPageAppIconImageUrl = picture('full-page-193x158.png');
 delete entry.officeFabricIconFontName;
 entry.properties.fillWindow = product.fillsWindow;
 write(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
-
-// Regions for the setup window. The reviewed list belongs to the Azure template.
-const regionSource = path.join(root, '../azure/infra/regions.json');
-if (fs.existsSync(regionSource)) {
-  const regions = JSON.parse(fs.readFileSync(regionSource, 'utf8'));
-  const model = regions.chatModels['gpt-6-luna'];
-  const usable = list => list.filter(name => regions.functionRegions.includes(name)).map(name => ({ name, label: regions.names[name] }));
-  const areas = { ...Object.fromEntries(Object.entries(model.dataZone).map(([zone, list]) => [zone, usable(list)])), global: usable(model.global) };
-  write('src/ai/admin/regions.json', `${JSON.stringify(areas, null, 2)}\n`);
-}
 
 if (checkOnly && changed) {
   console.error('Run "npm run sync-product".');

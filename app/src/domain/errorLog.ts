@@ -7,7 +7,7 @@ export interface INewErrorEntry {
   message: string;
   /** Address of the screen inside the app, without search words. */
   page: string;
-  /** Correlation ID of SharePoint or Azure, for support. */
+  /** Correlation ID of SharePoint, for support. */
   reference?: string;
   appVersion: string;
   browser: string;

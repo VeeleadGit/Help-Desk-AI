@@ -22,8 +22,8 @@ export const TICKET_PRIORITIES: readonly TicketPriority[] = ['Critical', 'High',
 export type TicketType = 'Incident' | 'Request' | 'Problem' | 'Change';
 export const TICKET_TYPES: readonly TicketType[] = ['Incident', 'Request', 'Problem', 'Change'];
 
-export type SourceChannel = 'Portal' | 'Email' | 'Phone' | 'Assistant';
-export const SOURCE_CHANNELS: readonly SourceChannel[] = ['Portal', 'Email', 'Phone', 'Assistant'];
+export type SourceChannel = 'Portal' | 'Email' | 'Phone';
+export const SOURCE_CHANNELS: readonly SourceChannel[] = ['Portal', 'Email', 'Phone'];
 
 export type KnowledgeDraftState = 'Pending' | 'Yes' | 'No';
 
@@ -70,8 +70,6 @@ export interface ITicket {
   satisfactionScore?: number;
   satisfactionComment: string;
   channel: SourceChannel;
-  aiAnswerShown: boolean;
-  aiAnswerText: string;
   /** Number of the main ticket. Display copy and queue filter only: the truth is in ITicketLink. */
   mergedIntoId?: number;
   mergedCount: number;
@@ -192,10 +190,6 @@ export interface INewTicket {
   subCategoryId?: number;
   channel: SourceChannel;
   files?: IFileUpload[];
-  aiAnswerShown?: boolean;
-  aiAnswerText?: string;
-  /** Session of the assistant that led to this ticket. */
-  aiSessionId?: string;
   /** Staff only: the person this ticket is about. */
   raisedFor?: { email: string; name: string };
   /** Requester only: confirms a ticket that an agent raised. */

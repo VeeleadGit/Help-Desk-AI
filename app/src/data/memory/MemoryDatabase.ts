@@ -53,13 +53,8 @@ export class MemoryDatabase {
       settings: copy.settings ?? {},
       notifications: copy.notifications ?? [],
       audit: copy.audit ?? [],
-      aiSessions: copy.aiSessions ?? [],
-      aiConnection: copy.aiConnection ?? {},
-      appSettings: copy.appSettings ?? {},
       emailLog: copy.emailLog ?? [],
       errorLog: copy.errorLog ?? [],
-      otherSites: copy.otherSites ?? [],
-      otherDocuments: copy.otherDocuments ?? [],
       userState: copy.userState ?? {},
       site: {
         siteUrl: 'https://contoso.sharepoint.com/sites/helpdesk',

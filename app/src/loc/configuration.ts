@@ -24,12 +24,8 @@ export const configurationStrings = defineStrings('configuration', {
   setting_auto_assignment: 'automatic assignment',
   setting_merge_settings: 'merging',
   setting_pending_user: 'awaiting response',
-  setting_aibot_settings: 'storage of assistant questions',
-  setting_ai_pause: 'pause of the assistant',
   setting_index_cleanup: 'clean-up after withdrawals',
-  setting_ai_text_cleanup: 'clean-up of stored questions',
   setting_branding: 'branding',
-  setting_assistant_texts: 'texts of the assistant',
   setting_schemaVersion: 'version of the data structure',
 
   saved: 'Settings saved.',
@@ -180,7 +176,7 @@ export const configurationStrings = defineStrings('configuration', {
   notificationsHint: 'In-app notifications by event. Requester notifications are based on their own tickets and use fixed texts.',
   alertsLimit: 'SLA alerts are generated only while an agent or supervisor has the app open.',
   groupTickets: 'Tickets',
-  groupOthers: 'Articles and assistant',
+  groupOthers: 'Articles',
   event: 'Event',
   eventActive: 'Enabled',
   eventText: 'Text',
@@ -233,7 +229,6 @@ export const configurationStrings = defineStrings('configuration', {
   audience_ApprovedPublished: 'Author',
   audience_RejectedReturned: 'Author',
   audience_Withdrawn: 'Author',
-  audience_AIanswerreported: 'Supervisors',
 
   mergeEnabled: 'Allow ticket merging',
   mergeEnabledHint: 'Combines tickets on the same issue. Existing groups do not change.',
@@ -244,7 +239,6 @@ export const configurationStrings = defineStrings('configuration', {
   eventsOn: '{0} of {1} enabled',
   brandingIdentity: 'Identity',
   brandingAppearance: 'Appearance',
-  brandingAssistantGroup: 'AI assistant',
   brandingName: 'Helpdesk name',
   brandingNameHint: 'Displayed in the header. If empty: {0}.',
   brandingLogo: 'Logo URL',
@@ -255,7 +249,5 @@ export const configurationStrings = defineStrings('configuration', {
   brandingColors: 'Colors',
   brandingColorsHint: 'Status colors do not change.',
   brandingColorsApp: 'Standard',
-  brandingColorsSite: 'SharePoint site theme',
-  brandingAssistant: 'Assistant name',
-  brandingAssistantHint: 'Always displayed with an AI label. If empty, the default name applies.'
+  brandingColorsSite: 'SharePoint site theme'
 });

@@ -1,9 +1,9 @@
 import {
-  AI_SESSION_OUTCOMES, AUDIT_ACTIONS, type IAiSession, type IAiSessionInput, type IAiSessionQuery, type IAuditEntry, type IAuditQuery,
+  AUDIT_ACTIONS, FORMER_AUDIT_ACTIONS, type IAuditEntry, type IAuditQuery,
   type INewAuditEntry, type INewNotification, type INotification, type IPage, type IPageRequest, type IPerson, type IsoDate, NOTIFICATION_EVENTS, type Role
 } from '../../domain';
 import { samePerson } from '../../rules/text';
-import type { IAiLogStore, IAuditStore, INotificationStore } from '../contracts';
+import type { IAuditStore, INotificationStore } from '../contracts';
 import { defined, type IUserValue, optional, short, toChoice, toKnownPerson, userColumns } from './columns';
 import { guard } from './errors';
 import { and, anyOf, inRange, type IRow, isOneOf, ListReader, nothingLeft, text } from './ListReader';
@@ -180,7 +180,7 @@ export class SharePointAuditStore implements IAuditStore {
 function toAuditEntry(row: IAuditRow): IAuditEntry {
   return {
     id: row.Id,
-    action: toChoice(row.Action, AUDIT_ACTIONS, 'FieldChanged'),
+    action: toChoice(row.Action, [...AUDIT_ACTIONS, ...FORMER_AUDIT_ACTIONS], 'FieldChanged'),
     title: row.Title ?? '',
     oldValue: optional(row.OldValue),
     newValue: optional(row.NewValue),
@@ -190,92 +190,5 @@ function toAuditEntry(row: IAuditRow): IAuditEntry {
     articleKey: optional(row.KBArticleKey),
     at: row.Created,
     by: toKnownPerson(row.Author)
-  };
-}
-
-// Session log of the assistant -----------------------------------------------------------------------------------------
-
-interface IAiSessionRow extends IRow {
-  SessionId: string | null;
-  QueryText: string | null;
-  AISummary: string | null;
-  Outcome: string | null;
-  Reason: string | null;
-  RequestId: string | null;
-  TicketNumber: string | null;
-  Created: string;
-  EndedAt: string | null;
-  Author: IUserValue;
-}
-
-export class SharePointAiLogStore implements IAiLogStore {
-  private readonly _reader: ListReader<IAiSessionRow>;
-  private readonly _texts: ListReader<IRow & Pick<IAiSessionRow, 'QueryText' | 'AISummary'>>;
-
-  public constructor(private readonly _site: SharePointSite) {
-    this._reader = new ListReader(_site, LIST.aiLog, [
-      'Id', 'SessionId', 'QueryText', 'AISummary', 'Outcome', 'Reason', 'RequestId', 'TicketNumber', 'Created', 'EndedAt', ...userColumns('Author')
-    ], ['Author']);
-    this._texts = new ListReader(_site, LIST.aiLog, ['Id', 'QueryText', 'AISummary']);
-  }
-
-  public save(session: IAiSessionInput): Promise<void> {
-    return guard(async () => {
-      const { items } = await this._site.getList(LIST.aiLog);
-      const me = await this._site.getCurrentUserId();
-      const now = new Date().toISOString();
-      const columns = defined({
-        Outcome: session.outcome,
-        WasHelpful: session.outcome === 'solved' ? true : session.outcome === 'not_helpful' || session.outcome === 'reported_harmful' ? false : undefined,
-        QueryText: session.question,
-        AISummary: session.answer,
-        Reason: session.reason === undefined ? undefined : short(session.reason),
-        RequestId: session.requestId,
-        TicketNumber: session.ticketNumber,
-        EndedAt: session.outcome === 'open' ? null : now
-      });
-      const [row] = await this._reader.all({ filter: and(`SessionId eq ${text(session.sessionId)}`, `AuthorId eq ${me}`) });
-      if (row) {
-        await items.getById(row.Id).update(columns);
-      } else {
-        await items.add({ Title: short(session.sessionId), SessionId: short(session.sessionId), RequesterId: me, QueryDate: now, ...columns });
-      }
-    });
-  }
-
-  public query(query: IAiSessionQuery): Promise<IPage<IAiSession>> {
-    return guard(async () => {
-      const page = await this._reader.page({
-        filter: and(inRange('Created', query.range), query.outcomes?.length ? isOneOf('Outcome', query.outcomes) : undefined)
-      }, query);
-      return { ...page, items: page.items.map(toSession) };
-    });
-  }
-
-  public clearTextBefore(date: IsoDate): Promise<number> {
-    return guard(async () => {
-      const { items } = await this._site.getList(LIST.aiLog);
-      const old = await this._texts.all({ filter: `Created lt datetime${text(new Date(date).toISOString())}`, matches: row => !!row.QueryText || !!row.AISummary });
-      for (const row of old) {
-        await items.getById(row.Id).update({ QueryText: null, AISummary: null });
-      }
-      return old.length;
-    });
-  }
-}
-
-function toSession(row: IAiSessionRow): IAiSession {
-  return {
-    id: row.Id,
-    sessionId: row.SessionId ?? '',
-    requester: toKnownPerson(row.Author),
-    startedAt: row.Created,
-    endedAt: optional(row.EndedAt),
-    outcome: toChoice(row.Outcome, AI_SESSION_OUTCOMES, 'open'),
-    question: row.QueryText ?? '',
-    answer: row.AISummary ?? '',
-    reason: row.Reason ?? '',
-    requestId: row.RequestId ?? '',
-    ticketNumber: row.TicketNumber ?? ''
   };
 }

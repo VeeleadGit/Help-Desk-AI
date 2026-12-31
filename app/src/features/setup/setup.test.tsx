@@ -55,10 +55,10 @@ describe('first run on a simulated SharePoint', () => {
     expect((await axe(container)).violations).toEqual([]);
     await openWindow();
     const plan = screen.getByRole('table');
-    expect(within(plan).getAllByText('Missing')).toHaveLength(26);
+    expect(within(plan).getAllByText('Missing')).toHaveLength(23);
     expect(within(plan).getByRole('row', { name: /^Tickets\s*HD_Tickets List with \d+ columns Missing$/ })).toBeInTheDocument();
     expect(within(plan).getByRole('row', { name: /^HD-Supervisors .* Missing$/ })).toBeInTheDocument();
-    expect(screen.getByText('26 of 26 items will be created or completed. Existing lists, entries and settings are kept.')).toBeInTheDocument();
+    expect(screen.getByText('23 of 23 items will be created or completed. Existing lists, entries and settings are kept.')).toBeInTheDocument();
     expect((await axe(screen.getByRole('dialog'))).violations).toEqual([]);
 
     await userEvent.click(button('Set up application'));
@@ -72,7 +72,7 @@ describe('first run on a simulated SharePoint', () => {
     expect(await screen.findByRole('progressbar')).toBeInTheDocument();
     expect(button('Close')).toBeDisabled();
     expect(await screen.findByText(/Setup completed/, undefined, { timeout: 40000 })).toBeInTheDocument();
-    expect(within(screen.getByRole('table')).getAllByText('Ready')).toHaveLength(26);
+    expect(within(screen.getByRole('table')).getAllByText('Ready')).toHaveLength(23);
     expect(await world.as(OWNER).provisioner.getState()).toBe('ready');
     expect((await world.as(SUPERVISOR).data.identity.getCurrentUser()).roles).toContain('supervisor');
     await userEvent.click(button('Open helpdesk'));
@@ -126,7 +126,7 @@ describe('first run on a simulated SharePoint', () => {
     await openWindow();
     expect(screen.getByRole('combobox', { name: /^Employees(?! who)/ })).toHaveTextContent('Keep current assignment');
     expect(within(screen.getByRole('table')).getByRole('row', { name: /^Agents\s*HD_Agents .* Missing$/ })).toBeInTheDocument();
-    expect(screen.getByText(/^\d of 26 items will be created or completed/)).toBeInTheDocument();
+    expect(screen.getByText(/^\d of 23 items will be created or completed/)).toBeInTheDocument();
   });
 
   it('adds people later without touching the lists, and only for a site owner', async () => {

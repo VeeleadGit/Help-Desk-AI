@@ -7,8 +7,8 @@
  *   Settings: index, required, choices=A;B, list=<target list>, max=<characters>
  */
 const TICKET_STATUS = 'New;Assigned;InProgress;Pending;Escalated;Resolved;Closed;Merged;Spam';
-export const EVENTS = 'UnAssigned;Assigned;Reply;Attachment;Internal Note;In Progress;Pending Info;Resolved;Closed;Merged;Reopened;Escalated;SLA Warning;SLA Breached;Draft Created;Submitted for Approval;Resubmitted;Approved / Published;Rejected / Returned;Withdrawn;AI answer reported';
-export const AUDIT_ACTIONS = 'Created;Assigned;Unassigned;StatusChanged;Escalated;Resolved;Reopened;Merged;LinkedNotify;UrgentComment;AttachmentUploaded;FieldChanged;Draft Created;Submitted for Approval;Approved / Published;Rejected / Returned;Edited;Version Restored;Withdrawn;Article Deleted;Config Added;Config Updated;Config Deleted;Config Enabled;Config Disabled;AI Connected;AI Disconnected;AI State Changed';
+export const EVENTS = 'UnAssigned;Assigned;Reply;Attachment;Internal Note;In Progress;Pending Info;Resolved;Closed;Merged;Reopened;Escalated;SLA Warning;SLA Breached;Draft Created;Submitted for Approval;Resubmitted;Approved / Published;Rejected / Returned;Withdrawn';
+export const AUDIT_ACTIONS = 'Created;Assigned;Unassigned;StatusChanged;Escalated;Resolved;Reopened;Merged;LinkedNotify;UrgentComment;AttachmentUploaded;FieldChanged;Draft Created;Submitted for Approval;Approved / Published;Rejected / Returned;Edited;Version Restored;Withdrawn;Article Deleted;Config Added;Config Updated;Config Deleted;Config Enabled;Config Disabled';
 
 const ARTICLE_COLUMNS = [
   'ArticleTitle|text|C|I', 'Summary|note|C|I|max=500', 'ArticleStatus|choice|C|C|choices=Draft;In Review;Published;Withdrawn', 'KBCategory|lookup|C|C|list=HD_Categories|index',
@@ -22,7 +22,7 @@ const RAW = {
     'TicketType|choice|C|I|choices=Incident;Request;Problem;Change', 'RequesterEmail|text|C|I|index', 'Requester|user|C|C|required', 'AssignedAgent|user|C|C|index',
     'Department|lookup|C|C|list=HD_Categories|index', 'SubCategory|lookup|C|C|list=HD_SubCategories', 'CreatedDate|datetime|C|I|index|required', 'AssignedDate|datetime|C|I', 'InProgressDate|datetime|C|I',
     'ResolvedDate|datetime|C|I|index', 'ClosedDate|datetime|C|I|index', 'SLADueDate|datetime|C|I|index', 'FirstReplyDue|datetime|N|N', 'FirstReplyDate|datetime|N|N', 'IsEscalated|boolean|C|I', 'ReopenCount|number|C|I', 'ResolutionNotes|richnote|C|I',
-    'SatisfactionComment|note|C|C', 'SourceChannel|choice|C|I|choices=Portal;Email;Phone;Assistant', 'AIResolutionShown|boolean|C|I', 'AIResolutionText|note|C|I', 'MergedIntoTicketID|number|C|I|index',
+    'SatisfactionComment|note|C|C', 'SourceChannel|choice|C|I|choices=Portal;Email;Phone', 'MergedIntoTicketID|number|C|I|index',
     'MergedTicketCount|number|C|I', 'TicketID0|text|C|I', 'ConvertToKB|choice|C|I|choices=Pending;Yes;No', 'PublicThread|note|N|N|max=60000', 'SatisfactionScore|number|N|N', 'PendingSince|datetime|N|N',
     'RaisedFor|user|N|N', 'RaisedForEmail|text|N|N', 'SourceTicketNumber|text|N|N|index',
   ] },
@@ -58,13 +58,7 @@ const RAW = {
   ] },
   HD_KnowledgeDocuments: { kind: 'library', evidence: 'wp:128427-128453, 140376-140377, 145118', columns: ARTICLE_COLUMNS },
   HD_KnowledgeArchive: { kind: 'library', evidence: 'new', columns: ARTICLE_COLUMNS },
-  HD_AIResolutionLog: { kind: 'list', evidence: 'wp:142030-142088, 142150-142190', columns: [
-    'Title|text|C|C|required', 'QueryText|note|C|I', 'AISummary|note|C|I', 'Requester|user|C|C', 'QueryDate|datetime|C|C|index', 'WasHelpful|boolean|C|C', 'SessionId|text|N|N|index',
-    'Outcome|choice|N|N|choices=open;solved;not_helpful;reported_harmful;ticket_created;not_found;blocked;limit;error', 'Reason|text|N|N', 'RequestId|text|N|N', 'TicketNumber|text|N|N', 'EndedAt|datetime|N|N',
-  ] },
   HD_SystemConfig: { kind: 'list', evidence: 'wp:128325-128350, 129889-129925', columns: ['Title|text|C|C|required|index', 'ConfigValue|note|C|C|required'] },
-  HD_AIConnection: { kind: 'list', evidence: 'new', columns: ['Title|text|N|N|required', 'ConfigValue|note|N|N|required'] },
-  HD_AppSettings: { kind: 'list', evidence: 'new', columns: ['Title|text|N|N|required|index', 'SettingValue|note|N|N', 'SettingDescription|note|N|N'] },
   HD_EmailLog: { kind: 'list', evidence: 'new', columns: [
     'Title|text|N|N|required', 'TicketRef|number|N|N|index', 'EmailEvent|text|N|N', 'RecipientEmail|text|N|N', 'EmailSent|boolean|N|N|index', 'EmailSentDate|datetime|N|N', 'EmailAttempts|number|N|N', 'EmailError|note|N|N',
   ] },
@@ -89,4 +83,4 @@ export const storedName = (column) => (['user', 'lookup', 'lookupmulti'].include
 
 /** Columns SharePoint keeps by itself. */
 export const SYSTEM_FIELDS = ['Id', 'AuthorId', 'EditorId', 'Created', 'Modified', 'Attachments', 'AttachmentFiles', 'FileLeafRef', 'FileRef', 'Version', 'Versions', 'ReadableBy'];
-export const SETTING_KEYS = ['sla_config', 'sla_days', 'escalation', 'notification_rules', 'auto_assignment', 'merge_settings', 'pending_user', 'aibot_settings', 'ai_pause', 'ai_text_cleanup', 'index_cleanup', 'branding', 'assistant_texts', 'schemaVersion'];
+export const SETTING_KEYS = ['sla_config', 'sla_days', 'escalation', 'notification_rules', 'auto_assignment', 'merge_settings', 'pending_user', 'index_cleanup', 'branding', 'schemaVersion'];

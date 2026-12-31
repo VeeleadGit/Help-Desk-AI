@@ -1,17 +1,17 @@
-import { createAiWorld, type IAiWorld } from '../../ai/testing/aiWorld';
 import type { AppError, Role } from '../../domain';
+import { createWorld, type ITestWorld } from '../../testing/harness';
 import type { people } from '../../testing/seed';
 import { HelpdeskRequests, readFiles } from './HelpdeskRequests';
 
 /** Cases LIB-1 to LIB-3 of the test strategy, on in-memory lists with the owner rule of SharePoint. */
-let world: IAiWorld;
+let world: ITestWorld;
 const as = (person: keyof typeof people, role?: Role): HelpdeskRequests => new HelpdeskRequests(world.as(person, role).parts);
 const failure = (work: Promise<unknown>): Promise<AppError> => work.then(() => { throw new Error('No failure'); }, error => error as AppError);
 const encoded = btoa('hello');
 
 beforeEach(() => {
   sessionStorage.clear();
-  world = createAiWorld();
+  world = createWorld();
 });
 
 describe('createRequest', () => {
@@ -23,7 +23,7 @@ describe('createRequest', () => {
     expect(created).toMatchObject({ status: 'Assigned', attachmentsUploaded: 1 });
     expect(created.attachmentWarning).toBeUndefined();
     const { ticket } = await world.as('rita').services.tickets.getDetail(Number(created.referenceNumber.slice(3)));
-    expect(ticket).toMatchObject({ title: 'VPN down', priority: 'High', type: 'Incident', channel: 'Assistant', categoryName: 'Network', subCategoryName: 'VPN' });
+    expect(ticket).toMatchObject({ title: 'VPN down', priority: 'High', type: 'Incident', channel: 'Portal', categoryName: 'Network', subCategoryName: 'VPN' });
     expect(ticket.requester.email).toBe('rita@contoso.com');
     expect(ticket.descriptionHtml).not.toContain('<b>');
     const { items } = await world.as('sue').services.audit.query({});
@@ -97,7 +97,7 @@ describe('own tickets', () => {
 
   it('refuses people without access', async () => {
     const nora = as('nora');
-    for (const work of [nora.getMyRequests(), nora.createRequest({ title: 'x' }), nora.getAIAnswer('What is a VPN?'), nora.ownsReference('HD-1')]) {
+    for (const work of [nora.getMyRequests(), nora.createRequest({ title: 'x' }), nora.ownsReference('HD-1')]) {
       expect((await failure(work)).code).toBe('access_denied');
     }
   });
@@ -112,46 +112,5 @@ describe('getFieldOptions', () => {
     expect((await rita.getFieldOptions('ticketType')).items).toHaveLength(4);
     expect((await failure(rita.getFieldOptions('subCategory'))).code).toBe('validation');
     expect((await failure(rita.getFieldOptions('colour'))).code).toBe('validation');
-  });
-});
-
-describe('getAIAnswer', () => {
-  const question = 'How do I reset the VPN client?';
-  const readNotice = async (): Promise<void> => {
-    const { assistant } = world.as('rita').parts.ai;
-    await assistant.refreshAccess();
-    await assistant.confirmNotice();
-  };
-
-  it('searches without a call or a token when AI is not connected', async () => {
-    const answer = await as('rita').getAIAnswer(question);
-    expect(answer).toMatchObject({ origin: 'search', citations: [{ title: 'Reset the VPN client' }] });
-    expect(world.backend.requests).toHaveLength(0);
-    expect(world.backend.tokenRequests).toHaveLength(0);
-  });
-
-  it('sends nothing before the person has read the AI notice in the helpdesk', async () => {
-    world = createAiWorld({ connected: 'everyone' });
-    expect((await as('rita').getAIAnswer(question)).origin).toBe('notice_needed');
-    expect(world.backend.requests).toHaveLength(0);
-    expect(world.backend.tokenRequests).toHaveLength(0);
-  });
-
-  it('answers with sources after the notice', async () => {
-    world = createAiWorld({ connected: 'everyone' });
-    await readNotice();
-    const answer = await as('rita').getAIAnswer(question, [{ question: 'Hello?', answer: 'Hi' }]);
-    expect(answer.origin).toBe('ai');
-    expect(answer.citations[0]).toMatchObject({ title: 'Reset the VPN client' });
-    expect(world.backend.requests.filter(request => request.path === '/api/ask')).toHaveLength(1);
-  });
-
-  it.each([[503, undefined], [429, 'user_limit_reached'], [403, 'access_refused']])('searches after a failure with status %d, with one request only', async (status, code) => {
-    world = createAiWorld({ connected: 'everyone' });
-    await readNotice();
-    world.backend.failNext({ status, body: code ? { code } : undefined });
-    const answer = await as('rita').getAIAnswer(question);
-    expect(answer).toMatchObject({ origin: 'search', citations: [{ title: 'Reset the VPN client' }] });
-    expect(world.backend.requests.filter(request => request.method === 'POST')).toHaveLength(1);
   });
 });

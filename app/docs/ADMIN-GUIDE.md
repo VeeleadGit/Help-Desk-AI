@@ -1,6 +1,6 @@
 # Administrator guide
 
-For SharePoint administrators, owners of the helpdesk site, and supervisors who maintain the settings. Daily work: [USER-GUIDE.md](USER-GUIDE.md). The optional AI: [AZURE-SETUP-GUIDE.md](AZURE-SETUP-GUIDE.md). Lists, columns and permissions: [SCHEMA.md](SCHEMA.md).
+For SharePoint administrators, owners of the helpdesk site, and supervisors who maintain the settings. Daily work: [USER-GUIDE.md](USER-GUIDE.md). Lists, columns and permissions: [SCHEMA.md](SCHEMA.md).
 
 **How to read it.** Names of buttons, pages and messages are in bold, as they appear on the screen. "Helpdesk Hub" is a working name. Written from the finished code on 26 December 2026.
 
@@ -13,26 +13,21 @@ For SharePoint administrators, owners of the helpdesk site, and supervisors who 
 | Add the app | SharePoint Administrator | Once |
 | Create site and page, run the setup, repair | Owner of the helpdesk site (Full Control) | Once, then after updates |
 | Categories, agents, times, texts | Supervisor of the helpdesk | From time to time |
-| Connect AI (optional) | See the Azure guide | Later |
 
-The helpdesk works completely without Azure.
+The helpdesk needs only SharePoint. E-mail is optional and needs one approval (section 2).
 
 ## 2. Add the app
 
 1. In the SharePoint admin center, open **More features**, then **Open** under **Apps** [1].
 2. Choose **SharePoint Store**, find the app and select **Add to Apps site**. For a package that you received as a `.sppkg` file, use **Upload** instead.
 3. Select **Enable this app and add it to all sites**, so that owners need no extra step on their site.
-4. Microsoft then points to a permission request. **Do not approve or reject it now.** These requests wait under **API access**:
+4. Microsoft then points to a permission request. **Do not approve or reject it now.** This request waits under **API access**:
 
 | Request | What to do |
 |---|---|
-| "Helpdesk Hub AI API", `Helpdesk.Use` | Leave it pending. The API exists only after the Azure installation. A rejected request disappears from the page [2] |
 | "Microsoft Graph", `Mail.Send` | Approve it to send e-mail; the app then sends as the person who acts. The approval counts for every SharePoint Framework app of the organization. Without it the app works and sends no e-mail |
-| "Azure Resource Manager" (SharePoint can also show "Windows Azure Service Management API" or its ID `797f4846-ba00-4fd7-ba43-dac1f8f63013`), `user_impersonation` | Only for the setup of the AI assistant. Leave it pending until then. With it the app reads the result of the Azure installation by itself. The approval counts for every SharePoint Framework app of the organization, with the Azure rights of the person who has the page open; withdraw it after the setup |
 
 **E-mail** can be switched off, and tested, under **Configuration**, section **Notifications**.
-
-**App settings.** The setup creates the list `HD_AppSettings`, which only owners of the site can open. It holds the address of the Azure backend (`FunctionAppUrl`), the endpoints and the address of the release files. After a change of `FunctionAppUrl`, an owner opens the app once so that all users get the new address.
 
 **Error log.** The setup creates the list `HD_ErrorLog`. When the app fails (unexpected error, access denied, not configured), it saves the message, the page, the app version, the browser and a **screenshot of the app** as an attachment. Site owners see all entries under **Admin** > **Error log**; everybody else can open only their own entries. The screenshot shows only the app, not other windows, but **it can contain ticket data**: tell your users, and delete entries in the list when they are no longer needed. Text typed into forms is left out. Repeated errors are saved once in 10 minutes. Browsers such as Safari may save the entry without a picture.
 
@@ -52,7 +47,7 @@ The helpdesk works completely without Azure.
 
 Open the page as an owner of the site. **Set up the helpdesk** appears by itself. Everybody else reads **The helpdesk is not ready yet**.
 
-1. Read **What setup does**: 18 lists and libraries whose names start with `HD_`, three SharePoint groups, and 6 permission levels whose names start with "Helpdesk".
+1. Read **What setup does**: 15 lists and libraries whose names start with `HD_`, three SharePoint groups, and 6 permission levels whose names start with "Helpdesk".
 2. Answer **Who may create tickets?** There is no answer in advance, because it opens the site:
 
    | Answer | Effect |
@@ -89,7 +84,7 @@ Owners of the site always have all roles, because they have full control.
 | Open the helpdesk for everybody later | **Setup and health**, **Let everybody in the organization create tickets** |
 | An agent leaves | Hand over the open tickets, remove the person from the categories, set the agent to inactive, then remove the person from the group |
 
-A changed membership takes effect when the person opens the app again. Supervisors who are not owners do not see **AI and Azure** or **Setup and health**.
+A changed membership takes effect when the person opens the app again. Supervisors who are not owners do not see the **Admin** pages.
 
 ## 6. Configuration
 
@@ -136,8 +131,7 @@ Switch each event on or off in the column **On**. For events that staff see, you
 ### 6.6 Merging, name and logo
 
 - **Merging:** on or off, and the largest group (standard 10, the main ticket included).
-- **Files in the chat:** employees can attach up to 3 pictures, Word documents or text files to a question (2 MB each, 4 MB together). The files are sent to the AI service in your own Azure subscription and are not stored by the assistant. This needs the Azure part in version 1.1.0 or later; with an older one, the button does not appear.
-- **Name and logo:** name of the helpdesk, logo and name of the assistant. The logo must lie in your own SharePoint, where all employees can open it.
+- **Name and logo:** name of the helpdesk and logo. The logo must lie in your own SharePoint, where all employees can open it.
 
 ## 7. E-mail
 
@@ -157,20 +151,20 @@ For owners in the supervisor view. The page compares lists, columns, indexes, gr
 | **Update required** | After an update of the app: **Update data structure** |
 | A column has another type | It is never changed, because its content could be lost. Rename or remove it in SharePoint, then repair again |
 
-A repair adds missing parts and sets list settings and permissions back. **It removes every other permission that somebody gave on these lists.** Tickets, articles, settings and group members stay. The access of the AI backend to the knowledge library stays too.
+A repair adds missing parts and sets list settings and permissions back. **It removes every other permission that somebody gave on these lists.** Tickets, articles, settings and group members stay.
 
 **Run a check** after the setup, after each update, and once a month. Do not change columns or permissions of `HD_` lists by hand.
 
 ## 9. First articles
 
-Requesters and the AI see only published HTML and Word (.docx) articles. To bring in existing Word files:
+Requesters see only published HTML and Word (.docx) articles. To bring in existing Word files:
 
 1. Remove names and other personal data in Word.
 2. Upload the `.docx` files to the library `HD_KnowledgeDocuments`. Up to 10 MB each.
 3. In the supervisor view, open **Manage articles**, **Drafts**. The files appear there. Open each one and set title and category.
 4. Select them, then **Publish selected**. The app names articles in which it found names, e-mail addresses or phone numbers.
 
-PDF files cannot be shown in the app and are not used by the AI.
+PDF files cannot be shown in the app.
 
 ## 10. Updates, backup, removal
 
@@ -182,11 +176,10 @@ PDF files cannot be shown in the app and are not used by the AI.
 
 **Remove**, in this order:
 
-1. If AI is connected, first follow section 11 of the Azure guide.
-2. Remove the app on the **Manage apps** page. Existing pages with the app then stop working [1].
-3. Export what you must keep, then delete the site.
+1. Remove the app on the **Manage apps** page. Existing pages with the app then stop working [1].
+2. Export what you must keep, then delete the site.
 
-Removing the app deletes no lists, no approvals and no Azure resources.
+Removing the app deletes no lists and no approvals.
 
 ## 11. Problems
 
@@ -210,12 +203,8 @@ The setup page shows these points word for word under **Known limitations**.
 
 1. SLA alerts are generated only while an agent or supervisor has the app open.
 2. New replies appear within 60 seconds.
-3. The AI uses HTML and Word (.docx) articles from the helpdesk's own library. It does not read PDF files, attachments, tickets or other sites.
-4. One helpdesk site per organization can be connected to AI.
-5. The interface and the AI instructions are in English. Only the public Azure cloud is supported.
-6. Guests can use the helpdesk if invited, but not the AI.
-7. The model may process text outside the chosen Azure region, within the selected zone, or anywhere if "Global" is selected. Processing in one single country is not supported.
-8. Installations of earlier versions are not converted automatically.
+3. The interface is in English.
+4. Installations of earlier versions are not converted automatically.
 
 Also know: requesters can change fields of their own ticket directly in SharePoint. The ticket page then warns the staff. The audit log is written by browsers and is not proof against changes made directly in SharePoint.
 

@@ -92,8 +92,7 @@ export function articleAudit(
 }
 
 export type ConfigAuditAction = Extract<AuditAction,
-  'Config Added' | 'Config Updated' | 'Config Deleted' | 'Config Enabled' | 'Config Disabled'
-  | 'AI Connected' | 'AI Disconnected' | 'AI State Changed'>;
+  'Config Added' | 'Config Updated' | 'Config Deleted' | 'Config Enabled' | 'Config Disabled'>;
 
 /** Values longer than one line are cut in their columns and written in full in the details. */
 export function configAudit(

@@ -73,7 +73,6 @@ describe('who is told', () => {
     expect(who({ kind: 'articleWithdrawn', article }, asSupervisor)[0]).toBe('Withdrawn>Ben Agent');
     const rejected = planNotifications({ kind: 'articleRejected', article, reason: 'Add a picture' }, context(asSupervisor));
     expect(rejected[0].message).toBe('Your article "Reset <a> password" was returned for revision by Sam Supervisor.\nAdd a picture');
-    expect(who({ kind: 'answerReported' }, asRequester)).toEqual(['AI answer reported>supervisor']);
   });
 });
 

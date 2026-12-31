@@ -69,5 +69,5 @@ export const TICKET_EVENTS: readonly NotificationEvent[] = [
   'Reopened', 'Escalated', 'SLA Warning', 'SLA Breached'
 ];
 export const OTHER_EVENTS: readonly NotificationEvent[] = [
-  'Draft Created', 'Submitted for Approval', 'Resubmitted', 'Approved / Published', 'Rejected / Returned', 'Withdrawn', 'AI answer reported'
+  'Draft Created', 'Submitted for Approval', 'Resubmitted', 'Approved / Published', 'Rejected / Returned', 'Withdrawn'
 ];

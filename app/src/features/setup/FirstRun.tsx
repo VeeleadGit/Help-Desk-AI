@@ -52,11 +52,8 @@ const FirstRun: React.FC<ISetupHostProps> = ({ provisioner, services, state, onD
       setup.start({ ...answers, requesters, requesterPeople: requesters === 'named' ? answers.requesterPeople : [] }).catch(() => undefined);
     }
   };
-  const leave = (address?: string): void => {
+  const leave = (): void => {
     services.configuration.refresh();
-    if (address) {
-      window.location.hash = address;
-    }
     onDone();
   };
   const checkAgain = (): void => {
@@ -77,10 +74,7 @@ const FirstRun: React.FC<ISetupHostProps> = ({ provisioner, services, state, onD
       <TaskDialog title={format(isNew ? strings.firstTitle : strings.welcomeAgainTitle, product.name)} text={isNew ? strings.firstText : strings.againText} icon="Settings"
         isOpen={isOpen} onClose={() => setIsOpen(false)} isBusy={setup.isRunning} status={status} current={isDone ? 'done' : 'start'}
         buttons={isDone ? (
-          <>
-            <DefaultButton text={strings.nextAiButton} onClick={() => leave('#/supervisor/ai?setup=1')} />
-            <PrimaryButton text={strings.open} onClick={() => leave()} />
-          </>
+          <PrimaryButton text={strings.open} onClick={() => leave()} />
         ) : !isForeign && (
           <>
             <DefaultButton text={strings.checkAgain} disabled={setup.isRunning || start.isLoading} onClick={checkAgain} />
@@ -214,7 +208,6 @@ const Done: React.FC<{ result: ISetupResult; siteUrl: string; hasNamedRequesters
       <ul className={styles.list}>
         {hasNamedRequesters && <li>{strings.nextRequesters} <GroupsLink siteUrl={siteUrl} /></li>}
         <li>{strings.nextConfiguration}</li>
-        <li>{strings.nextAi}</li>
       </ul>
     </Card>
   </>

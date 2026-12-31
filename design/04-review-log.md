@@ -1,5 +1,7 @@
 # Design review log
 
+> **Version 3.0.0 has no AI and no Azure part** (decision D42, 31 December 2026). Everything below about AI, Azure, the assistant and their lists describes versions up to 2.3.0. The rest still applies.
+
 Owner: Solution architect (arch). Date: 25 December 2026. Part 1: all 59 issues of the first review. **Part 2: the second check by the security architect and the technical lead, and the approvals.** Where they differ, part 2 wins.
 
 **A** = accepted. **C** = accepted in substance, solved differently. **D** = declined in part, reason given. "S6" = section 6 of `01-solution-architecture.md`; "API" = `02-api-contract.yaml`; "DM" = `05-data-model.md`. "Accepted" means designed, not tested.

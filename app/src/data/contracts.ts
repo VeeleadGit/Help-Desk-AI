@@ -6,10 +6,10 @@
  * That happens once, in `src/services`. Every failure is thrown as `AppError`.
  */
 import type {
-  AiConnectionKey, AppSettingValues, IAgent, IAiSession, IAiSessionInput, IAiSessionQuery, IArticle, IArticleContent, IArticleInput,
-  IArticleQuery, IArticleVersion, IAttachment, IAuditEntry, IAuditQuery, ICategory, ICurrentUser, IDocumentContent, IEmailEntry,
-  IErrorEntry, IFileUpload, IInspectedSite, IKnowledgeSource, INewAuditEntry, INewErrorEntry, INewNotification, INotification, IPage,
-  IPageRequest, IPerson, IPublicThreadEntry, ISettingsMap, ISiteTimeZone, IsoDate, ISourceDocument, ISubCategory, ITicket, ITicketLink,
+  IAgent, IArticle, IArticleContent, IArticleInput,
+  IArticleQuery, IArticleVersion, IAttachment, IAuditEntry, IAuditQuery, ICategory, ICurrentUser, IEmailEntry,
+  IErrorEntry, IFileUpload, INewAuditEntry, INewErrorEntry, INewNotification, INotification, IPage,
+  IPageRequest, IPerson, IPublicThreadEntry, ISettingsMap, ISiteTimeZone, IsoDate, ISubCategory, ITicket, ITicketLink,
   ITicketQuery, IUserStateMap, Role, SettingKey, UserStateKey
 } from '../domain';
 import type { ITrustedFields } from '../rules';
@@ -206,48 +206,6 @@ export interface IAuditStore {
   add(entry: INewAuditEntry): Promise<void>;
 }
 
-export interface IAiLogStore {
-  /** Creates or updates the row of the session. */
-  save(session: IAiSessionInput): Promise<void>;
-  query(query: IAiSessionQuery): Promise<IPage<IAiSession>>;
-  /** Empties question and answer text older than the date. Returns the number of rows changed. */
-  clearTextBefore(date: IsoDate): Promise<number>;
-}
-
-/** What a connection to the AI backend must belong to. */
-export interface IAiTarget {
-  /** Microsoft Graph ID of the data site: `contoso.sharepoint.com,<site GUID>,<web GUID>`, lower case. */
-  siteId: string;
-  /** List GUID of HD_KnowledgeDocuments, lower case, without braces. */
-  libraryId: string;
-}
-
-export interface IAiConnectionStore {
-  /** Read from SharePoint, never from a stored row. Any user may call it. */
-  getTarget(): Promise<IAiTarget>;
-  /** Parsed JSON of one row, or undefined. */
-  read<T>(key: AiConnectionKey): Promise<T | undefined>;
-  /** Site owners only. */
-  write<T>(key: AiConnectionKey, value: T): Promise<void>;
-  remove(key: AiConnectionKey): Promise<void>;
-}
-
-export interface IAppSettingsStore {
-  /** Values that are filled in. Empty when the list does not exist yet. */
-  read(): Promise<AppSettingValues>;
-  /** Site owners only. An empty text clears a value. Rows that are missing are created. */
-  write(values: AppSettingValues): Promise<void>;
-}
-
-/** Other SharePoint sites of the organization, with the rights of the signed-in person. */
-export interface ISiteFinder {
-  /** An address of a site, a library or a document. Another host is refused. */
-  inspect(address: string): Promise<IInspectedSite>;
-  /** Word, HTML and text documents of these libraries that hold one of the words and that the person can open. Best first. */
-  searchDocuments(text: string, libraries: Pick<IKnowledgeSource, 'siteUrl' | 'libraryUrl'>[], top: number): Promise<ISourceDocument[]>;
-  readDocument(document: ISourceDocument): Promise<IDocumentContent>;
-}
-
 /** Flags of the e-mails about tickets. SharePoint shows everybody only the rows of the own e-mails, site owners see all. */
 export interface IEmailLogStore {
   add(entry: Pick<IEmailEntry, 'ticketId' | 'event' | 'recipientEmail'>): Promise<number>;
@@ -300,12 +258,8 @@ export interface IDataContext {
   settings: ISettingsStore;
   notifications: INotificationStore;
   audit: IAuditStore;
-  aiLog: IAiLogStore;
-  aiConnection: IAiConnectionStore;
-  appSettings: IAppSettingsStore;
   emailLog: IEmailLogStore;
   errorLog: IErrorLogStore;
-  sites: ISiteFinder;
   userState: IUserStateStore;
   identity: IIdentityStore;
 }

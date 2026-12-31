@@ -1,5 +1,4 @@
 import type { IMemorySeed } from '../../app/src/data/memory';
-import aiFixtures from '../data/ai/fixtures.json';
 import groups from '../data/groups.json';
 import { shiftDates, weeksUntil } from '../data/shift.mjs';
 import site from '../data/site.json';
@@ -14,14 +13,6 @@ const lists = require.context('../data/lists', false, /\.json$/) as unknown as I
 const files = require.context('../data/files', true, /\.(docx|txt|log|csv)$/) as unknown as IContext;
 const documents = require.context('../data/files/knowledge?html', false, /\.docx$/) as unknown as IContext;
 
-/** One question of the AI samples with the answer of the backend. */
-export interface IFixture {
-  id: string;
-  path: string;
-  request: { question?: string } | null;
-  response: { status: number; body: Record<string, unknown> | null };
-}
-
 const isRow = (value: unknown): value is Record<string, unknown>[] => Array.isArray(value);
 const allLists = Object.fromEntries(lists.keys().map(key => [key.replace(/^\.\/|\.json$/g, ''), lists(key)])) as ISampleData['lists'];
 
@@ -29,7 +20,6 @@ const allLists = Object.fromEntries(lists.keys().map(key => [key.replace(/^\.\/|
 const weeks = weeksUntil(site.referenceNow, Date.now());
 export const startTime = Date.parse(shiftDates(site.referenceNow, weeks) as string);
 export const siteOrigin = new URL(site.url).origin;
-export const fixtures = shiftDates(aiFixtures, weeks) as unknown as IFixture[];
 
 export function createSeed(): IMemorySeed {
   if (!Object.values(allLists).every(isRow)) {

@@ -70,16 +70,6 @@ describe('services put together', () => {
     await expect(world.as('ana', 'agent').services.configuration.set('merge_settings', { enabled: false, maxPerGroup: 2 })).rejects.toMatchObject({ rule: 'role' });
   });
 
-  it('stores questions of the assistant only when this is switched on', async () => {
-    const world = createWorld();
-    const { aiLog } = world.as('rita').services;
-    await aiLog.save({ sessionId: 's1', outcome: 'open', question: 'My password is lost' });
-    expect(world.db.tables.aiSessions[0].question).toBe('');
-    await aiLog.report({ sessionId: 's1', outcome: 'open' });
-    expect(world.db.tables.aiSessions[0].outcome).toBe('reported_harmful');
-    expect(world.db.tables.notifications[0]).toMatchObject({ event: 'AI answer reported', toRole: 'supervisor' });
-  });
-
   it('counts for reports, keeps agents to their own figures, and protects CSV cells', async () => {
     const world = createWorld();
     const rita = world.as('rita').services;

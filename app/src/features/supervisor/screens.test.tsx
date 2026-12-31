@@ -15,7 +15,7 @@ import DueDatesScreen from './DueDatesScreen';
 import ReportsScreen from './ReportsScreen';
 import TodayScreen from './TodayScreen';
 import { supervisorRoutes } from './routes';
-import { assistantSessions, makeTicket, supervisorSeed } from './testData';
+import { makeTicket, supervisorSeed } from './testData';
 import { chooseOption } from '../../testing/chooseOption';
 import { mockNarrowScreen } from '../../testing/narrowScreen';
 
@@ -291,31 +291,7 @@ describe('analytics', () => {
     expect(cells(onTime, /Nov 2026/)).toEqual(['-']);
     expect((await axe(container)).violations).toEqual([]);
     await choose(/^Breakdown/, 'New tickets by channel');
-    expect(within(await screen.findByRole('table', { name: 'New tickets by channel' })).getByRole('row', { name: /Assistant/ })).toHaveTextContent('1 (14%)');
-  });
-
-  it('counts the assistant honestly: definition, small numbers, abandoned conversations', async () => {
-    const world = createWorld({ ...supervisorSeed(), aiSessions: assistantSessions() });
-    const { container } = await open(<ReportsScreen />, '/analytics', { world, query: { tab: 'assistant' } });
-    const outcomes = await screen.findByRole('table', { name: 'Conversation outcomes' });
-    const deflection = screen.getByText('4 of 10 conversations').parentElement as HTMLElement;
-    expect(deflection).toHaveTextContent('40%');
-    expect(within(outcomes).getByRole('row', { name: /No response for more than 24 hours/ })).toHaveTextContent('1 (10%)');
-    expect(screen.getByText(/divided by all conversations in the period/)).toBeInTheDocument();
-    expect(screen.getByText(/It does not verify the accuracy of answers/)).toBeInTheDocument();
-    expect(await screen.findByText('10 conversations. Insufficient data for a reliable percentage.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Review' }));
-    const review = await screen.findByRole('table', { name: 'Conversations to review' });
-    expect(within(review).getAllByRole('rowheader')).toHaveLength(2);
-    expect(within(review).getAllByText('Not stored')).toHaveLength(2);
-    expect(within(review).queryByText(/Rita/)).not.toBeInTheDocument();
-    expect((await axe(container)).violations).toEqual([]);
-  });
-
-  it('says "no conversations" instead of 0%', async () => {
-    await open(<ReportsScreen />, '/analytics', { query: { tab: 'assistant' } });
-    expect(await screen.findByText('No conversations in this period')).toBeInTheDocument();
-    expect(screen.queryByText('0%')).not.toBeInTheDocument();
+    expect(within(await screen.findByRole('table', { name: 'New tickets by channel' })).getByRole('row', { name: /Phone/ })).toHaveTextContent('1 (14%)');
   });
 
   it('checks chosen dates and keeps the last valid figures', async () => {

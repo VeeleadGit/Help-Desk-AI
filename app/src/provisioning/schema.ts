@@ -4,7 +4,7 @@
  * Never rename or remove an entry: installed sites keep their columns.
  */
 import {
-  AGENT_AVAILABILITIES, AI_SESSION_OUTCOMES, ARTICLE_STATUSES, AUDIT_ACTIONS, NOTIFICATION_EVENTS, SOURCE_CHANNELS, TICKET_PRIORITIES,
+  AGENT_AVAILABILITIES, ARTICLE_STATUSES, AUDIT_ACTIONS, NOTIFICATION_EVENTS, SOURCE_CHANNELS, TICKET_PRIORITIES,
   TICKET_STATUSES, TICKET_TYPES
 } from '../domain';
 import { LIST, type ListName } from '../data/sharepoint/listNames';
@@ -107,9 +107,6 @@ export const SCHEMA: readonly IListSchema[] = [
     ]
   },
   { name: LIST.config, kind: 'list', hasVersions: true, systemIndexes: ['Title'], columns: [note('ConfigValue')] },
-  { name: LIST.aiConnection, kind: 'list', hasVersions: true, systemIndexes: [], columns: [note('ConfigValue')] },
-  // One readable row per value, so that an administrator sees and can change the addresses.
-  { name: LIST.appSettings, kind: 'list', hasVersions: true, isReadInSharePoint: true, systemIndexes: ['Title'], columns: [note('SettingValue'), note('SettingDescription')] },
   {
     // "Own items" is set before anybody receives access.
     name: LIST.tickets, kind: 'list', hasVersions: true, isOwnItemsOnly: true, systemIndexes: ['Created'],
@@ -118,7 +115,7 @@ export const SCHEMA: readonly IListSchema[] = [
       choice('TicketType', TICKET_TYPES, 'Incident'), text('RequesterEmail', true), person('Requester'), person('AssignedAgent', true),
       toCategory('Department', true), toSubCategory('SubCategory'), date('CreatedDate', true), date('AssignedDate'), date('InProgressDate'),
       date('ResolvedDate', true), date('ClosedDate', true), date('SLADueDate', true), date('FirstReplyDue'), date('FirstReplyDate'), yesNo('IsEscalated'), number('ReopenCount'), richNote('ResolutionNotes'),
-      note('SatisfactionComment'), choice('SourceChannel', SOURCE_CHANNELS, 'Portal'), yesNo('AIResolutionShown'), note('AIResolutionText'),
+      note('SatisfactionComment'), choice('SourceChannel', SOURCE_CHANNELS, 'Portal'),
       number('MergedIntoTicketID', true), number('MergedTicketCount'), text('TicketID0'), choice('ConvertToKB', ['Pending', 'Yes', 'No']),
       note('PublicThread'), number('SatisfactionScore'), date('PendingSince'), person('RaisedFor'), text('RaisedForEmail'),
       text('SourceTicketNumber', true)
@@ -169,14 +166,6 @@ export const SCHEMA: readonly IListSchema[] = [
     name: LIST.errorLog, kind: 'list', hasVersions: false, isReadInSharePoint: true, isOwnItemsOnly: true, systemIndexes: ['Created'],
     columns: [
       text('ErrorCode', true), note('ErrorMessage'), text('AppPage'), text('Reference'), text('AppVersion'), text('Browser')
-    ]
-  },
-  // No versions for the two lists below: old versions would keep questions that the app has deleted on purpose.
-  {
-    name: LIST.aiLog, kind: 'list', hasVersions: false, isOwnItemsOnly: true, systemIndexes: ['Created'],
-    columns: [
-      note('QueryText'), note('AISummary'), person('Requester'), date('QueryDate', true), yesNo('WasHelpful'), text('SessionId', true),
-      choice('Outcome', AI_SESSION_OUTCOMES, 'open'), text('Reason'), text('RequestId'), text('TicketNumber'), date('EndedAt')
     ]
   },
   {

@@ -169,9 +169,7 @@ export class TicketService implements ITicketService {
       channel: input.channel,
       dueAt: isConfirmation ? undefined : dueDate(now, input.priority, targets, calendar),
       // A ticket raised by staff was answered in the same moment: the person was on the phone or at the desk.
-      firstReplyDueAt: isConfirmation || raisedFor ? undefined : dueDate(now, input.priority, targets, calendar, 'firstReply'),
-      aiAnswerShown: !!input.aiAnswerShown,
-      aiAnswerText: input.aiAnswerText ?? ''
+      firstReplyDueAt: isConfirmation || raisedFor ? undefined : dueDate(now, input.priority, targets, calendar, 'firstReply')
     }, now);
     await this._audit.record(createdAudit(ticket, 'New', input.channel) as INewAuditEntry);
 
@@ -194,10 +192,6 @@ export class TicketService implements ITicketService {
     }
     const { stored, failed } = await this._links.addFiles(ticket.id, input.files ?? []);
     await this._audit.recordAll(stored.map(file => attachmentAudit(ticket, file.fileName) as INewAuditEntry));
-    if (input.aiSessionId) {
-      await data.aiLog.save({ sessionId: input.aiSessionId, outcome: 'ticket_created', ticketNumber: ticket.number })
-        .catch(error => logProblem('Update assistant session', error));
-    }
     if (!isConfirmation) {
       await this._notifications.notify({ kind: 'created', ticket, availableAgents: choice.agent ? [] : await this._availableAgents(ticket) });
       this._notifications.tellRequester(ticket, 'created').catch(() => undefined);

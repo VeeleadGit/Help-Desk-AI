@@ -45,8 +45,6 @@ interface ITicketRow extends IRow {
   SatisfactionScore: number | null;
   SatisfactionComment: string | null;
   SourceChannel: string | null;
-  AIResolutionShown: boolean | null;
-  AIResolutionText: string | null;
   MergedIntoTicketID: number | null;
   MergedTicketCount: number | null;
   TicketID0: string | null;
@@ -59,7 +57,7 @@ const EXPAND = ['Requester', 'AssignedAgent', 'Author', 'Editor', 'RaisedFor', '
 const SELECT = [
   'Id', 'Title', 'Description', 'Priority', 'Status', 'TicketType', 'RequesterEmail', 'RaisedForEmail', 'Created', 'Modified', 'AssignedDate',
   'InProgressDate', 'ResolvedDate', 'ClosedDate', 'SLADueDate', 'FirstReplyDue', 'FirstReplyDate', 'PendingSince', 'IsEscalated', 'ReopenCount', 'ResolutionNotes',
-  'SatisfactionScore', 'SatisfactionComment', 'SourceChannel', 'AIResolutionShown', 'AIResolutionText', 'MergedIntoTicketID',
+  'SatisfactionScore', 'SatisfactionComment', 'SourceChannel', 'MergedIntoTicketID',
   'MergedTicketCount', 'TicketID0', 'ConvertToKB', 'SourceTicketNumber', 'Attachments', 'Department/Id', 'Department/CategoryName',
   'SubCategory/Id', 'SubCategory/SubCategoryName', ...userColumns('Requester', 'AssignedAgent', 'Author', 'Editor', 'RaisedFor')
 ];
@@ -269,8 +267,6 @@ export class SharePointTicketStore implements ITicketStore {
       SatisfactionScore: fields.satisfactionScore,
       SatisfactionComment: fields.satisfactionComment,
       SourceChannel: fields.channel,
-      AIResolutionShown: fields.aiAnswerShown,
-      AIResolutionText: fields.aiAnswerText,
       MergedIntoTicketID: fields.mergedIntoId,
       MergedTicketCount: fields.mergedCount,
       TicketID0: fields.number,
@@ -328,8 +324,6 @@ function toTicket(row: ITicketRow): ITicket {
     satisfactionScore: optional(row.SatisfactionScore),
     satisfactionComment: row.SatisfactionComment ?? '',
     channel: toChoice(row.SourceChannel, SOURCE_CHANNELS, 'Portal'),
-    aiAnswerShown: !!row.AIResolutionShown,
-    aiAnswerText: row.AIResolutionText ?? '',
     mergedIntoId: row.MergedIntoTicketID || undefined,
     mergedCount: row.MergedTicketCount ?? 0,
     knowledgeDraft: KNOWLEDGE_DRAFT.find(value => value === row.ConvertToKB),

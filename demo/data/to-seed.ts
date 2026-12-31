@@ -3,7 +3,7 @@
  * Pure function: the caller loads the JSON files. Types come from the app, so a changed type is found by the type check.
  */
 import type {
-  AiSessionOutcome, ArticleStatus, AuditAction, IArticle, IAttachment, ICategory, INotification, IPerson, IPublicThreadEntry, ISettingsMap, ITicket, ITicketLink, IUserStateMap, Role
+  ArticleStatus, AuditAction, IArticle, IAttachment, ICategory, INotification, IPerson, IPublicThreadEntry, ISettingsMap, ITicket, ITicketLink, IUserStateMap, Role
 } from '../../app/src/domain';
 import type { IStoredComment } from '../../app/src/data/contracts';
 import { defaultSettings, dueDate, WorkingCalendar } from '../../app/src/rules';
@@ -48,7 +48,7 @@ export function toMemorySeed(data: ISampleData): IMemorySeed {
     subCategoryId: row.SubCategoryId, subCategoryName: subCategoryName(row.SubCategoryId), createdAt: row.CreatedDate, modifiedAt: row.Modified, modifiedBy: person(row.EditorId),
     assignedAt: row.AssignedDate ?? undefined, inProgressAt: row.InProgressDate ?? undefined, resolvedAt: row.ResolvedDate ?? undefined, closedAt: row.ClosedDate ?? undefined,
     dueAt: row.SLADueDate ?? undefined, pendingSince: row.PendingSince ?? undefined, isEscalated: row.IsEscalated, reopenCount: row.ReopenCount, resolutionHtml: row.ResolutionNotes,
-    satisfactionScore: row.SatisfactionScore ?? undefined, satisfactionComment: row.SatisfactionComment, channel: row.SourceChannel, aiAnswerShown: row.AIResolutionShown, aiAnswerText: row.AIResolutionText,
+    satisfactionScore: row.SatisfactionScore ?? undefined, satisfactionComment: row.SatisfactionComment, channel: row.SourceChannel,
     mergedIntoId: row.MergedIntoTicketID ?? undefined, mergedCount: row.MergedTicketCount, knowledgeDraft: row.ConvertToKB, raisedFor: optionalPerson(row.RaisedForId),
     sourceTicketNumber: row.SourceTicketNumber || undefined, hasAttachments: row.Attachments
   });
@@ -136,10 +136,6 @@ export function toMemorySeed(data: ISampleData): IMemorySeed {
     audit: lists.HD_AuditLog.map(row => ({
       id: row.Id, action: row.Action as AuditAction, title: row.Title, oldValue: row.OldValue, newValue: row.NewValue, details: row.ActionDetails, ticketId: row.TicketId ?? undefined,
       articleId: row.KBArticleId ?? undefined, articleKey: row.KBArticleKey || undefined, at: row.ActionDate, by: person(row.ActionById)
-    })),
-    aiSessions: lists.HD_AIResolutionLog.map(row => ({
-      id: row.Id, sessionId: row.SessionId, requester: person(row.RequesterId), startedAt: row.QueryDate, endedAt: row.EndedAt ?? undefined, outcome: row.Outcome as AiSessionOutcome,
-      question: row.QueryText, answer: row.AISummary, reason: row.Reason, requestId: row.RequestId, ticketNumber: row.TicketNumber
     })),
     userState,
     site: { siteUrl: site.url, siteTitle: site.title, timeZone: { id: site.timeZone, label: '(UTC) Coordinated Universal Time' }, pageUrl: `${site.url}/SitePages/Helpdesk.aspx` }

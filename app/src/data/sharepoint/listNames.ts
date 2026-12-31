@@ -12,10 +12,7 @@ export const LIST = {
   agents: 'HD_Agents',
   knowledge: 'HD_KnowledgeDocuments',
   archive: 'HD_KnowledgeArchive',
-  aiLog: 'HD_AIResolutionLog',
-  aiConnection: 'HD_AIConnection',
   config: 'HD_SystemConfig',
-  appSettings: 'HD_AppSettings',
   emailLog: 'HD_EmailLog',
   errorLog: 'HD_ErrorLog'
 } as const;

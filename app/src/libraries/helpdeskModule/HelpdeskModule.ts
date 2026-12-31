@@ -1,15 +1,15 @@
 import type { BaseComponentContext } from '@microsoft/sp-component-base';
 import type {
-  IAnswer, IAnswerTurn, ICreateRequestInput, ICreateRequestResult, IFieldOptions, IHelpdeskModule, IHelpdeskModuleOptions, IMyRequests, IRequestDetail,
+  ICreateRequestInput, ICreateRequestResult, IFieldOptions, IHelpdeskModule, IHelpdeskModuleOptions, IMyRequests, IRequestDetail,
   IRequestFilter
 } from './types';
 
 export * from './types';
 
 /**
- * Library component for a separate chatbot in the same tenant:
+ * Library component for another web part in the same tenant:
  * `const helpdesk = new HelpdeskModule(this.context, { dataSiteUrl })`.
- * The helpdesk itself is loaded with the first call, so that a page with a chatbot does not become slower.
+ * The helpdesk itself is loaded with the first call, so that a page with such a part does not become slower.
  */
 export class HelpdeskModule implements IHelpdeskModule {
   private _module: Promise<IHelpdeskModule> | undefined;
@@ -26,10 +26,6 @@ export class HelpdeskModule implements IHelpdeskModule {
 
   public async getRequestDetail(referenceNumber: string): Promise<IRequestDetail> {
     return (await this._load()).getRequestDetail(referenceNumber);
-  }
-
-  public async getAIAnswer(question: string, history?: IAnswerTurn[]): Promise<IAnswer> {
-    return (await this._load()).getAIAnswer(question, history);
   }
 
   public async getFieldOptions(field: string, dependsOn?: { department?: string }): Promise<IFieldOptions> {

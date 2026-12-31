@@ -68,19 +68,6 @@ export interface IPendingSettings {
   reminder2Hours: number;
 }
 
-export interface IAssistantSettings {
-  fileUploadLimit: number;
-  storeQuestions: boolean;
-  storeQuestionsDays: number;
-}
-
-export interface IAiPause {
-  paused: boolean;
-  by?: string;
-  at?: IsoDate;
-  reason?: string;
-}
-
 /** `app`: navy of the product. `site`: the main colour of the SharePoint site. */
 export type BrandColors = 'app' | 'site';
 
@@ -89,13 +76,7 @@ export interface IBranding {
   productTitle: string;
   /** Address of an image on the customer's SharePoint host. */
   logoUrl: string;
-  assistantName: string;
   colors: BrandColors;
-}
-
-export interface IAssistantTexts {
-  /** Texts shown while the assistant works. Empty = the standard texts. */
-  loading: string[];
 }
 
 export interface ISchemaVersion {
@@ -113,17 +94,10 @@ export interface ILeftFiles {
 
 /** What is left to do after a withdrawal. */
 export interface IIndexCleanup {
-  /** Not used since version 2.0, when the AI index was removed. Older versions of the app expect the field. */
+  /** Not used since version 2.0. Older versions of the app expect the field. */
   itemIds: number[];
   /** Kept when a caller leaves it out. */
   files?: ILeftFiles[];
-}
-
-/** Last removal of stored questions that are older than `storeQuestionsDays`. Written by the AI log service. */
-export interface IAiTextCleanup {
-  lastRunAt?: IsoDate;
-  by?: string;
-  removed: number;
 }
 
 /** Key in HD_SystemConfig and the shape of its JSON value. */
@@ -136,12 +110,8 @@ export interface ISettingsMap {
   auto_assignment: IAssignmentSettings;
   merge_settings: IMergeSettings;
   pending_user: IPendingSettings;
-  aibot_settings: IAssistantSettings;
-  ai_pause: IAiPause;
   index_cleanup: IIndexCleanup;
-  ai_text_cleanup: IAiTextCleanup;
   branding: IBranding;
-  assistant_texts: IAssistantTexts;
   schemaVersion: ISchemaVersion;
 }
 export type SettingKey = keyof ISettingsMap;

@@ -20,12 +20,11 @@ export type NotificationEvent =
   | 'Resubmitted'
   | 'Approved / Published'
   | 'Rejected / Returned'
-  | 'Withdrawn'
-  | 'AI answer reported';
+  | 'Withdrawn';
 export const NOTIFICATION_EVENTS: readonly NotificationEvent[] = [
   'UnAssigned', 'Assigned', 'Reply', 'Attachment', 'Internal Note', 'In Progress', 'Pending Info', 'Resolved',
   'Closed', 'Merged', 'Reopened', 'Escalated', 'SLA Warning', 'SLA Breached', 'Draft Created', 'Submitted for Approval',
-  'Resubmitted', 'Approved / Published', 'Rejected / Returned', 'Withdrawn', 'AI answer reported'
+  'Resubmitted', 'Approved / Published', 'Rejected / Returned', 'Withdrawn'
 ];
 
 export interface INotification {
@@ -92,9 +91,10 @@ export const AUDIT_ACTIONS: readonly AuditAction[] = [
   'Created', 'Assigned', 'Unassigned', 'StatusChanged', 'Escalated', 'Resolved', 'Reopened', 'Merged', 'LinkedNotify',
   'UrgentComment', 'AttachmentUploaded', 'FieldChanged', 'Draft Created', 'Submitted for Approval',
   'Approved / Published', 'Rejected / Returned', 'Edited', 'Version Restored', 'Withdrawn', 'Article Deleted',
-  'Config Added', 'Config Updated', 'Config Deleted', 'Config Enabled', 'Config Disabled', 'AI Connected',
-  'AI Disconnected', 'AI State Changed'
+  'Config Added', 'Config Updated', 'Config Deleted', 'Config Enabled', 'Config Disabled'
 ];
+/** Written by versions that had an assistant. Their rows stay in the audit log under their own names. */
+export const FORMER_AUDIT_ACTIONS: readonly AuditAction[] = ['AI Connected', 'AI Disconnected', 'AI State Changed'];
 
 export interface INewAuditEntry {
   action: AuditAction;

@@ -3,13 +3,6 @@ import { defineStrings } from './define';
 /** Texts of shared components and of values that every area shows. Owner: tl. */
 export const sharedStrings = defineStrings('shared', {
   loading: 'Loading',
-  /** The robot of the assistant says these now and then. */
-  robotHi: 'Hi, {0}!',
-  robotHello: 'Hello! How can I help?',
-  robot_morning: 'Have a great day ahead!',
-  robot_afternoon: 'Hope your day is going well!',
-  robot_evening: 'Almost done for today?',
-  robot_night: 'Working late? I am here to help.',
   showData: 'Data table',
   pinned: 'Pinned',
   moreActions: 'Actions for {0}',
@@ -171,7 +164,6 @@ export const sharedStrings = defineStrings('shared', {
   channelPortal: 'Portal',
   channelEmail: 'E-mail',
   channelPhone: 'Phone',
-  channelAssistant: 'Assistant',
   availabilityAvailable: 'Available',
   availabilityBusy: 'Busy',
   availabilityUnavailable: 'Unavailable',

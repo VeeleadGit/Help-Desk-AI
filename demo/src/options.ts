@@ -5,14 +5,13 @@ export interface IDemoOptions {
   theme: ThemeName;
   language: 'en' | 'test';
   site: 'ready' | 'empty';
-  ai: 'connected' | 'none';
   network: 'normal' | 'slow' | 'failing';
 }
 
-export const DEFAULTS: IDemoOptions = { personId: 12, theme: 'light', language: 'en', site: 'ready', ai: 'connected', network: 'normal' };
+export const DEFAULTS: IDemoOptions = { personId: 12, theme: 'light', language: 'en', site: 'ready', network: 'normal' };
 
 const CHOICES: { [K in keyof IDemoOptions]?: readonly string[] } = {
-  theme: ['light', 'dark', 'contrast'], language: ['en', 'test'], site: ['ready', 'empty'], ai: ['connected', 'none'], network: ['normal', 'slow', 'failing']
+  theme: ['light', 'dark', 'contrast'], language: ['en', 'test'], site: ['ready', 'empty'], network: ['normal', 'slow', 'failing']
 };
 
 export function readOptions(search: string, personIds: number[]): IDemoOptions {

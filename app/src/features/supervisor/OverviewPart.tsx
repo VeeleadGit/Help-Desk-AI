@@ -27,7 +27,6 @@ export const OverviewPart: React.FC<{ period: IPeriodState; round: number }> = (
       readAt: all.readAt
     };
   }, period, [round]);
-  const assistant = useReport(range => reports.getAiQuality(range), period, [round]);
   return (
     <AsyncView state={report} shape="page">
       {({ data: { all, analytics, agents, activity }, isComplete, readAt }) => (
@@ -37,8 +36,6 @@ export const OverviewPart: React.FC<{ period: IPeriodState; round: number }> = (
             <StatCard tone="success" label={text.finished} value={all.resolvedInRange} hint={format(text.reopenedCount, formatNumber(all.reopenedInRange))} />
             <StatCard tone="info" label={text.cardOpen} value={all.open} to="/tickets" query={{ queue: 'open' }} />
             <StatCard tone="marker" label={text.averageScore} value={scoreText(analytics.satisfaction.average)} hint={answersText(analytics.satisfaction.answers)} />
-            <StatCard tone="info" label={text.aiSolved} value={assistant.data ? `${formatNumber(assistant.data.data.byOutcome.solved)} / ${formatNumber(assistant.data.data.sessions)}` : undefined}
-              hint={text.assistantSolvedHint} to="/analytics" query={{ ...queryOf(period), tab: 'assistant' }} />
           </CardGrid>
           <ChartGrid>
             <Section title={text.weeksTitle}>
@@ -67,5 +64,3 @@ export const OverviewPart: React.FC<{ period: IPeriodState; round: number }> = (
     </AsyncView>
   );
 };
-
-const queryOf = ({ choice }: IPeriodState): Record<string, string | undefined> => ({ period: choice.key, from: choice.from, to: choice.to });

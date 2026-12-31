@@ -4,10 +4,9 @@ import {
   type TileTone, useAsync
 } from '../../components';
 import type { IAuditEntry } from '../../domain';
-import { MAX_KNOWLEDGE_SOURCES } from '../../domain';
 import { adminStrings as strings, configurationStrings, format, sharedStrings, shellStrings, supervisorStrings } from '../../loc';
 import type { AccessGroup } from '../../provisioning/contracts';
-import { useAi, useApp } from '../../shell/context';
+import { useApp } from '../../shell/context';
 import { RouteLink, useRouter } from '../../shell/router';
 import { ActivityTable } from '../supervisor/ActivityTable';
 import styles from './Admin.module.scss';
@@ -31,12 +30,11 @@ interface ITask {
 
 /** The other pages of a site owner, one click away. */
 const AREAS: readonly { to: string; query?: Record<string, string>; icon: string; tone: TileTone; title: () => string }[] = [
-  { to: '/knowledge-sources', icon: 'Library', tone: 'marker', title: () => shellStrings.menuSources }, { to: '/ai', icon: 'Robot', tone: 'info', title: () => shellStrings.menuAssistant },
   { to: '/configuration', query: { tab: 'branding' }, icon: 'Color', tone: 'warning', title: () => shellStrings.menuLook }, { to: '/setup', icon: 'Health', tone: 'success', title: () => shellStrings.menuCheck },
   { to: '/errors', icon: 'Warning', tone: 'danger', title: () => shellStrings.menuErrors }, { to: '/audit', icon: 'History', tone: 'marker', title: () => shellStrings.menuHistory }
 ];
 
-const iconOfChange = ({ title }: IAuditEntry): string => (/agent/i.test(title) ? 'People' : /assistant|azure|ai/i.test(title) ? 'Robot' : /categor/i.test(title) ? 'Tag' : /sla|holiday/i.test(title) ? 'Clock' : 'Settings');
+const iconOfChange = ({ title }: IAuditEntry): string => (/agent/i.test(title) ? 'People' : /categor/i.test(title) ? 'Tag' : /sla|holiday/i.test(title) ? 'Clock' : 'Settings');
 
 /** Settings are stored under short keys and as data. Both are for the history, not for a glance. */
 function changeOf({ action, title, newValue, oldValue }: IAuditEntry): string {
@@ -47,21 +45,17 @@ function changeOf({ action, title, newValue, oldValue }: IAuditEntry): string {
   return value && value.length <= 40 && !/[[{]/.test(value) ? format(action === 'Config Deleted' ? strings.changeRemoved : strings.changeText, name, value) : name;
 }
 
-/** `/admin`: the start page of site owners. Is everything in order, and what is left to do? Nothing here calls Azure. */
+/** `/admin`: the start page of site owners. Is everything in order, and what is left to do? */
 const OverviewScreen: React.FC = () => {
   const { provisioner, services } = useApp();
-  const { admin } = useAi();
   const { navigate } = useRouter();
-  const { audit, configuration, errors, reports, sources } = services;
+  const { audit, configuration, errors, reports } = services;
   // Every part stands alone: one that cannot be read does not hide the others.
   const people = useAsync(() => provisioner.members.list(), [provisioner]);
   const state = useAsync(() => provisioner.getState(), [provisioner]);
   React.useEffect(() => {
     errors.cleanUp().catch(() => undefined);
   }, [errors]);
-  const ai = useAsync(() => admin.getOverview(), [admin]);
-  const sourceCount = useAsync(async () => (await sources.list()).length, [sources]);
-  const talks = useAsync(async () => (await reports.getAiQuality(await reports.getPeriod('thisMonth'))).data, [reports]);
   const work = useAsync(async () => {
     const range = await reports.getPeriod('thisMonth');
     const end = Math.min(Date.now(), range.to ? Date.parse(range.to) : Infinity);
@@ -76,19 +70,13 @@ const OverviewScreen: React.FC = () => {
 
   const team = people.data && new Set([...people.data.supervisor, ...people.data.agent].map(({ id }) => id)).size;
   const isInOrder = state.data === 'ready';
-  const info = ai.data?.info;
   const tasks: ITask[] = [
     ...(state.data && !isInOrder ? [{ key: 'update', icon: 'Refresh', title: strings.taskUpdate, text: strings.taskUpdateText, to: '/setup' }] : []),
     ...(problems.data?.length ? [{ key: 'settings', icon: 'Settings', title: strings.taskSettings, text: strings.taskSettingsText, to: '/configuration' }] : []),
     ...(people.data && people.data.agent.length === 0 ? [{ key: 'agents', icon: 'AddFriend', title: strings.taskAgents, text: strings.taskAgentsText, to: '/people', query: { role: 'agent' } }] : []),
-    ...(people.data && people.data.requester.length === 0 ? [{ key: 'employees', icon: 'People', title: strings.taskEmployees, text: strings.taskEmployeesText, to: '/people', query: { role: 'requester' } }] : []),
-    ...(info?.status === 'none' ? [{ key: 'ai', icon: 'Robot', title: strings.taskAi, text: strings.taskAiText, to: '/ai' }] : []),
-    ...(info?.status === 'waiting' ? [{ key: 'aiWaiting', icon: 'Robot', title: strings.taskAiWaiting, text: strings.taskAiWaitingText, to: '/ai' }] : []),
-    ...(info?.status === 'invalid' ? [{ key: 'aiInvalid', icon: 'Globe', title: strings.taskAiInvalid, text: strings.taskAiInvalidText, to: '/ai' }] : []),
-    ...(info?.status === 'connected' && info.state !== 'everyone' ? [{ key: 'on', icon: 'Accept', title: strings.taskOn, text: strings.taskOnText, to: '/ai' }] : [])
+    ...(people.data && people.data.requester.length === 0 ? [{ key: 'employees', icon: 'People', title: strings.taskEmployees, text: strings.taskEmployeesText, to: '/people', query: { role: 'requester' } }] : [])
   ];
-  const isKnown = !!people.data && !!state.data && !!ai.data && !!problems.data;
-  const aiText = info?.status !== 'connected' ? strings.aiOff : info.state === 'everyone' ? strings.aiOn : info.state === 'admins' ? strings.aiAdmins : strings.aiPaused;
+  const isKnown = !!people.data && !!state.data && !!problems.data;
 
   const [chosen, setChosen] = React.useState<Part | undefined>();
   // Without open work the latest changes are the more useful list.
@@ -98,8 +86,6 @@ const OverviewScreen: React.FC = () => {
 
   /** The state of each area, so that its page is opened only when there is a reason. */
   const states: Readonly<Record<string, string | undefined>> = {
-    '/knowledge-sources': sourceCount.data === undefined ? undefined : format(strings.areaOf, sourceCount.data, MAX_KNOWLEDGE_SOURCES),
-    '/ai': info && strings[info.status !== 'connected' ? 'areaAiOff' : info.state === 'everyone' ? 'areaAiOn' : info.state === 'admins' ? 'areaAiAdmins' : 'areaAiPaused'],
     '/configuration': mail.data === undefined ? undefined : mail.data ? strings.areaMailOn : strings.areaMailOff,
     '/setup': state.data && (isInOrder ? strings.dataOk : strings.dataUpdate),
     '/errors': faults.data === undefined ? undefined : faults.data === 0 ? strings.areaNone : `${faults.data}${faults.data === FAULTS ? '+' : ''}`
@@ -111,8 +97,8 @@ const OverviewScreen: React.FC = () => {
       <CardGrid isCompact>
         <StatCard icon="People" label={strings.cardTeam} value={team} to="/people"
           hint={people.data ? format(strings.cardTeamHint, people.data.admin.length, people.data.supervisor.length, people.data.agent.length) : people.error && sharedStrings.errorUnexpected} />
-        <StatCard icon="Library" tone="marker" label={strings.cardArticles} value={sourceCount.data} hint={strings.cardArticlesHint} to="/knowledge-sources" />
-        <StatCard icon="Robot" tone="info" label={strings.cardTalks} value={talks.data?.sessions} hint={info && format(strings.cardTalksHint, aiText)} to="/ai" />
+        <StatCard icon="Ticket" tone="marker" label={strings.cardNew} value={work.data?.now.createdInRange} hint={strings.cardMonth} to="/analytics" />
+        <StatCard icon="Accept" tone="info" label={strings.cardDone} value={work.data?.now.resolvedInRange} hint={strings.cardMonth} to="/analytics" />
         <StatCard icon="Health" tone={!state.data || isInOrder ? 'success' : 'warning'} label={strings.cardData} value={!state.data ? undefined : isInOrder ? strings.dataOk : strings.dataUpdate}
           hint={strings.cardDataHint} to="/setup" />
       </CardGrid>

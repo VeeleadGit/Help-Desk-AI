@@ -61,7 +61,7 @@ describe('sanitizeHtml', () => {
       .forEach(address => expect(sanitizeHtml(`<img src="${address}">`)).not.toContain('<img'));
   });
 
-  it('allows only basic formatting for AI answers', () => {
+  it('allows only basic formatting for the entries of the history', () => {
     expect(sanitizeHtml('<p>See <a href="https://x.example">here</a> <strong>now</strong><img src="/a.png"></p>', { basicOnly: true })).toBe('<p>See here <strong>now</strong></p>');
   });
 

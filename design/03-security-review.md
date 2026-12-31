@@ -1,5 +1,7 @@
 # Security review: threat model and controls
 
+> **Version 3.0.0 has no AI and no Azure part** (decision D42, 31 December 2026). Everything below about AI, Azure, the assistant and their lists describes versions up to 2.3.0. The rest still applies.
+
 Owner: Security architect (sec). Date: 25 December 2026. Reviews the drafts of `01-solution-architecture.md` ("the design") and `02-api-contract.yaml` as saved on that date. Status: **section 0 re-checks the revised design (same date) and overrides older text below where they differ. Nothing has been tested in a tenant.**
 
 **Labels.** **Confirmed** = I read the source (Microsoft page or package code). **Inferred** = my reasoning from a source. **Unverified** = needs a lab test. `wp:NNN` is a line in the compiled web part.

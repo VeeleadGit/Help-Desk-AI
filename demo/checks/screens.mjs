@@ -1,12 +1,12 @@
 /**
- * Opens the built demo in Chromium as an employee, an agent, the site owner (who is a supervisor), without AI, before the setup and without access, walks through every screen it
+ * Opens the built demo in Chromium as an employee, an agent, the site owner (who is a supervisor), before the setup and without access, walks through every screen it
  * can reach, opens every dialog and tab, and reports:
  *   text      visible or spoken text that is not in the localisation files (found with the test language), except audit entries, which are stored in English
  *   access    problems found by axe-core (WCAG 2.2 A and AA), in light, dark and high-contrast colours
  *   narrow    screens that scroll sideways at a width of 320 pixels
  *   error     errors in the browser console, or a screen that shows an unexpected error
  *
- * `node checks/screens.mjs [--role agent | without-ai | before-setup ...] [--path /tickets] [--quick] [--shots folder] [--dist folder]`. Exit code 1 when something was found.
+ * `node checks/screens.mjs [--role agent | before-setup ...] [--path /tickets] [--quick] [--shots folder] [--dist folder]`. Exit code 1 when something was found.
  */
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -23,14 +23,14 @@ const axeSource = readFileSync(createRequire(fromApp.resolve('jest-axe')).resolv
 /** `only`: a state of the demo in which just these screens are different. */
 const PEOPLE = [
   { name: 'requester', role: 'requester', id: 12 }, { name: 'agent', role: 'agent', id: 31 }, { name: 'supervisor', role: 'supervisor', id: 51 },
-  { name: 'without-ai', role: 'supervisor', id: 51, search: '&ai=none', only: '/ai' }, { name: 'before-setup', role: 'supervisor', id: 51, search: '&site=empty', only: '' },
+  { name: 'before-setup', role: 'supervisor', id: 51, search: '&site=empty', only: '' },
   { name: 'broken-network', role: 'requester', id: 12, search: '&network=failing', only: '' }, { name: 'no-access', role: 'requester', id: 61, only: '' }
 ];
 /** Screens without a link on another screen, or with a special state. */
 const EXTRA = {
   requester: ['/tickets/new', '/tickets/new?confirm=HD-66', '/tickets/9999', '/search?q=vpn', '/search?q=zzzz', '/notifications', '/nowhere'],
   agent: ['/tickets', '/tickets/new', '/tickets/9999', '/knowledge-management/new', '/search?q=vpn', '/notifications', '/reports'],
-  supervisor: ['/tickets', '/performance', '/due-dates', '/analytics', '/reports', '/audit', '/configuration', '/ai', '/setup', '/knowledge-management', '/knowledge-management/new', '/notifications']
+  supervisor: ['/tickets', '/performance', '/due-dates', '/analytics', '/reports', '/audit', '/configuration', '/setup', '/knowledge-management', '/knowledge-management/new', '/notifications']
 };
 /** Tickets in every state, so that all commands and notices appear. */
 const TICKETS = sampleTickets();
@@ -58,7 +58,7 @@ function sampleTexts() {
       if (/, /.test(value) && value.length < 200) value.split(', ').forEach((part) => values.add(part.trim().toLowerCase()));
     }
   };
-  for (const folder of ['lists', '.', 'ai']) for (const file of readdirSync(join(root, 'data', folder)).filter((name) => name.endsWith('.json') && !name.startsWith('package'))) add(JSON.parse(readFileSync(join(root, 'data', folder, file), 'utf8')));
+  for (const folder of ['lists', '.']) for (const file of readdirSync(join(root, 'data', folder)).filter((name) => name.endsWith('.json') && !name.startsWith('package'))) add(JSON.parse(readFileSync(join(root, 'data', folder, file), 'utf8')));
   return values;
 }
 const sample = sampleTexts();
@@ -71,7 +71,7 @@ const nameWords = new Set([...readRows('users.json').flatMap((row) => [row.Title
   ...readRows('users.json').map((row) => row.Title.split(' ').map((word) => word[0]).filter((_, index, all) => index === 0 || index === all.length - 1).join(''))].flatMap((text) => text.toLowerCase().split(/[ ,/&]+/)));
 const product = JSON.parse(readFileSync(join(root, '..', 'app', 'src', 'product.json'), 'utf8'));
 /** Names, placeholders and units that are the same in every language, and dates, which the browser translates. */
-const NEUTRAL = new RegExp([product.name, product.apiName, 'Helpdesk\\.Use', '\\(UTC\\) Coordinated Universal Time', '\\[?(Ticket ID|Display Name|(Old|New) Status|(Agent|Author|Approver) Name|KB ID|KB Article Title)\\]?', 'rg-helpdesk-ai', 'westeurope', 'sample-(model|embedding)', 'HD-\\d+', 'HD_\\w+', 'KB-\\d+', '[\\w.-]+@[\\w.-]+', 'https?://\\S+', '\\b[0-9a-f]{8}-[0-9a-f-]{27}\\b',
+const NEUTRAL = new RegExp([product.name, '\\(UTC\\) Coordinated Universal Time', '\\[?(Ticket ID|Display Name|(Old|New) Status|(Agent|Author|Approver) Name|KB ID|KB Article Title)\\]?', 'HD-\\d+', 'HD_\\w+', 'KB-\\d+', '[\\w.-]+@[\\w.-]+', 'https?://\\S+', '\\b[0-9a-f]{8}-[0-9a-f-]{27}\\b',
   '\\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\b', '\\b(Mon|Tues?|Wed(nes)?|Thu(rs)?|Fri|Sat(ur)?|Sun)(day)?\\b', '\\b(AM|PM|UTC|GMT|CSV|HTML|PDF|HR|IT|VPN)\\b'].join('|'), 'g');
 
 /** What remains of a text without translated parts, sample data, dates and numbers. */

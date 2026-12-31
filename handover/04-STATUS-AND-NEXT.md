@@ -1,4 +1,8 @@
-# 4. Status and next steps (in the source: 2.3.0)
+# 4. Status and next steps (3.0.0)
+
+**3.0.0, helpdesk without AI, 2026-12-31:** installed on Helpdesk Hub Live. Removed: assistant and chat, knowledge sources, AI settings, AI figures in Insights, Azure setup, backend, Bicep template, and the permissions `Helpdesk.Use` and Azure Resource Manager (D42). Everything else stays, including the article search. The setup creates 15 lists and libraries instead of 18; existing AI lists on a site stay untouched and unused. Checks: 641 of 641 app tests, type check, lint, 24 demo tests, all roles in the local demo (desktop) and the dashboards at phone and tablet width, every page of the four roles once on the live site. Not repeated: a full ticket from creation to closing, and e-mails. Old audit entries and old tickets on the site still mention the assistant. Open: the live Azure services still exist until their owner confirms the deletion; the video and brochure in `marketplace/promo` still show the assistant.
+
+Everything below describes older versions. Their parts about AI and Azure no longer apply to the source.
 
 **2.3.0, new start page for employees, 2026-12-31, installed on Helpdesk Hub Live:** dashboard with own figures, recent tickets and activity, and a robot button that opens the assistant in a chat window (D41). Only `features/requester`, `features/assistant`, the employee menu and texts changed; no list, permission or Azure change. Checked in the local demo and once on the site: every link of the page and the way back, chat, phone, tablet, desktop, dark theme, without AI. The promotional video and brochure still show the old start page.
 

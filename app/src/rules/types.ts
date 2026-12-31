@@ -127,6 +127,7 @@ export type AuditAction =
   | 'Draft Created' | 'Submitted for Approval' | 'Approved / Published' | 'Rejected / Returned' | 'Edited'
   | 'Version Restored' | 'Withdrawn' | 'Article Deleted'
   | 'Config Added' | 'Config Updated' | 'Config Deleted' | 'Config Enabled' | 'Config Disabled'
+  // Only in rows of versions that had an assistant.
   | 'AI Connected' | 'AI Disconnected' | 'AI State Changed';
 
 /** One row for HD_AuditLog. SharePoint adds the person and the time. */

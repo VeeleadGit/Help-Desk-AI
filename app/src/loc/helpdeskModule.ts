@@ -1,6 +1,6 @@
 import { defineStrings } from './define';
 
-/** Texts of the helper library for a separate chatbot. Owner: tl. */
+/** Texts of the helper library for other web parts. Owner: tl. */
 export const helpdeskModuleStrings = defineStrings('helpdeskModule', {
   noTitle: 'A short summary of the problem is required to create a ticket.',
   noAccess: 'You do not have access to the helpdesk. Ask your helpdesk administrator.',
@@ -13,12 +13,6 @@ export const helpdeskModuleStrings = defineStrings('helpdeskModule', {
   notYourTicket: 'Ticket {0} was not found, or it is not one of your tickets.',
   fileUnreadable: '{0}: the content could not be read.',
   filesLeft: 'The ticket was created, but these files could not be added: {0}. You can add them in the helpdesk.',
-  questionLength: 'A question needs 3 to 2,000 characters.',
-
-  answerNotFound: 'The knowledge articles do not answer this question.',
-  answerArticles: 'These articles may help: {0}',
-  answerNoArticles: 'No matching article was found. You can create a ticket.',
-  answerSearchFailed: 'The search is not available at the moment. You can create a ticket.',
 
   fieldReference: 'Reference',
   fieldStatus: 'Status',

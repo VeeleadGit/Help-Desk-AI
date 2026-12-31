@@ -1,7 +1,7 @@
 import {
-  type AiConnectionKey, APP_SETTING_DESCRIPTIONS, APP_SETTING_KEYS, AppError, type AppSettingValues, type ISettingsMap, type IUserStateMap, type SettingKey, type UserStateKey
+  AppError, type ISettingsMap, type IUserStateMap, type SettingKey, type UserStateKey
 } from '../../domain';
-import type { IAiConnectionStore, IAiTarget, IAppSettingsStore, ISettingsStore, IUserStateStore } from '../contracts';
+import type { ISettingsStore, IUserStateStore } from '../contracts';
 import { guard } from './errors';
 import { type IRow, ListReader } from './ListReader';
 import { LIST, type ListName } from './listNames';
@@ -76,92 +76,6 @@ export class SharePointSettingsStore implements ISettingsStore {
 
   public write<K extends SettingKey>(key: K, value: ISettingsMap[K]): Promise<void> {
     return guard(() => this._list.write(key, value));
-  }
-}
-
-export class SharePointAiConnectionStore implements IAiConnectionStore {
-  private readonly _list: JsonList;
-
-  public constructor(private readonly _site: SharePointSite) {
-    this._list = new JsonList(_site, LIST.aiConnection, 'ConfigValue');
-  }
-
-  public getTarget(): Promise<IAiTarget> {
-    return guard(async () => {
-      const [site, web, library] = await Promise.all([
-        this._site.sp.site.select('Id')() as unknown as Promise<{ Id: string }>,
-        this._site.web.select('Id')() as unknown as Promise<{ Id: string }>,
-        this._site.getListInfo(LIST.knowledge)
-      ]);
-      return {
-        siteId: `${new URL(this._site.url).hostname},${toGuid(site.Id)},${toGuid(web.Id)}`.toLowerCase(),
-        libraryId: toGuid(library.id)
-      };
-    });
-  }
-
-  public read<T>(key: AiConnectionKey): Promise<T | undefined> {
-    return guard(() => this._list.read(key) as Promise<T | undefined>);
-  }
-
-  public write<T>(key: AiConnectionKey, value: T): Promise<void> {
-    return guard(() => this._list.write(key, value));
-  }
-
-  public remove(key: AiConnectionKey): Promise<void> {
-    return guard(() => this._list.remove(key));
-  }
-}
-
-function toGuid(value: string): string {
-  return value.replace(/[{}]/g, '').toLowerCase();
-}
-
-/** One row per value: Title is the name. The oldest row of a name counts, as in the other settings lists. */
-export class SharePointAppSettingsStore implements IAppSettingsStore {
-  private readonly _reader: ListReader<IJsonRow>;
-
-  public constructor(private readonly _site: SharePointSite) {
-    this._reader = new ListReader(_site, LIST.appSettings, ['Id', 'Title', 'SettingValue']);
-  }
-
-  public read(): Promise<AppSettingValues> {
-    return guard(async () => {
-      if (!(await this._site.getLists())[LIST.appSettings]) {
-        return {};
-      }
-      const values: AppSettingValues = {};
-      // Newest first, so the oldest row is written last.
-      (await this._reader.all({})).forEach(row => {
-        const key = APP_SETTING_KEYS.find(name => name === row.Title);
-        const value = row.SettingValue;
-        if (key) {
-          values[key] = typeof value === 'string' ? value.trim() : '';
-        }
-      });
-      return values;
-    });
-  }
-
-  public write(values: AppSettingValues): Promise<void> {
-    return guard(async () => {
-      const { items } = await this._site.getList(LIST.appSettings);
-      const rows = await this._reader.all({});
-      for (const key of Object.keys(values) as (keyof AppSettingValues)[]) {
-        const row = rows.filter(item => item.Title === key).pop();
-        const columns = { Title: key, SettingValue: values[key] ?? '' };
-        await (row ? items.getById(row.Id).update(columns) : items.add({ ...columns, SettingDescription: APP_SETTING_DESCRIPTIONS[key] }));
-      }
-    });
-  }
-
-  /** Setup: creates the rows that are missing, so that the list shows every name. `known` fills them; existing values stay. */
-  public async seed(known: AppSettingValues = {}): Promise<void> {
-    const present = new Set((await this._reader.all({})).map(row => row.Title));
-    const { items } = await this._site.getList(LIST.appSettings);
-    for (const key of APP_SETTING_KEYS.filter(name => !present.has(name))) {
-      await items.add({ Title: key, SettingValue: known[key] ?? '', SettingDescription: APP_SETTING_DESCRIPTIONS[key] });
-    }
   }
 }
 

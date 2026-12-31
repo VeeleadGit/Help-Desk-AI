@@ -42,27 +42,14 @@ describe('Other lists on SharePoint', () => {
       expect(days).toMatchObject({ Critical: { isAroundTheClock: true } });
       expect(branding).toBeUndefined();
       expect(world.server.requests.length - position).toBe(1);
-      await settings.write('branding', { productTitle: 'IT Desk', logoUrl: '', assistantName: '', colors: 'app' });
-      await settings.write('branding', { productTitle: 'Service Desk', logoUrl: '', assistantName: '', colors: 'app' });
+      await settings.write('branding', { productTitle: 'IT Desk', logoUrl: '', colors: 'app' });
+      await settings.write('branding', { productTitle: 'Service Desk', logoUrl: '', colors: 'app' });
       expect(await settings.read('branding')).toMatchObject({ productTitle: 'Service Desk' });
       const rows = world.server.list(LIST.config).items.filter(item => item.values.Title === 'branding');
       expect(rows).toHaveLength(1);
       rows[0].values.ConfigValue = '<div>{</div>';
       await expect(settings.read('branding')).rejects.toMatchObject({ code: 'validation' });
-      await expect(agent.data.settings.write('branding', { productTitle: 'x', logoUrl: '', assistantName: '', colors: 'app' })).rejects.toMatchObject({ code: 'access_denied' });
-    });
-
-    it('lets only the site owner change the AI connection', async () => {
-      const { aiConnection } = world.as(OWNER).data;
-      await aiConnection.write('connection', { endpoint: 'https://x.azurewebsites.net' });
-      expect(await requester.data.aiConnection.read('connection')).toEqual({ endpoint: 'https://x.azurewebsites.net' });
-      await expect(supervisor.data.aiConnection.write('connection', {})).rejects.toMatchObject({ code: 'access_denied' });
-      await aiConnection.remove('connection');
-      expect(await aiConnection.read('connection')).toBeUndefined();
-      expect(await requester.data.aiConnection.getTarget()).toEqual({
-        siteId: 'contoso.sharepoint.com,aaaaaaaa-0000-4000-8000-000000000001,bbbbbbbb-0000-4000-8000-000000000002',
-        libraryId: world.server.list(LIST.knowledge).id
-      });
+      await expect(agent.data.settings.write('branding', { productTitle: 'x', logoUrl: '', colors: 'app' })).rejects.toMatchObject({ code: 'access_denied' });
     });
 
     it('keeps the state of each person apart', async () => {
@@ -148,19 +135,6 @@ describe('Other lists on SharePoint', () => {
       expect((await supervisor.data.audit.query({ byEmail: 'nobody@example.com' })).items).toEqual([]);
       expect((await supervisor.data.audit.query({ range: { from: '2027-01-01T00:00:00Z' } })).items).toEqual([]);
       expect((await requester.data.audit.query({})).items).toEqual([]);
-    });
-
-    it('keeps one row per assistant session and empties old texts for good', async () => {
-      await requester.data.aiLog.save({ sessionId: "a'b", outcome: 'open', question: 'My password?' });
-      await requester.data.aiLog.save({ sessionId: "a'b", outcome: 'solved', answer: 'Reset it' });
-      await agent.data.aiLog.save({ sessionId: 'other', outcome: 'not_found' });
-      expect((await agent.data.aiLog.query({})).items).toHaveLength(1);
-      const { items } = await supervisor.data.aiLog.query({ outcomes: ['solved'] });
-      expect(items).toEqual([expect.objectContaining({ question: 'My password?', answer: 'Reset it', outcome: 'solved', requester: expect.objectContaining({ email: REQUESTER }) })]);
-      expect(items[0].endedAt).toBeDefined();
-      expect(await supervisor.data.aiLog.clearTextBefore('2026-01-01T00:00:00Z')).toBe(0);
-      expect(await supervisor.data.aiLog.clearTextBefore('2027-01-01T00:00:00Z')).toBe(1);
-      expect((await supervisor.data.aiLog.query({ outcomes: ['solved'] })).items[0]).toMatchObject({ question: '', answer: '' });
     });
   });
 });

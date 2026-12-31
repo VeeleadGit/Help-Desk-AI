@@ -16,7 +16,7 @@ interface IDemoBarProps {
 
 /** Controls of the demo, above the app and clearly not a part of it. */
 export const DemoBar: React.FC<IDemoBarProps> = ({ options, people, now, message, onChange, onSkip, onReset }) => {
-  const choice = <K extends 'theme' | 'language' | 'site' | 'ai' | 'network'>(key: K, label: string, values: Record<IDemoOptions[K], string>): React.ReactElement => (
+  const choice = <K extends 'theme' | 'language' | 'site' | 'network'>(key: K, label: string, values: Record<IDemoOptions[K], string>): React.ReactElement => (
     <label>
       {label}
       <select data-demo={key} value={options[key]} onChange={event => onChange({ [key]: event.target.value })}>
@@ -44,7 +44,6 @@ export const DemoBar: React.FC<IDemoBarProps> = ({ options, people, now, message
           {choice('language', texts.language, texts.languages)}
           {choice('network', texts.network, texts.networks)}
           {choice('site', `${texts.start} *`, texts.starts)}
-          {choice('ai', `${texts.ai} *`, texts.aiStates)}
           <div className={styles.clock}>
             <span>{texts.clock}: <time dateTime={now.toISOString()}>{now.toLocaleString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</time></span>
             <button type="button" onClick={() => onSkip(1)}>{texts.addHour}</button>

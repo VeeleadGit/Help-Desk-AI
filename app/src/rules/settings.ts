@@ -67,27 +67,7 @@ export interface INotificationSettings {
   sendEmail: boolean;
 }
 
-export interface IAssistantSettings {
-  fileUploadLimit: number;
-  storeQuestions: boolean;
-  storeQuestionsDays: number;
-}
-
-export interface IAiPause {
-  paused: boolean;
-  by?: string;
-  at?: string;
-  reason?: string;
-}
-
-/** Last removal of stored assistant questions that were older than the setting allows. */
-export interface IAiTextCleanup {
-  lastRunAt?: string;
-  by?: string;
-  removed: number;
-}
-
-/** Not used since version 2.0, when the AI index was removed. */
+/** Not used since version 2.0. */
 export interface IIndexCleanup {
   itemIds: number[];
 }
@@ -96,13 +76,7 @@ export interface IBranding {
   /** Empty = the product name. */
   productTitle: string;
   logoUrl: string;
-  assistantName: string;
   colors: 'app' | 'site';
-}
-
-export interface IAssistantTexts {
-  /** Texts shown while the assistant works. Empty = the standard texts. */
-  loading: string[];
 }
 
 export interface ISchemaVersion {
@@ -121,12 +95,8 @@ export interface IRuleSettings {
   merge_settings: IMergeSettings;
   pending_user: IPendingSettings;
   notification_rules: INotificationSettings;
-  aibot_settings: IAssistantSettings;
-  ai_pause: IAiPause;
   index_cleanup: IIndexCleanup;
-  ai_text_cleanup: IAiTextCleanup;
   branding: IBranding;
-  assistant_texts: IAssistantTexts;
   schemaVersion: ISchemaVersion;
 }
 export type RuleSettingKey = keyof IRuleSettings;
@@ -158,12 +128,8 @@ export function defaultSettings(): IRuleSettings {
     merge_settings: { enabled: true, maxPerGroup: 10 },
     pending_user: { enabled: true, autoCloseHours: 120, reminder1Hours: 24, reminder2Hours: 72 },
     notification_rules: { rules: defaultNotificationRules(), sendEmail: true },
-    aibot_settings: { fileUploadLimit: 5, storeQuestions: false, storeQuestionsDays: 30 },
-    ai_pause: { paused: false },
     index_cleanup: { itemIds: [] },
-    ai_text_cleanup: { removed: 0 },
-    branding: { productTitle: '', logoUrl: '', assistantName: '', colors: 'app' },
-    assistant_texts: { loading: [] },
+    branding: { productTitle: '', logoUrl: '', colors: 'app' },
     schemaVersion: { version: 0 }
   };
 }
@@ -347,35 +313,14 @@ const readers: SettingReaders = {
     });
     return { rules, sendEmail: source.addedFlag('sendEmail', fallback.sendEmail) };
   },
-  aibot_settings: (source, fallback) => ({
-    fileUploadLimit: source.number('fileUploadLimit', fallback.fileUploadLimit, 0),
-    storeQuestions: source.flag('storeQuestions', fallback.storeQuestions),
-    storeQuestionsDays: source.number('storeQuestionsDays', fallback.storeQuestionsDays, 1)
-  }),
-  ai_pause: (source, fallback) => ({
-    paused: source.flag('paused', fallback.paused),
-    by: source.optionalText('by'),
-    at: source.optionalText('at'),
-    reason: source.optionalText('reason')
-  }),
   index_cleanup: (source, fallback) => ({
     itemIds: source.list('itemIds', fallback.itemIds, value => (typeof value === 'number' && value > 0 ? value : undefined))
-  }),
-  ai_text_cleanup: (source, fallback) => ({
-    lastRunAt: source.optionalText('lastRunAt'),
-    by: source.optionalText('by'),
-    removed: source.number('removed', fallback.removed, 0)
   }),
   branding: (source, fallback) => ({
     productTitle: source.text('productTitle', fallback.productTitle),
     logoUrl: source.pick('logoUrl', fallback.logoUrl, isSafeImageAddress),
-    assistantName: source.text('assistantName', fallback.assistantName),
     // Added later: a value saved before is complete without it.
     colors: source.optionalText('colors') === 'site' ? 'site' : fallback.colors
-  }),
-  assistant_texts: (source, fallback) => ({
-    loading: source.list('loading', fallback.loading, value =>
-      (typeof value === 'string' && value.trim() ? value.trim() : undefined))
   }),
   schemaVersion: (source, fallback) => ({
     version: source.number('version', fallback.version, 0),

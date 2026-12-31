@@ -48,7 +48,7 @@ export const Limits: React.FC = () => (
     <summary>{strings.limitsTitle}</summary>
     <ol className={styles.list}>
       {[
-        strings.limit1, strings.limit2, strings.limit3, strings.limit4, strings.limit5, strings.limit6, strings.limit7, strings.limit8
+        strings.limit1, strings.limit2, strings.limit3, strings.limit4, strings.limit5
       ].map(text => <li key={text}>{text}</li>)}
     </ol>
   </details>

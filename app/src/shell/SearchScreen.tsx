@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { AsyncView, EmptyState, ErrorMessage, Page, Row, Rows, Section, StatusBadge, useAsync } from '../components';
-import { AskInstead } from '../features/assistant';
 import { format, shellStrings } from '../loc';
 import { parseRefNumber } from '../rules';
 import { useApp } from './context';
@@ -22,7 +21,7 @@ const SearchScreen: React.FC = () => {
   const isNothingFound = tickets.data?.length === 0 && articles.data?.length === 0 && !tickets.isLoading && !articles.isLoading;
 
   return (
-    <Page title={format(shellStrings.searchTitle, text)} commands={<AskInstead text={text} />}>
+    <Page title={format(shellStrings.searchTitle, text)}>
       {isNothingFound ? (
         <EmptyState icon="Search" title={format(shellStrings.searchNoResults, text)} text={shellStrings.searchHint} />
       ) : (

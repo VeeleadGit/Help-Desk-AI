@@ -11,7 +11,6 @@ Owner of this file: Technical lead (tl), who also owns the whole solution since 
 | **jr** | `src/features/requester` `src/features/knowledgeReader` | Requester home, my tickets, new ticket, requester's ticket view; article list and reader for all roles |
 | **fe1** | `src/features/ticketDetail` `src/features/agent` | Staff ticket detail; agent dashboard, queues (also "all tickets" for supervisors), agent reports |
 | **fe2** | `src/features/supervisor` | Supervisor dashboard, agent performance, SLA breach, reports, analytics, audit log |
-| **ai** | `src/ai` `src/features/assistant` `src/features/aiAdmin` | AI client, codes, session handling, assistant panel, Azure AI section |
 | **int** | `../demo` | Demo host, sample data, localisation check |
 | **doc** | `docs`, `README.md` | Guides |
 
@@ -54,7 +53,6 @@ features (screens)  ->  services (business functions)  ->  data stores  ->  Shar
 | `/reports` | agent | fe1 | 50 |
 | `/performance`, `/due-dates`, `/analytics`, `/reports`, `/audit` | supervisor | fe2 | 55, 25, 50, 60, 70 |
 | `/configuration` | supervisor | spfx | 90 |
-| `/ai` | supervisor who is also site owner (`isVisible`) | ai | 95 |
 | `/setup` | supervisor who is also site owner (`isVisible`) | spfx | 100 |
 | `/notifications` | all | tl | - (opened by the bell) |
 | `/licences` | all | tl | - (link in the footer) |
@@ -63,11 +61,11 @@ The menu has four groups: `nav.group` is `work`, `knowledge`, `reports` or `admi
 
 The ticket list of staff reads its rows from the address: `/tickets?queue=...` with `queue` = `mine`, `others` (agent), `assigned`, `open`, `breached` (supervisor), `unassigned`, `resolved`, `linked`, `spam` (both), `waiting` (open tickets in Pending); optional `status`, `priority`, `category` (ID), `agent` (user ID, supervisor), `from`, `to` (`2026-12-01`), `q`, `sort`, `desc=1`. Unknown values are ignored.
 The confirmation link of a ticket raised for somebody else is `#/requester/tickets/new?confirm=HD-12`: jr shows it and calls `confirmRaisedTicket`.
-Ticket form values from the assistant or a confirmation link travel through `src/services/ticketDraft.ts`, never in the address.
+Ticket form values from an article, the quick help or a confirmation link travel through `src/services/ticketDraft.ts`, never in the address.
 
 ### Connection points
 
-All areas are written and connected. `createSharePointData` has never run against a real SharePoint site. The library for a separate chatbot is described in `src/libraries/helpdeskModule/README.md`.
+All areas are written and connected. `createSharePointData` has never run against a real SharePoint site. The library for other web parts is described in `src/libraries/helpdeskModule/README.md`.
 
 The demo and tests start the app with `createMemoryData`, `MemoryProvisioner` and `createAppParts`; see `src/testing/harness.ts`.
 Articles in the seed can have `versions` and `readableBy`.
@@ -94,7 +92,6 @@ Colours, spacing and sizes: CSS variables `--hd-*` from `src/components/theme.ts
 | `npm run release` | Package, browser check, demo and hash in `../release` |
 | `npm run notices` | Writes the licence texts of included libraries for the page "Third-party licenses". Needed after a change of packages; the release stops without it |
 | `npm run release-check` | Refuses a package that still has placeholders |
-| `npm run generate:api` | Types from the API contract (ai) |
 
 `npm run build` cleans shared output folders: not while others work. Do not run `npm install`; ask tl for a package.
 

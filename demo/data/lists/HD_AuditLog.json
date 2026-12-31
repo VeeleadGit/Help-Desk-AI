@@ -3425,22 +3425,6 @@
   },
   {
     "Id": 215,
-    "Title": "AI Connected: Azure backend",
-    "Action": "AI Connected",
-    "OldValue": "",
-    "NewValue": "Connected",
-    "ActionDetails": "Azure backend",
-    "ActionDate": "2026-10-26T14:05:00.000Z",
-    "ActionById": 51,
-    "TicketId": null,
-    "KBArticleId": null,
-    "KBArticleKey": "",
-    "AuthorId": 51,
-    "Created": "2026-10-26T14:05:00.000Z",
-    "TicketRef": null
-  },
-  {
-    "Id": 216,
     "Title": "Created: HD-32",
     "Action": "Created",
     "OldValue": "",
@@ -3456,7 +3440,7 @@
     "TicketRef": 32
   },
   {
-    "Id": 217,
+    "Id": 216,
     "Title": "Assigned: HD-32",
     "Action": "Assigned",
     "OldValue": "",
@@ -3472,7 +3456,7 @@
     "TicketRef": 32
   },
   {
-    "Id": 218,
+    "Id": 217,
     "Title": "StatusChanged: HD-32",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -3488,7 +3472,7 @@
     "TicketRef": 32
   },
   {
-    "Id": 219,
+    "Id": 218,
     "Title": "StatusChanged: HD-32",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -3504,7 +3488,7 @@
     "TicketRef": 32
   },
   {
-    "Id": 220,
+    "Id": 219,
     "Title": "FieldChanged: HD-32",
     "Action": "FieldChanged",
     "OldValue": "High",
@@ -3520,7 +3504,7 @@
     "TicketRef": 32
   },
   {
-    "Id": 221,
+    "Id": 220,
     "Title": "Resolved: HD-32",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -3536,23 +3520,7 @@
     "TicketRef": 32
   },
   {
-    "Id": 222,
-    "Title": "AI State Changed: Assistant",
-    "Action": "AI State Changed",
-    "OldValue": "admins",
-    "NewValue": "everyone",
-    "ActionDetails": "Assistant",
-    "ActionDate": "2026-10-28T08:00:00.000Z",
-    "ActionById": 41,
-    "TicketId": null,
-    "KBArticleId": null,
-    "KBArticleKey": "",
-    "AuthorId": 41,
-    "Created": "2026-10-28T08:00:00.000Z",
-    "TicketRef": null
-  },
-  {
-    "Id": 223,
+    "Id": 221,
     "Title": "StatusChanged: HD-32",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -3568,7 +3536,7 @@
     "TicketRef": 32
   },
   {
-    "Id": 224,
+    "Id": 222,
     "Title": "Submitted for Approval: Headset noise after an update",
     "Action": "Submitted for Approval",
     "OldValue": "",
@@ -3584,7 +3552,7 @@
     "TicketRef": null
   },
   {
-    "Id": 225,
+    "Id": 223,
     "Title": "Rejected / Returned: Headset noise after an update",
     "Action": "Rejected / Returned",
     "OldValue": "In Review",
@@ -3600,7 +3568,7 @@
     "TicketRef": null
   },
   {
-    "Id": 226,
+    "Id": 224,
     "Title": "Created: HD-33",
     "Action": "Created",
     "OldValue": "",
@@ -3616,7 +3584,7 @@
     "TicketRef": 33
   },
   {
-    "Id": 227,
+    "Id": 225,
     "Title": "Assigned: HD-33",
     "Action": "Assigned",
     "OldValue": "",
@@ -3632,7 +3600,7 @@
     "TicketRef": 33
   },
   {
-    "Id": 228,
+    "Id": 226,
     "Title": "StatusChanged: HD-33",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -3648,12 +3616,12 @@
     "TicketRef": 33
   },
   {
-    "Id": 229,
+    "Id": 227,
     "Title": "Created: HD-34",
     "Action": "Created",
     "OldValue": "",
     "NewValue": "New",
-    "ActionDetails": "Created through Assistant",
+    "ActionDetails": "Created through Portal",
     "ActionDate": "2026-11-02T08:20:00.000Z",
     "ActionById": 12,
     "TicketId": 34,
@@ -3664,7 +3632,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 230,
+    "Id": 228,
     "Title": "Assigned: HD-34",
     "Action": "Assigned",
     "OldValue": "",
@@ -3680,7 +3648,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 231,
+    "Id": 229,
     "Title": "StatusChanged: HD-34",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -3696,7 +3664,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 232,
+    "Id": 230,
     "Title": "StatusChanged: HD-34",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -3712,7 +3680,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 233,
+    "Id": 231,
     "Title": "Resolved: HD-33",
     "Action": "Resolved",
     "OldValue": "Assigned",
@@ -3728,7 +3696,7 @@
     "TicketRef": 33
   },
   {
-    "Id": 234,
+    "Id": 232,
     "Title": "StatusChanged: HD-34",
     "Action": "StatusChanged",
     "OldValue": "InProgress",
@@ -3744,7 +3712,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 235,
+    "Id": 233,
     "Title": "StatusChanged: HD-34",
     "Action": "StatusChanged",
     "OldValue": "Pending",
@@ -3760,7 +3728,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 236,
+    "Id": 234,
     "Title": "Resolved: HD-34",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -3776,7 +3744,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 237,
+    "Id": 235,
     "Title": "Submitted for Approval: Reset the VPN client after a password change",
     "Action": "Submitted for Approval",
     "OldValue": "Published",
@@ -3792,7 +3760,7 @@
     "TicketRef": null
   },
   {
-    "Id": 238,
+    "Id": 236,
     "Title": "StatusChanged: HD-34",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -3808,7 +3776,7 @@
     "TicketRef": 34
   },
   {
-    "Id": 239,
+    "Id": 237,
     "Title": "Approved / Published: Reset the VPN client after a password change",
     "Action": "Approved / Published",
     "OldValue": "In Review",
@@ -3824,7 +3792,7 @@
     "TicketRef": null
   },
   {
-    "Id": 240,
+    "Id": 238,
     "Title": "StatusChanged: HD-33",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -3840,7 +3808,7 @@
     "TicketRef": 33
   },
   {
-    "Id": 241,
+    "Id": 239,
     "Title": "Approved / Published: Restore a deleted file or folder",
     "Action": "Approved / Published",
     "OldValue": "",
@@ -3856,7 +3824,7 @@
     "TicketRef": null
   },
   {
-    "Id": 242,
+    "Id": 240,
     "Title": "Created: HD-35",
     "Action": "Created",
     "OldValue": "",
@@ -3872,7 +3840,7 @@
     "TicketRef": 35
   },
   {
-    "Id": 243,
+    "Id": 241,
     "Title": "Assigned: HD-35",
     "Action": "Assigned",
     "OldValue": "",
@@ -3888,7 +3856,7 @@
     "TicketRef": 35
   },
   {
-    "Id": 244,
+    "Id": 242,
     "Title": "StatusChanged: HD-35",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -3904,7 +3872,7 @@
     "TicketRef": 35
   },
   {
-    "Id": 245,
+    "Id": 243,
     "Title": "StatusChanged: HD-35",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -3920,7 +3888,7 @@
     "TicketRef": 35
   },
   {
-    "Id": 246,
+    "Id": 244,
     "Title": "Created: HD-36",
     "Action": "Created",
     "OldValue": "",
@@ -3936,7 +3904,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 247,
+    "Id": 245,
     "Title": "Assigned: HD-36",
     "Action": "Assigned",
     "OldValue": "",
@@ -3952,7 +3920,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 248,
+    "Id": 246,
     "Title": "StatusChanged: HD-36",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -3968,7 +3936,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 249,
+    "Id": 247,
     "Title": "Resolved: HD-35",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -3984,7 +3952,7 @@
     "TicketRef": 35
   },
   {
-    "Id": 250,
+    "Id": 248,
     "Title": "Approved / Published: Scan to a searchable PDF",
     "Action": "Approved / Published",
     "OldValue": "",
@@ -4000,7 +3968,7 @@
     "TicketRef": null
   },
   {
-    "Id": 251,
+    "Id": 249,
     "Title": "StatusChanged: HD-35",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4016,7 +3984,7 @@
     "TicketRef": 35
   },
   {
-    "Id": 252,
+    "Id": 250,
     "Title": "StatusChanged: HD-36",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4032,7 +4000,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 253,
+    "Id": 251,
     "Title": "Created: HD-37",
     "Action": "Created",
     "OldValue": "",
@@ -4048,7 +4016,7 @@
     "TicketRef": 37
   },
   {
-    "Id": 254,
+    "Id": 252,
     "Title": "Assigned: HD-37",
     "Action": "Assigned",
     "OldValue": "",
@@ -4064,7 +4032,7 @@
     "TicketRef": 37
   },
   {
-    "Id": 255,
+    "Id": 253,
     "Title": "StatusChanged: HD-37",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4080,7 +4048,7 @@
     "TicketRef": 37
   },
   {
-    "Id": 256,
+    "Id": 254,
     "Title": "StatusChanged: HD-36",
     "Action": "StatusChanged",
     "OldValue": "InProgress",
@@ -4096,7 +4064,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 257,
+    "Id": 255,
     "Title": "StatusChanged: HD-37",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4112,7 +4080,7 @@
     "TicketRef": 37
   },
   {
-    "Id": 258,
+    "Id": 256,
     "Title": "Created: HD-38",
     "Action": "Created",
     "OldValue": "",
@@ -4128,7 +4096,7 @@
     "TicketRef": 38
   },
   {
-    "Id": 259,
+    "Id": 257,
     "Title": "Assigned: HD-38",
     "Action": "Assigned",
     "OldValue": "",
@@ -4144,7 +4112,7 @@
     "TicketRef": 38
   },
   {
-    "Id": 260,
+    "Id": 258,
     "Title": "StatusChanged: HD-38",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4160,7 +4128,7 @@
     "TicketRef": 38
   },
   {
-    "Id": 261,
+    "Id": 259,
     "Title": "StatusChanged: HD-36",
     "Action": "StatusChanged",
     "OldValue": "Pending",
@@ -4176,7 +4144,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 262,
+    "Id": 260,
     "Title": "Resolved: HD-36",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4192,7 +4160,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 263,
+    "Id": 261,
     "Title": "Escalated: HD-37",
     "Action": "Escalated",
     "OldValue": "InProgress",
@@ -4208,7 +4176,7 @@
     "TicketRef": 37
   },
   {
-    "Id": 264,
+    "Id": 262,
     "Title": "StatusChanged: HD-36",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4224,7 +4192,7 @@
     "TicketRef": 36
   },
   {
-    "Id": 265,
+    "Id": 263,
     "Title": "StatusChanged: HD-38",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4240,7 +4208,7 @@
     "TicketRef": 38
   },
   {
-    "Id": 266,
+    "Id": 264,
     "Title": "AttachmentUploaded: HD-38",
     "Action": "AttachmentUploaded",
     "OldValue": "",
@@ -4256,7 +4224,7 @@
     "TicketRef": 38
   },
   {
-    "Id": 267,
+    "Id": 265,
     "Title": "Resolved: HD-38",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4272,7 +4240,7 @@
     "TicketRef": 38
   },
   {
-    "Id": 268,
+    "Id": 266,
     "Title": "Resolved: HD-37",
     "Action": "Resolved",
     "OldValue": "Escalated",
@@ -4288,7 +4256,7 @@
     "TicketRef": 37
   },
   {
-    "Id": 269,
+    "Id": 267,
     "Title": "StatusChanged: HD-38",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4304,7 +4272,7 @@
     "TicketRef": 38
   },
   {
-    "Id": 270,
+    "Id": 268,
     "Title": "StatusChanged: HD-37",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4320,7 +4288,7 @@
     "TicketRef": 37
   },
   {
-    "Id": 271,
+    "Id": 269,
     "Title": "Created: HD-39",
     "Action": "Created",
     "OldValue": "",
@@ -4336,7 +4304,7 @@
     "TicketRef": 39
   },
   {
-    "Id": 272,
+    "Id": 270,
     "Title": "Assigned: HD-39",
     "Action": "Assigned",
     "OldValue": "",
@@ -4352,7 +4320,7 @@
     "TicketRef": 39
   },
   {
-    "Id": 273,
+    "Id": 271,
     "Title": "StatusChanged: HD-39",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4368,7 +4336,7 @@
     "TicketRef": 39
   },
   {
-    "Id": 274,
+    "Id": 272,
     "Title": "StatusChanged: HD-39",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4384,7 +4352,7 @@
     "TicketRef": 39
   },
   {
-    "Id": 275,
+    "Id": 273,
     "Title": "Created: HD-40",
     "Action": "Created",
     "OldValue": "",
@@ -4400,7 +4368,7 @@
     "TicketRef": 40
   },
   {
-    "Id": 276,
+    "Id": 274,
     "Title": "Assigned: HD-40",
     "Action": "Assigned",
     "OldValue": "",
@@ -4416,7 +4384,7 @@
     "TicketRef": 40
   },
   {
-    "Id": 277,
+    "Id": 275,
     "Title": "StatusChanged: HD-40",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4432,7 +4400,7 @@
     "TicketRef": 40
   },
   {
-    "Id": 278,
+    "Id": 276,
     "Title": "Approved / Published: Create guest Wi-Fi codes",
     "Action": "Approved / Published",
     "OldValue": "Published",
@@ -4448,7 +4416,7 @@
     "TicketRef": null
   },
   {
-    "Id": 279,
+    "Id": 277,
     "Title": "Resolved: HD-39",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4464,7 +4432,7 @@
     "TicketRef": 39
   },
   {
-    "Id": 280,
+    "Id": 278,
     "Title": "StatusChanged: HD-40",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4480,7 +4448,7 @@
     "TicketRef": 40
   },
   {
-    "Id": 281,
+    "Id": 279,
     "Title": "StatusChanged: HD-39",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4496,7 +4464,7 @@
     "TicketRef": 39
   },
   {
-    "Id": 282,
+    "Id": 280,
     "Title": "Resolved: HD-40",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4512,7 +4480,7 @@
     "TicketRef": 40
   },
   {
-    "Id": 283,
+    "Id": 281,
     "Title": "StatusChanged: HD-40",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4528,7 +4496,7 @@
     "TicketRef": 40
   },
   {
-    "Id": 284,
+    "Id": 282,
     "Title": "Created: HD-41",
     "Action": "Created",
     "OldValue": "",
@@ -4544,7 +4512,7 @@
     "TicketRef": 41
   },
   {
-    "Id": 285,
+    "Id": 283,
     "Title": "Assigned: HD-41",
     "Action": "Assigned",
     "OldValue": "",
@@ -4560,7 +4528,7 @@
     "TicketRef": 41
   },
   {
-    "Id": 286,
+    "Id": 284,
     "Title": "StatusChanged: HD-41",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4576,7 +4544,7 @@
     "TicketRef": 41
   },
   {
-    "Id": 287,
+    "Id": 285,
     "Title": "StatusChanged: HD-41",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4592,7 +4560,7 @@
     "TicketRef": 41
   },
   {
-    "Id": 288,
+    "Id": 286,
     "Title": "Created: HD-42",
     "Action": "Created",
     "OldValue": "",
@@ -4608,7 +4576,7 @@
     "TicketRef": 42
   },
   {
-    "Id": 289,
+    "Id": 287,
     "Title": "FieldChanged: HD-41",
     "Action": "FieldChanged",
     "OldValue": "",
@@ -4624,7 +4592,7 @@
     "TicketRef": 41
   },
   {
-    "Id": 290,
+    "Id": 288,
     "Title": "Created: HD-43",
     "Action": "Created",
     "OldValue": "",
@@ -4640,7 +4608,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 291,
+    "Id": 289,
     "Title": "Assigned: HD-43",
     "Action": "Assigned",
     "OldValue": "",
@@ -4656,7 +4624,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 292,
+    "Id": 290,
     "Title": "StatusChanged: HD-43",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4672,7 +4640,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 293,
+    "Id": 291,
     "Title": "Resolved: HD-41",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4688,7 +4656,7 @@
     "TicketRef": 41
   },
   {
-    "Id": 294,
+    "Id": 292,
     "Title": "StatusChanged: HD-43",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4704,7 +4672,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 295,
+    "Id": 293,
     "Title": "StatusChanged: HD-43",
     "Action": "StatusChanged",
     "OldValue": "InProgress",
@@ -4720,7 +4688,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 296,
+    "Id": 294,
     "Title": "StatusChanged: HD-41",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4736,7 +4704,7 @@
     "TicketRef": 41
   },
   {
-    "Id": 297,
+    "Id": 295,
     "Title": "StatusChanged: HD-43",
     "Action": "StatusChanged",
     "OldValue": "Pending",
@@ -4752,7 +4720,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 298,
+    "Id": 296,
     "Title": "Created: HD-44",
     "Action": "Created",
     "OldValue": "",
@@ -4768,7 +4736,7 @@
     "TicketRef": 44
   },
   {
-    "Id": 299,
+    "Id": 297,
     "Title": "Assigned: HD-44",
     "Action": "Assigned",
     "OldValue": "",
@@ -4784,7 +4752,7 @@
     "TicketRef": 44
   },
   {
-    "Id": 300,
+    "Id": 298,
     "Title": "StatusChanged: HD-44",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4800,7 +4768,7 @@
     "TicketRef": 44
   },
   {
-    "Id": 301,
+    "Id": 299,
     "Title": "StatusChanged: HD-44",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -4816,7 +4784,7 @@
     "TicketRef": 44
   },
   {
-    "Id": 302,
+    "Id": 300,
     "Title": "UrgentComment: HD-44",
     "Action": "UrgentComment",
     "OldValue": "",
@@ -4832,7 +4800,7 @@
     "TicketRef": 44
   },
   {
-    "Id": 303,
+    "Id": 301,
     "Title": "Resolved: HD-44",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4848,7 +4816,7 @@
     "TicketRef": 44
   },
   {
-    "Id": 304,
+    "Id": 302,
     "Title": "StatusChanged: HD-44",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4864,7 +4832,7 @@
     "TicketRef": 44
   },
   {
-    "Id": 305,
+    "Id": 303,
     "Title": "Resolved: HD-43",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4880,7 +4848,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 306,
+    "Id": 304,
     "Title": "Reopened: HD-43",
     "Action": "Reopened",
     "OldValue": "Resolved",
@@ -4896,7 +4864,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 307,
+    "Id": 305,
     "Title": "StatusChanged: HD-43",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4912,7 +4880,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 308,
+    "Id": 306,
     "Title": "Resolved: HD-43",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -4928,7 +4896,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 309,
+    "Id": 307,
     "Title": "Created: HD-45",
     "Action": "Created",
     "OldValue": "",
@@ -4944,7 +4912,7 @@
     "TicketRef": 45
   },
   {
-    "Id": 310,
+    "Id": 308,
     "Title": "Assigned: HD-45",
     "Action": "Assigned",
     "OldValue": "",
@@ -4960,7 +4928,7 @@
     "TicketRef": 45
   },
   {
-    "Id": 311,
+    "Id": 309,
     "Title": "StatusChanged: HD-45",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -4976,7 +4944,7 @@
     "TicketRef": 45
   },
   {
-    "Id": 312,
+    "Id": 310,
     "Title": "StatusChanged: HD-43",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -4992,7 +4960,7 @@
     "TicketRef": 43
   },
   {
-    "Id": 313,
+    "Id": 311,
     "Title": "StatusChanged: HD-45",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5008,12 +4976,12 @@
     "TicketRef": 45
   },
   {
-    "Id": 314,
+    "Id": 312,
     "Title": "Created: HD-46",
     "Action": "Created",
     "OldValue": "",
     "NewValue": "New",
-    "ActionDetails": "Created through Assistant",
+    "ActionDetails": "Created through Portal",
     "ActionDate": "2026-12-01T09:25:00.000Z",
     "ActionById": 11,
     "TicketId": 46,
@@ -5024,7 +4992,7 @@
     "TicketRef": 46
   },
   {
-    "Id": 315,
+    "Id": 313,
     "Title": "Assigned: HD-46",
     "Action": "Assigned",
     "OldValue": "",
@@ -5040,7 +5008,7 @@
     "TicketRef": 46
   },
   {
-    "Id": 316,
+    "Id": 314,
     "Title": "StatusChanged: HD-46",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5056,7 +5024,7 @@
     "TicketRef": 46
   },
   {
-    "Id": 317,
+    "Id": 315,
     "Title": "StatusChanged: HD-46",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5072,7 +5040,7 @@
     "TicketRef": 46
   },
   {
-    "Id": 318,
+    "Id": 316,
     "Title": "Resolved: HD-45",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -5088,7 +5056,7 @@
     "TicketRef": 45
   },
   {
-    "Id": 319,
+    "Id": 317,
     "Title": "Resolved: HD-46",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -5104,7 +5072,7 @@
     "TicketRef": 46
   },
   {
-    "Id": 320,
+    "Id": 318,
     "Title": "StatusChanged: HD-45",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -5120,7 +5088,7 @@
     "TicketRef": 45
   },
   {
-    "Id": 321,
+    "Id": 319,
     "Title": "StatusChanged: HD-46",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -5136,7 +5104,7 @@
     "TicketRef": 46
   },
   {
-    "Id": 322,
+    "Id": 320,
     "Title": "Created: HD-47",
     "Action": "Created",
     "OldValue": "",
@@ -5152,7 +5120,7 @@
     "TicketRef": 47
   },
   {
-    "Id": 323,
+    "Id": 321,
     "Title": "Assigned: HD-47",
     "Action": "Assigned",
     "OldValue": "",
@@ -5168,7 +5136,7 @@
     "TicketRef": 47
   },
   {
-    "Id": 324,
+    "Id": 322,
     "Title": "StatusChanged: HD-47",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5184,7 +5152,7 @@
     "TicketRef": 47
   },
   {
-    "Id": 325,
+    "Id": 323,
     "Title": "StatusChanged: HD-47",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5200,7 +5168,7 @@
     "TicketRef": 47
   },
   {
-    "Id": 326,
+    "Id": 324,
     "Title": "Resolved: HD-47",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -5216,7 +5184,7 @@
     "TicketRef": 47
   },
   {
-    "Id": 327,
+    "Id": 325,
     "Title": "Created: HD-48",
     "Action": "Created",
     "OldValue": "",
@@ -5232,7 +5200,7 @@
     "TicketRef": 48
   },
   {
-    "Id": 328,
+    "Id": 326,
     "Title": "Assigned: HD-48",
     "Action": "Assigned",
     "OldValue": "",
@@ -5248,7 +5216,7 @@
     "TicketRef": 48
   },
   {
-    "Id": 329,
+    "Id": 327,
     "Title": "StatusChanged: HD-48",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5264,7 +5232,7 @@
     "TicketRef": 48
   },
   {
-    "Id": 330,
+    "Id": 328,
     "Title": "StatusChanged: HD-48",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5280,7 +5248,7 @@
     "TicketRef": 48
   },
   {
-    "Id": 331,
+    "Id": 329,
     "Title": "Config Updated: sla_config: holidays",
     "Action": "Config Updated",
     "OldValue": "[\"2026-08-31\",\"2026-12-25\",\"2026-12-28\"]",
@@ -5296,7 +5264,7 @@
     "TicketRef": null
   },
   {
-    "Id": 332,
+    "Id": 330,
     "Title": "Resolved: HD-48",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -5312,7 +5280,7 @@
     "TicketRef": 48
   },
   {
-    "Id": 333,
+    "Id": 331,
     "Title": "StatusChanged: HD-47",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -5328,7 +5296,7 @@
     "TicketRef": 47
   },
   {
-    "Id": 334,
+    "Id": 332,
     "Title": "StatusChanged: HD-48",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -5344,7 +5312,7 @@
     "TicketRef": 48
   },
   {
-    "Id": 335,
+    "Id": 333,
     "Title": "Created: HD-49",
     "Action": "Created",
     "OldValue": "",
@@ -5360,7 +5328,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 336,
+    "Id": 334,
     "Title": "Assigned: HD-49",
     "Action": "Assigned",
     "OldValue": "",
@@ -5376,7 +5344,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 337,
+    "Id": 335,
     "Title": "StatusChanged: HD-49",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5392,7 +5360,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 338,
+    "Id": 336,
     "Title": "StatusChanged: HD-49",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5408,7 +5376,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 339,
+    "Id": 337,
     "Title": "StatusChanged: HD-49",
     "Action": "StatusChanged",
     "OldValue": "InProgress",
@@ -5424,7 +5392,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 340,
+    "Id": 338,
     "Title": "StatusChanged: HD-49",
     "Action": "StatusChanged",
     "OldValue": "Pending",
@@ -5440,7 +5408,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 341,
+    "Id": 339,
     "Title": "Resolved: HD-49",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -5456,7 +5424,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 342,
+    "Id": 340,
     "Title": "StatusChanged: HD-49",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -5472,7 +5440,7 @@
     "TicketRef": 49
   },
   {
-    "Id": 343,
+    "Id": 341,
     "Title": "Draft Created: Laptop care tips",
     "Action": "Draft Created",
     "OldValue": "",
@@ -5488,7 +5456,7 @@
     "TicketRef": null
   },
   {
-    "Id": 344,
+    "Id": 342,
     "Title": "Created: HD-50",
     "Action": "Created",
     "OldValue": "",
@@ -5504,7 +5472,7 @@
     "TicketRef": 50
   },
   {
-    "Id": 345,
+    "Id": 343,
     "Title": "Assigned: HD-50",
     "Action": "Assigned",
     "OldValue": "",
@@ -5520,7 +5488,7 @@
     "TicketRef": 50
   },
   {
-    "Id": 346,
+    "Id": 344,
     "Title": "StatusChanged: HD-50",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5536,7 +5504,7 @@
     "TicketRef": 50
   },
   {
-    "Id": 347,
+    "Id": 345,
     "Title": "AttachmentUploaded: HD-50",
     "Action": "AttachmentUploaded",
     "OldValue": "",
@@ -5552,7 +5520,7 @@
     "TicketRef": 50
   },
   {
-    "Id": 348,
+    "Id": 346,
     "Title": "StatusChanged: HD-50",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5568,7 +5536,7 @@
     "TicketRef": 50
   },
   {
-    "Id": 349,
+    "Id": 347,
     "Title": "Created: HD-51",
     "Action": "Created",
     "OldValue": "",
@@ -5584,7 +5552,7 @@
     "TicketRef": 51
   },
   {
-    "Id": 350,
+    "Id": 348,
     "Title": "Assigned: HD-51",
     "Action": "Assigned",
     "OldValue": "",
@@ -5600,7 +5568,7 @@
     "TicketRef": 51
   },
   {
-    "Id": 351,
+    "Id": 349,
     "Title": "StatusChanged: HD-51",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5616,7 +5584,7 @@
     "TicketRef": 51
   },
   {
-    "Id": 352,
+    "Id": 350,
     "Title": "StatusChanged: HD-51",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5632,7 +5600,7 @@
     "TicketRef": 51
   },
   {
-    "Id": 353,
+    "Id": 351,
     "Title": "Created: HD-52",
     "Action": "Created",
     "OldValue": "",
@@ -5648,7 +5616,7 @@
     "TicketRef": 52
   },
   {
-    "Id": 354,
+    "Id": 352,
     "Title": "Assigned: HD-52",
     "Action": "Assigned",
     "OldValue": "",
@@ -5664,7 +5632,7 @@
     "TicketRef": 52
   },
   {
-    "Id": 355,
+    "Id": 353,
     "Title": "StatusChanged: HD-52",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5680,7 +5648,7 @@
     "TicketRef": 52
   },
   {
-    "Id": 356,
+    "Id": 354,
     "Title": "Draft Created: Use the camera in the meeting rooms",
     "Action": "Draft Created",
     "OldValue": "",
@@ -5696,7 +5664,7 @@
     "TicketRef": null
   },
   {
-    "Id": 357,
+    "Id": 355,
     "Title": "Created: HD-53",
     "Action": "Created",
     "OldValue": "",
@@ -5712,7 +5680,7 @@
     "TicketRef": 53
   },
   {
-    "Id": 358,
+    "Id": 356,
     "Title": "Assigned: HD-53",
     "Action": "Assigned",
     "OldValue": "",
@@ -5728,7 +5696,7 @@
     "TicketRef": 53
   },
   {
-    "Id": 359,
+    "Id": 357,
     "Title": "StatusChanged: HD-53",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5744,7 +5712,7 @@
     "TicketRef": 53
   },
   {
-    "Id": 360,
+    "Id": 358,
     "Title": "AttachmentUploaded: HD-53",
     "Action": "AttachmentUploaded",
     "OldValue": "",
@@ -5760,7 +5728,7 @@
     "TicketRef": 53
   },
   {
-    "Id": 361,
+    "Id": 359,
     "Title": "StatusChanged: HD-52",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5776,7 +5744,7 @@
     "TicketRef": 52
   },
   {
-    "Id": 362,
+    "Id": 360,
     "Title": "StatusChanged: HD-53",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5792,7 +5760,7 @@
     "TicketRef": 53
   },
   {
-    "Id": 363,
+    "Id": 361,
     "Title": "StatusChanged: HD-52",
     "Action": "StatusChanged",
     "OldValue": "InProgress",
@@ -5808,7 +5776,7 @@
     "TicketRef": 52
   },
   {
-    "Id": 364,
+    "Id": 362,
     "Title": "Resolved: HD-51",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -5824,7 +5792,7 @@
     "TicketRef": 51
   },
   {
-    "Id": 365,
+    "Id": 363,
     "Title": "Resolved: HD-50",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -5840,7 +5808,7 @@
     "TicketRef": 50
   },
   {
-    "Id": 366,
+    "Id": 364,
     "Title": "StatusChanged: HD-51",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -5856,7 +5824,7 @@
     "TicketRef": 51
   },
   {
-    "Id": 367,
+    "Id": 365,
     "Title": "Created: HD-54",
     "Action": "Created",
     "OldValue": "",
@@ -5872,7 +5840,7 @@
     "TicketRef": 54
   },
   {
-    "Id": 368,
+    "Id": 366,
     "Title": "Assigned: HD-54",
     "Action": "Assigned",
     "OldValue": "",
@@ -5888,7 +5856,7 @@
     "TicketRef": 54
   },
   {
-    "Id": 369,
+    "Id": 367,
     "Title": "StatusChanged: HD-54",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5904,7 +5872,7 @@
     "TicketRef": 54
   },
   {
-    "Id": 370,
+    "Id": 368,
     "Title": "StatusChanged: HD-54",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -5920,7 +5888,7 @@
     "TicketRef": 54
   },
   {
-    "Id": 371,
+    "Id": 369,
     "Title": "StatusChanged: HD-50",
     "Action": "StatusChanged",
     "OldValue": "Resolved",
@@ -5936,7 +5904,7 @@
     "TicketRef": 50
   },
   {
-    "Id": 372,
+    "Id": 370,
     "Title": "Created: HD-55",
     "Action": "Created",
     "OldValue": "",
@@ -5952,7 +5920,7 @@
     "TicketRef": 55
   },
   {
-    "Id": 373,
+    "Id": 371,
     "Title": "Assigned: HD-55",
     "Action": "Assigned",
     "OldValue": "",
@@ -5968,7 +5936,7 @@
     "TicketRef": 55
   },
   {
-    "Id": 374,
+    "Id": 372,
     "Title": "StatusChanged: HD-55",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -5984,7 +5952,7 @@
     "TicketRef": 55
   },
   {
-    "Id": 375,
+    "Id": 373,
     "Title": "Edited: Create guest Wi-Fi codes",
     "Action": "Edited",
     "OldValue": "Published",
@@ -6000,7 +5968,7 @@
     "TicketRef": null
   },
   {
-    "Id": 376,
+    "Id": 374,
     "Title": "Config Updated: Agent Yuki Tanabe",
     "Action": "Config Updated",
     "OldValue": "Available",
@@ -6016,7 +5984,7 @@
     "TicketRef": null
   },
   {
-    "Id": 377,
+    "Id": 375,
     "Title": "Assigned: HD-53",
     "Action": "Assigned",
     "OldValue": "Yuki Tanabe",
@@ -6032,12 +6000,12 @@
     "TicketRef": 53
   },
   {
-    "Id": 378,
+    "Id": 376,
     "Title": "Created: HD-56",
     "Action": "Created",
     "OldValue": "",
     "NewValue": "New",
-    "ActionDetails": "Created through Assistant",
+    "ActionDetails": "Created through Portal",
     "ActionDate": "2026-12-21T08:55:00.000Z",
     "ActionById": 13,
     "TicketId": 56,
@@ -6048,7 +6016,7 @@
     "TicketRef": 56
   },
   {
-    "Id": 379,
+    "Id": 377,
     "Title": "Assigned: HD-56",
     "Action": "Assigned",
     "OldValue": "",
@@ -6064,7 +6032,7 @@
     "TicketRef": 56
   },
   {
-    "Id": 380,
+    "Id": 378,
     "Title": "StatusChanged: HD-56",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6080,7 +6048,7 @@
     "TicketRef": 56
   },
   {
-    "Id": 381,
+    "Id": 379,
     "Title": "Created: HD-57",
     "Action": "Created",
     "OldValue": "",
@@ -6096,7 +6064,7 @@
     "TicketRef": 57
   },
   {
-    "Id": 382,
+    "Id": 380,
     "Title": "Assigned: HD-57",
     "Action": "Assigned",
     "OldValue": "",
@@ -6112,7 +6080,7 @@
     "TicketRef": 57
   },
   {
-    "Id": 383,
+    "Id": 381,
     "Title": "StatusChanged: HD-57",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6128,7 +6096,7 @@
     "TicketRef": 57
   },
   {
-    "Id": 384,
+    "Id": 382,
     "Title": "Created: HD-58",
     "Action": "Created",
     "OldValue": "",
@@ -6144,7 +6112,7 @@
     "TicketRef": 58
   },
   {
-    "Id": 385,
+    "Id": 383,
     "Title": "Assigned: HD-58",
     "Action": "Assigned",
     "OldValue": "",
@@ -6160,7 +6128,7 @@
     "TicketRef": 58
   },
   {
-    "Id": 386,
+    "Id": 384,
     "Title": "StatusChanged: HD-58",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6176,7 +6144,7 @@
     "TicketRef": 58
   },
   {
-    "Id": 387,
+    "Id": 385,
     "Title": "StatusChanged: HD-55",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -6192,7 +6160,7 @@
     "TicketRef": 55
   },
   {
-    "Id": 388,
+    "Id": 386,
     "Title": "Created: HD-59",
     "Action": "Created",
     "OldValue": "",
@@ -6208,7 +6176,7 @@
     "TicketRef": 59
   },
   {
-    "Id": 389,
+    "Id": 387,
     "Title": "Assigned: HD-59",
     "Action": "Assigned",
     "OldValue": "",
@@ -6224,7 +6192,7 @@
     "TicketRef": 59
   },
   {
-    "Id": 390,
+    "Id": 388,
     "Title": "StatusChanged: HD-59",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6240,7 +6208,7 @@
     "TicketRef": 59
   },
   {
-    "Id": 391,
+    "Id": 389,
     "Title": "AttachmentUploaded: HD-59",
     "Action": "AttachmentUploaded",
     "OldValue": "",
@@ -6256,7 +6224,7 @@
     "TicketRef": 59
   },
   {
-    "Id": 392,
+    "Id": 390,
     "Title": "StatusChanged: HD-57",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -6272,7 +6240,7 @@
     "TicketRef": 57
   },
   {
-    "Id": 393,
+    "Id": 391,
     "Title": "Escalated: HD-53",
     "Action": "Escalated",
     "OldValue": "InProgress",
@@ -6288,7 +6256,7 @@
     "TicketRef": 53
   },
   {
-    "Id": 394,
+    "Id": 392,
     "Title": "Merged: HD-58",
     "Action": "Merged",
     "OldValue": "",
@@ -6304,7 +6272,7 @@
     "TicketRef": 58
   },
   {
-    "Id": 395,
+    "Id": 393,
     "Title": "Merged: HD-59",
     "Action": "Merged",
     "OldValue": "",
@@ -6320,7 +6288,7 @@
     "TicketRef": 59
   },
   {
-    "Id": 396,
+    "Id": 394,
     "Title": "Merged: HD-57",
     "Action": "Merged",
     "OldValue": "",
@@ -6336,7 +6304,7 @@
     "TicketRef": 57
   },
   {
-    "Id": 397,
+    "Id": 395,
     "Title": "Created: HD-60",
     "Action": "Created",
     "OldValue": "",
@@ -6352,7 +6320,7 @@
     "TicketRef": 60
   },
   {
-    "Id": 398,
+    "Id": 396,
     "Title": "Assigned: HD-60",
     "Action": "Assigned",
     "OldValue": "",
@@ -6368,7 +6336,7 @@
     "TicketRef": 60
   },
   {
-    "Id": 399,
+    "Id": 397,
     "Title": "StatusChanged: HD-60",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6384,7 +6352,7 @@
     "TicketRef": 60
   },
   {
-    "Id": 400,
+    "Id": 398,
     "Title": "StatusChanged: HD-56",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -6400,7 +6368,7 @@
     "TicketRef": 56
   },
   {
-    "Id": 401,
+    "Id": 399,
     "Title": "StatusChanged: HD-56",
     "Action": "StatusChanged",
     "OldValue": "InProgress",
@@ -6416,7 +6384,7 @@
     "TicketRef": 56
   },
   {
-    "Id": 402,
+    "Id": 400,
     "Title": "Created: HD-61",
     "Action": "Created",
     "OldValue": "",
@@ -6432,7 +6400,7 @@
     "TicketRef": 61
   },
   {
-    "Id": 403,
+    "Id": 401,
     "Title": "Assigned: HD-61",
     "Action": "Assigned",
     "OldValue": "",
@@ -6448,7 +6416,7 @@
     "TicketRef": 61
   },
   {
-    "Id": 404,
+    "Id": 402,
     "Title": "StatusChanged: HD-61",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6464,7 +6432,7 @@
     "TicketRef": 61
   },
   {
-    "Id": 405,
+    "Id": 403,
     "Title": "StatusChanged: HD-61",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -6480,7 +6448,7 @@
     "TicketRef": 61
   },
   {
-    "Id": 406,
+    "Id": 404,
     "Title": "Submitted for Approval: Use the camera in the meeting rooms",
     "Action": "Submitted for Approval",
     "OldValue": "Draft",
@@ -6496,7 +6464,7 @@
     "TicketRef": null
   },
   {
-    "Id": 407,
+    "Id": 405,
     "Title": "StatusChanged: HD-56",
     "Action": "StatusChanged",
     "OldValue": "Pending",
@@ -6512,7 +6480,7 @@
     "TicketRef": 56
   },
   {
-    "Id": 408,
+    "Id": 406,
     "Title": "Created: HD-62",
     "Action": "Created",
     "OldValue": "",
@@ -6528,7 +6496,7 @@
     "TicketRef": 62
   },
   {
-    "Id": 409,
+    "Id": 407,
     "Title": "Assigned: HD-62",
     "Action": "Assigned",
     "OldValue": "",
@@ -6544,7 +6512,7 @@
     "TicketRef": 62
   },
   {
-    "Id": 410,
+    "Id": 408,
     "Title": "StatusChanged: HD-62",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6560,7 +6528,7 @@
     "TicketRef": 62
   },
   {
-    "Id": 411,
+    "Id": 409,
     "Title": "Resolved: HD-57",
     "Action": "Resolved",
     "OldValue": "InProgress",
@@ -6576,7 +6544,7 @@
     "TicketRef": 57
   },
   {
-    "Id": 412,
+    "Id": 410,
     "Title": "StatusChanged: HD-62",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -6592,7 +6560,7 @@
     "TicketRef": 62
   },
   {
-    "Id": 413,
+    "Id": 411,
     "Title": "Created: HD-63",
     "Action": "Created",
     "OldValue": "",
@@ -6608,7 +6576,7 @@
     "TicketRef": 63
   },
   {
-    "Id": 414,
+    "Id": 412,
     "Title": "Assigned: HD-63",
     "Action": "Assigned",
     "OldValue": "",
@@ -6624,7 +6592,7 @@
     "TicketRef": 63
   },
   {
-    "Id": 415,
+    "Id": 413,
     "Title": "StatusChanged: HD-63",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6640,7 +6608,7 @@
     "TicketRef": 63
   },
   {
-    "Id": 416,
+    "Id": 414,
     "Title": "Config Updated: Agent Rafael Costa",
     "Action": "Config Updated",
     "OldValue": "Available",
@@ -6656,7 +6624,7 @@
     "TicketRef": null
   },
   {
-    "Id": 417,
+    "Id": 415,
     "Title": "StatusChanged: HD-63",
     "Action": "StatusChanged",
     "OldValue": "Assigned",
@@ -6672,7 +6640,7 @@
     "TicketRef": 63
   },
   {
-    "Id": 418,
+    "Id": 416,
     "Title": "UrgentComment: HD-63",
     "Action": "UrgentComment",
     "OldValue": "",
@@ -6688,7 +6656,7 @@
     "TicketRef": 63
   },
   {
-    "Id": 419,
+    "Id": 417,
     "Title": "UrgentComment: HD-63",
     "Action": "UrgentComment",
     "OldValue": "",
@@ -6704,7 +6672,7 @@
     "TicketRef": 63
   },
   {
-    "Id": 420,
+    "Id": 418,
     "Title": "Created: HD-64",
     "Action": "Created",
     "OldValue": "",
@@ -6720,12 +6688,12 @@
     "TicketRef": 64
   },
   {
-    "Id": 421,
+    "Id": 419,
     "Title": "Created: HD-65",
     "Action": "Created",
     "OldValue": "",
     "NewValue": "New",
-    "ActionDetails": "Created through Assistant",
+    "ActionDetails": "Created through Portal",
     "ActionDate": "2026-12-23T11:50:00.000Z",
     "ActionById": 12,
     "TicketId": 65,
@@ -6736,7 +6704,7 @@
     "TicketRef": 65
   },
   {
-    "Id": 422,
+    "Id": 420,
     "Title": "Assigned: HD-65",
     "Action": "Assigned",
     "OldValue": "",
@@ -6752,7 +6720,7 @@
     "TicketRef": 65
   },
   {
-    "Id": 423,
+    "Id": 421,
     "Title": "StatusChanged: HD-65",
     "Action": "StatusChanged",
     "OldValue": "New",
@@ -6768,7 +6736,7 @@
     "TicketRef": 65
   },
   {
-    "Id": 424,
+    "Id": 422,
     "Title": "Draft Created: VPN certificate change in December 2026",
     "Action": "Draft Created",
     "OldValue": "",
@@ -6784,7 +6752,7 @@
     "TicketRef": null
   },
   {
-    "Id": 425,
+    "Id": 423,
     "Title": "Created: HD-66",
     "Action": "Created",
     "OldValue": "",
@@ -6800,7 +6768,7 @@
     "TicketRef": 66
   },
   {
-    "Id": 426,
+    "Id": 424,
     "Title": "Assigned: HD-66",
     "Action": "Assigned",
     "OldValue": "",
@@ -6816,7 +6784,7 @@
     "TicketRef": 66
   },
   {
-    "Id": 427,
+    "Id": 425,
     "Title": "StatusChanged: HD-66",
     "Action": "StatusChanged",
     "OldValue": "New",

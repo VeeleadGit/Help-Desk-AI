@@ -1,7 +1,7 @@
 import { TextField } from '@fluentui/react';
 import * as React from 'react';
-import { FormField, InlineMessage, Logo, RobotMark, TileInput } from '../../components';
-import { assistantStrings, configurationStrings as strings, format } from '../../loc';
+import { FormField, InlineMessage, Logo, TileInput } from '../../components';
+import { configurationStrings as strings, format } from '../../loc';
 import { product } from '../../product';
 import { useApp } from '../../shell/context';
 import type { ITabProps } from './ConfigurationScreen';
@@ -54,13 +54,6 @@ export const BrandingTab: React.FC<ITabProps> = ({ onSaved }) => {
                   options={[{ key: 'app', icon: 'Color', text: strings.brandingColorsApp }, { key: 'site', icon: 'Globe', text: strings.brandingColorsSite }]} />
               )}
             </FormField>
-            <h3 className={styles.rowsTitle}>{strings.brandingAssistantGroup}</h3>
-            <FormField isRow label={strings.brandingAssistant} hint={`${strings.brandingAssistantHint} (${assistantStrings.defaultName})`}>
-              {({ id, describedBy }) => (
-                <TextField id={id} aria-describedby={describedBy} value={branding.assistantName} maxLength={MAX_NAME} placeholder={assistantStrings.defaultName} autoComplete="off"
-                  onChange={(_event, value) => form.change('branding', { assistantName: value ?? '' })} />
-              )}
-            </FormField>
           </div>
           <figure className={styles.lookPreview} aria-hidden="true">
             <figcaption>{strings.preview}</figcaption>
@@ -68,11 +61,10 @@ export const BrandingTab: React.FC<ITabProps> = ({ onSaved }) => {
               {canShow ? <img key={branding.logoUrl} src={branding.logoUrl} alt="" /> : <Logo />}
               <strong>{branding.productTitle || product.name}</strong>
             </div>
+            {/* A page in outline: menu, heading with a button, and rows. */}
             <div className={styles.lookBody}>
-              <RobotMark size={112} />
-              <strong>{branding.assistantName || assistantStrings.defaultName}</strong>
-              <span>{assistantStrings.welcomeAi}</span>
-              <i>{assistantStrings.questionPlaceholder}<b /></i>
+              <div><b /><i /><i /><i /></div>
+              <div><p><i /><b /></p><i /><i /><i /></div>
             </div>
           </figure>
           </div>

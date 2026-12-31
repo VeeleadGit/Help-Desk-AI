@@ -128,7 +128,7 @@ const LoadedTicket: React.FC<Pick<ITicketDetailViewProps, 'renderNotices' | 'onR
           </div>
           {panel('conversation', (
             <>
-              <Results detail={detail} isStaff={isStaff} />
+              <Results detail={detail} />
               <Conversation entries={entries} isStaff={isStaff} filter={filter}
                 opening={{ name: ticket.requester.name, at: ticket.createdAt, html: ticket.descriptionHtml }} onFlag={isStaff && !detail.primary ? flag : undefined} isBusy={isBusy} />
               <ReplyBox detail={detail} isStaff={isStaff} onSaved={refresh} onReplySent={html => onReplySent?.(detail, html)}
@@ -157,18 +157,11 @@ function useNews(entries: readonly IConversationEntry[], ownEmail: string): numb
   return count;
 }
 
-/** Above the chat: what the assistant had said, the solution, and what the requester thinks of it. */
-const Results: React.FC<{ detail: ITicketDetail; isStaff: boolean }> = ({ detail, isStaff }) => {
+/** Above the chat: the solution, and what the requester thinks of it. */
+const Results: React.FC<{ detail: ITicketDetail }> = ({ detail }) => {
   const { ticket } = detail;
   return (
     <>
-      {isStaff && ticket.aiAnswerShown && ticket.aiAnswerText && (
-        <details className={styles.assistant}>
-          <summary>{strings.assistantAnswer}</summary>
-          <p className={styles.meta}>{strings.assistantAnswerHint}</p>
-          <div className={styles.plainText}>{ticket.aiAnswerText}</div>
-        </details>
-      )}
       {ticket.resolutionHtml && (ticket.status === 'Resolved' || ticket.status === 'Closed' || ticket.status === 'Merged') && (
         <section className={styles.resolution} aria-labelledby="hd-resolution-title">
           <h2 id="hd-resolution-title" className={styles.factsTitle}>{strings.resolution}</h2>

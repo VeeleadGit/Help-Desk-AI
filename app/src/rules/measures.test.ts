@@ -1,8 +1,8 @@
 import {
-  activityPerDay, agentDashboard, agentNumbers, agentReport, analyticsNumbers, assistantQuality, breachRows,
+  activityPerDay, agentDashboard, agentNumbers, agentReport, analyticsNumbers, breachRows,
   dashboardNumbers, knowledgeSummary, lastSevenDays, monthlyVolume, monthTrends, periodOf, requesterSummary, workload
 } from './measures';
-import type { IMeasuredSession, IMeasuredTicket } from './measures';
+import type { IMeasuredTicket } from './measures';
 import { ann, ben, berlin, ticket } from './testData';
 import type { IRuleTicket } from './types';
 
@@ -120,20 +120,7 @@ describe('time series', () => {
   });
 });
 
-describe('assistant and knowledge', () => {
-  const session = (outcome: IMeasuredSession['outcome'], startedAt: string = '2027-01-12T09:00:00Z'): IMeasuredSession =>
-    ({ outcome, startedAt });
-
-  it('divides solved sessions by all sessions', () => {
-    const quality = assistantQuality([
-      session('solved'), session('ticket_created'), session('error'), session('open'), session('open', '2027-01-14T11:00:00Z'),
-      session('solved', '2026-12-01T09:00:00Z')
-    ], month, now);
-    expect(quality).toMatchObject({ sessions: 5, deflectionPercent: 20 });
-    expect(quality.byOutcome).toMatchObject({ solved: 1, abandoned: 1, open: 1, error: 1, ticket_created: 1 });
-    expect(assistantQuality([], month, now).deflectionPercent).toBeUndefined();
-  });
-
+describe('knowledge', () => {
   it('counts articles', () => {
     const author = ann;
     expect(knowledgeSummary([

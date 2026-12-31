@@ -1,6 +1,6 @@
 /** Fixed data for the tests of this area. The expected figures in the tests were worked out by hand from this table. */
 import type { IMemorySeed } from '../../data/memory';
-import type { AiSessionOutcome, IAiSession, IPerson, ITicket } from '../../domain';
+import type { IPerson, ITicket } from '../../domain';
 import { basicSeed, HARDWARE, NETWORK, people } from '../../testing/seed';
 
 const person = ({ id, name, email }: IPerson): IPerson => ({ id, name, email });
@@ -14,7 +14,7 @@ export function makeTicket(id: number, fields: Partial<ITicket>): ITicket {
   return {
     id, number: `HD-${id}`, isNumberStored: true, etag: '1', title: `Ticket ${id}`, descriptionHtml: '', priority: 'Medium', status: 'New', type: 'Incident',
     requester: person(people.rita), createdBy: person(people.rita), categoryId: NETWORK, categoryName: 'Network', subCategoryName: '', createdAt, modifiedAt: createdAt,
-    isEscalated: false, reopenCount: 0, resolutionHtml: '', satisfactionComment: '', channel: 'Portal', aiAnswerShown: false, aiAnswerText: '', mergedCount: 0,
+    isEscalated: false, reopenCount: 0, resolutionHtml: '', satisfactionComment: '', channel: 'Portal', mergedCount: 0,
     hasAttachments: false, ...fields
   };
 }
@@ -32,7 +32,7 @@ export function supervisorSeed(): IMemorySeed {
       // Waits for 121 hours (limit for closing: 120) and for 49 hours (first reminder: 24).
       makeTicket(3, { status: 'Pending', assignedAgent: ana, createdAt: '2026-12-08T09:00:00Z', dueAt: '2026-12-11T09:00:00Z', pendingSince: '2026-12-09T09:00:00Z', ...hardware }),
       makeTicket(4, { status: 'Pending', assignedAgent: ben, createdAt: '2026-12-11T09:00:00Z', dueAt: '2026-12-16T09:00:00Z', pendingSince: '2026-12-12T09:00:00Z' }),
-      makeTicket(5, { priority: 'Low', createdAt: '2026-12-14T09:00:00Z', dueAt: '2026-12-21T09:00:00Z', channel: 'Assistant', ...hardware }),
+      makeTicket(5, { priority: 'Low', createdAt: '2026-12-14T09:00:00Z', dueAt: '2026-12-21T09:00:00Z', channel: 'Phone', ...hardware }),
       // Created and resolved in November, closed in December: finished in December.
       makeTicket(6, {
         status: 'Closed', assignedAgent: ana, createdAt: '2026-11-30T10:00:00Z', assignedAt: '2026-11-30T10:00:00Z', resolvedAt: '2026-11-30T12:00:00Z', closedAt: '2026-12-02T09:00:00Z',
@@ -57,15 +57,4 @@ export function supervisorSeed(): IMemorySeed {
       { id: 5, action: 'Created', title: 'Ticket Created: HD-90', newValue: 'New', ticketId: 90, at: '2026-08-01T09:00:00Z', by: person(people.ravi) }
     ]
   };
-}
-
-/** Test case RPT-3: ten conversations, four of them solved. One has been open for 25 hours. */
-export function assistantSessions(): IAiSession[] {
-  const outcomes: AiSessionOutcome[] = [
-    'solved', 'solved', 'solved', 'solved', 'ticket_created', 'ticket_created', 'ticket_created', 'not_found', 'error', 'open'
-  ];
-  return outcomes.map((outcome, index) => ({
-    id: index + 1, sessionId: `s${index}`, requester: person(people.rita), startedAt: '2026-12-13T09:00:00Z', outcome, question: '', answer: '', reason: '',
-    requestId: `req-${index}`, ticketNumber: outcome === 'ticket_created' ? 'HD-5' : ''
-  }));
 }

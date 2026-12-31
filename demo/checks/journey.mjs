@@ -1,6 +1,5 @@
 /**
  * Proves that the demo is one shared helpdesk: an employee creates a ticket, a supervisor answers it, the employee reads the answer.
- * Then the site owner connects the pretended Azure backend step by step, and the employee asks the assistant.
  * At the end, an empty site is set up.
  * `node checks/journey.mjs [--dist folder]`
  */
@@ -50,46 +49,6 @@ try {
   await signIn('Felix Brandt');
   await tab.getByText('You do not have access to this helpdesk yet').waitFor();
   console.log('ok  a person without a role sees nothing');
-
-  await tab.goto('about:blank');
-  await tab.goto(`${page}?person=51&ai=none#/supervisor/ai`);
-  await tab.getByRole('button', { name: 'Set up the assistant' }).first().click();
-  const setup = tab.getByRole('dialog');
-  const press = (name) => setup.getByRole('button', { name, exact: true }).click();
-  const choose = async (label, option) => { await setup.getByLabel(label).click(); await tab.locator('[role=listbox] [role=option]', { hasText: option }).first().click(); };
-  await setup.getByText('I accept the cost and data notice').click();
-  await press('Accept and continue');
-  await press('Check the approvals');
-  await setup.getByText('Approved', { exact: true }).first().waitFor();
-  await press('Continue');
-  await choose('Processing area', 'European Union');
-  await choose('Azure region', /./);
-  await press('Create in Azure');
-  await setup.getByText(/^Azure is creating the resources/).waitFor();
-  console.log('ok  the app installs the Bicep template without a code');
-  await setup.getByRole('button', { name: 'Verify connection' }).waitFor({ timeout: 40000 });
-  await press('Verify connection');
-  await setup.getByText('Everything works.').waitFor();
-  await press('Save connection');
-  await setup.getByText(/^Everyone/).click();
-  await press('Apply');
-  await tab.getByText('The backend confirmed: Everyone.').waitFor();
-  console.log('ok  the connection is tested and saved, and AI is on for everyone');
-
-  await signIn('Tomas Varga');
-  await tab.getByRole('button', { name: 'Open Assistant' }).click();
-  const panel = tab.getByRole('dialog');
-  await panel.getByRole('button', { name: 'I understand' }).click();
-  await panel.locator('textarea').last().fill('My VPN does not connect since I changed my password');
-  await tab.keyboard.press('Enter');
-  await panel.getByRole('link', { name: /Reset the VPN client after a password change/ }).waitFor();
-  console.log('ok  the assistant answers the employee and names its source');
-  await panel.getByRole('button', { name: 'Create ticket', exact: true }).last().click();
-  await tab.locator('[contenteditable=true]').first().waitFor();
-  const draft = await tab.locator('[contenteditable=true]').first().innerText();
-  assert.match(draft, /My VPN does not connect since I changed my password/);
-  assert.doesNotMatch(draft, /sign-in failed|signed out/, 'the suggested ticket names something that the employee did not write');
-  console.log('ok  the suggested ticket says only what the employee wrote');
 
   await tab.goto('about:blank');
   await tab.goto(`${page}?person=51&site=empty`);

@@ -1,13 +1,12 @@
 import * as React from 'react';
 import {
-  AsyncView, CardGrid, categoryIcon, ChartData, ColumnChart, dayPart, DefaultButton, EmptyState, firstName, formatAgo, formatMonth, formatMonthShort, type IChartSeries,
+  AsyncView, CardGrid, categoryIcon, ChartData, ColumnChart, dayPart, EmptyState, firstName, formatAgo, formatMonth, formatMonthShort, type IChartSeries,
   Initials, Page, PrimaryButton, Section, StatCard, TatShort, Tile, useAsync, ValueList
 } from '../../components';
 import type { TicketStatus } from '../../domain';
 import { format, requesterStrings as strings } from '../../loc';
 import { useApp } from '../../shell/context';
 import { RouteLink, useRouter } from '../../shell/router';
-import { AssistantLauncher, AssistantTopics, useAssistantCommand } from '../assistant';
 import { NotificationItems } from '../notifications/NotificationItems';
 import { useAutoRefresh } from '../ticketDetail';
 import styles from './Home.module.scss';
@@ -24,12 +23,11 @@ export function greeting(name: string, now: Date = new Date()): string {
   return format(part === 'morning' ? strings.homeMorning : part === 'afternoon' ? strings.homeAfternoon : strings.homeEvening, firstName(name));
 }
 
-/** Dashboard of an employee: the own tickets, what happened, and help. The robot at the edge opens the conversation with the assistant. */
+/** Dashboard of an employee: the own tickets, what happened, and the figures of the last months. */
 const HomeScreen: React.FC = () => {
   const { services } = useApp();
   const home = useAsync(() => loadHome(services), [services]);
   useAutoRefresh(home);
-  const { isSearch } = useAssistantCommand();
   return (
     <Page isTitleHidden title={strings.homeTitle}>
       <Head home={home.data} />
@@ -49,27 +47,25 @@ const HomeScreen: React.FC = () => {
                     ? <ul className={styles.tickets}>{data.recent.map(row => <TicketRow key={row.ticket.id} row={row} />)}</ul>
                     : <EmptyState icon="Ticket" title={strings.noTickets} text={strings.noTicketsHint} />}
                 </Section>
-                {data.total > 0 ? <div className={styles.figures}><Figures home={data} /></div> : <NextSteps />}
+                {data.total > 0 ? <Months months={data.months} /> : <NextSteps />}
               </div>
               <div>
                 <Activity />
-                <Section icon="Assistant" title={strings.homeHelp} subtitle={isSearch ? strings.homeHelpSearch : strings.homeHelpHint}><AssistantTopics /></Section>
+                {data.total > 0 && <Categories categories={data.categories} />}
               </div>
             </div>
           </>
         )}
       </AsyncView>
-      <AssistantLauncher />
     </Page>
   );
 };
 export default HomeScreen;
 
-/** Who is signed in, what is open, and the two things that people come for. */
+/** Who is signed in, what is open, and the button for a new ticket. */
 const Head: React.FC<{ home: IHome | undefined }> = ({ home }) => {
   const { user: { person } } = useApp();
   const { navigate } = useRouter();
-  const ask = useAssistantCommand();
   const waiting = home?.waiting ?? 0;
   return (
     <div className={styles.head}>
@@ -81,7 +77,6 @@ const Head: React.FC<{ home: IHome | undefined }> = ({ home }) => {
         <p className={styles.address}>{person.name}{person.email && ` · ${person.email}`}</p>
       </div>
       <div className={styles.commands}>
-        <DefaultButton iconProps={{ iconName: ask.icon }} text={ask.text} aria-haspopup="dialog" onClick={ask.open} />
         <PrimaryButton iconProps={{ iconName: 'Add' }} text={strings.newTicket} onClick={() => navigate('/tickets/new')} />
       </div>
     </div>
@@ -127,28 +122,29 @@ const Activity: React.FC = () => {
   );
 };
 
-const Figures: React.FC<{ home: IHome }> = ({ home: { months, categories } }) => (
-  <>
-    <Section icon="BarChart4" title={strings.homeMonths} subtitle={strings.homeMonthsHint}>
-      <ColumnChart series={SERIES} points={months.map(({ month, created, resolved }) => ({
-        key: month, label: formatMonth(month), short: formatMonthShort(month), values: [created, resolved]
-      }))} />
-      <ChartData>
-        <table className={styles.data}>
-          <thead><tr><th scope="col">{strings.homeMonth}</th>{SERIES.map(({ key, name }) => <th key={key} scope="col">{name}</th>)}</tr></thead>
-          <tbody>{months.map(({ month, created, resolved }) => <tr key={month}><th scope="row">{formatMonth(month)}</th><td>{created}</td><td>{resolved}</td></tr>)}</tbody>
-        </table>
-      </ChartData>
-    </Section>
-    <Section icon="Tag" title={strings.homeCategories}>
-      <ValueList label={strings.homeCategories} items={categories.map(({ name, count }) => ({ key: name || '-', label: name || strings.homeNoCategory, value: count }))} />
-    </Section>
-  </>
+const Months: React.FC<Pick<IHome, 'months'>> = ({ months }) => (
+  <Section icon="BarChart4" title={strings.homeMonths} subtitle={strings.homeMonthsHint}>
+    <ColumnChart series={SERIES} points={months.map(({ month, created, resolved }) => ({
+      key: month, label: formatMonth(month), short: formatMonthShort(month), values: [created, resolved]
+    }))} />
+    <ChartData>
+      <table className={styles.data}>
+        <thead><tr><th scope="col">{strings.homeMonth}</th>{SERIES.map(({ key, name }) => <th key={key} scope="col">{name}</th>)}</tr></thead>
+        <tbody>{months.map(({ month, created, resolved }) => <tr key={month}><th scope="row">{formatMonth(month)}</th><td>{created}</td><td>{resolved}</td></tr>)}</tbody>
+      </table>
+    </ChartData>
+  </Section>
+);
+
+const Categories: React.FC<Pick<IHome, 'categories'>> = ({ categories }) => (
+  <Section icon="Tag" title={strings.homeCategories}>
+    <ValueList label={strings.homeCategories} items={categories.map(({ name, count }) => ({ key: name || '-', label: name || strings.homeNoCategory, value: count }))} />
+  </Section>
 );
 
 /** For somebody without a ticket: what happens with the first one. */
 const NextSteps: React.FC = () => (
   <Section icon="Document" title={strings.homeSteps}>
-    <ol className={styles.steps}>{[strings.homeStepAsk, strings.stepAssign, strings.stepUpdates, strings.stepReply].map(text => <li key={text}>{text}</li>)}</ol>
+    <ol className={styles.steps}>{[strings.homeStepCreate, strings.stepAssign, strings.stepUpdates, strings.stepReply].map(text => <li key={text}>{text}</li>)}</ol>
   </Section>
 );

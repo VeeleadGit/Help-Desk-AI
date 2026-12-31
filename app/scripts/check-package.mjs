@@ -132,7 +132,7 @@ try {
   step('the site owner sets the site up and lands in the supervisor area');
 
   for (const [user, role, paths] of [
-    ['olga.owner', 'supervisor', ['admin', 'people', 'dashboard', 'tickets', 'knowledge', 'knowledge-management', 'performance', 'due-dates', 'analytics', 'reports', 'audit', 'configuration', 'ai', 'setup', 'notifications', 'search?q=vpn', 'licences']],
+    ['olga.owner', 'supervisor', ['admin', 'people', 'dashboard', 'tickets', 'knowledge', 'knowledge-management', 'performance', 'due-dates', 'analytics', 'reports', 'audit', 'configuration', 'setup', 'notifications', 'search?q=vpn', 'licences']],
     ['rita.requester', 'requester', ['home', 'tickets', 'knowledge', 'notifications']]
   ]) {
     await signIn(user, `#/${role}/${paths[0]}`);
@@ -198,19 +198,17 @@ try {
     window.packageCheck.user = 'rita.requester@example.com';
     const module = new window.Library.HelpdeskModule(window.createContext(appVersion));
     const { items } = await module.getFieldOptions('department');
-    const created = await module.createRequest({ title: 'From the chatbot', department: items[0].value });
+    const created = await module.createRequest({ title: 'From another web part', department: items[0].value });
     const mine = await module.getMyRequests();
-    const answer = await module.getAIAnswer('How do I start my screen?');
     window.packageCheck.user = 'steve.stranger@example.com';
     const other = new window.Library.HelpdeskModule(window.createContext(appVersion));
-    return { created, titles: mine.items.map(item => item.title), origin: answer.origin, isForeign: await other.ownsReference(created.referenceNumber) };
+    return { created, titles: mine.items.map(item => item.title), isForeign: await other.ownsReference(created.referenceNumber) };
   }, version);
-  assert.deepEqual([...answers.titles].sort(), ['From the chatbot', 'Screen stays black']);
-  assert.equal(answers.origin, 'search');
+  assert.deepEqual([...answers.titles].sort(), ['From another web part', 'Screen stays black']);
   assert.equal(answers.isForeign, false);
-  step('the chatbot library creates and lists tickets, and refuses a foreign one');
+  step('the library creates and lists tickets, and refuses a foreign one');
 
-  // A page with the helpdesk and a chatbot: both start at the same moment, and either one can be faster.
+  // A page with the helpdesk and another web part: both start at the same moment, and either one can be faster.
   for (const slow of ['hd-app', 'hd-module', '']) {
     await page.evaluate(() => {
       window.openedPart?.onDispose();
@@ -223,12 +221,12 @@ try {
     await load('Library');
     delayed = slow;
     const created = await page.evaluate(async appVersion => {
-      const chatbot = async () => {
+      const other = async () => {
         const module = new window.Library.HelpdeskModule(window.createContext(appVersion));
         const { items } = await module.getFieldOptions('department');
         return module.createRequest({ title: 'While the page opens', department: items[0].value });
       };
-      const [part, request] = await Promise.all([window.openWebPart(window.WebPart.default, appVersion), chatbot()]);
+      const [part, request] = await Promise.all([window.openWebPart(window.WebPart.default, appVersion), other()]);
       window.openedPart = part;
       return request.referenceNumber;
     }, version);
@@ -237,7 +235,7 @@ try {
     await page.locator('main h1').waitFor();
     assert.equal(await page.getByText(/Something went wrong|stopped working/).count(), 0, `the web part fails when ${slow || 'nothing'} is slow`);
   }
-  step('web part and chatbot library start together, in both orders');
+  step('web part and library start together, in both orders');
 
   assert.deepEqual(await page.evaluate(() => window.packageCheck.refused), [], 'requests to other addresses');
   assert.deepEqual(errors, []);

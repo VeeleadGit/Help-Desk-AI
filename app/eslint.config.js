@@ -20,7 +20,7 @@ const border = (files, forbidden, message, ignores = []) => ({
 });
 
 module.exports = [
-  { ignores: ['test/**', 'scripts/**', '*.config.js', 'src/ai/contract/api.ts', 'src/**/loc/*.js'] },
+  { ignores: ['test/**', 'scripts/**', '*.config.js', 'src/**/loc/*.js'] },
   ...spfxProfile,
   {
     files: ['**/*.ts', '**/*.tsx'],
@@ -49,19 +49,16 @@ module.exports = [
     }
   },
   border(['src/{webparts,shell}/**'], ['@pnp/*'], 'SharePoint is reached through src/data only.'),
-  border(['src/components/**', 'src/loc/**'], [...SHAREPOINT, '**/data/**', '**/features/**', '**/ai/**'], 'Shared parts know no storage and no feature.'),
+  border(['src/components/**', 'src/loc/**'], [...SHAREPOINT, '**/data/**', '**/features/**'], 'Shared parts know no storage and no feature.'),
   border(['src/domain/**'], ['../*', ...SHAREPOINT, 'react'], 'The domain imports nothing.'),
   border(['src/rules/**'], ['../*', ...SHAREPOINT, 'react'], 'Rules are pure functions and import nothing from outside.'),
   border(['src/data/**'], ['**/services', '**/services/**', '**/features/**', '**/components', '**/components/**', 'react'], 'Stores only read and write.'),
   border(['src/services/**'], [...SHAREPOINT, '**/data/sharepoint', '**/data/sharepoint/**', '**/features/**', '**/components', '**/components/**', 'react'], 'Services work on src/data/contracts.ts.'),
-  border(['src/ai/**'], [...SHAREPOINT, '**/data/sharepoint', '**/data/sharepoint/**', '**/features/**'], 'The AI area reaches SharePoint through stores.'),
   border(['src/provisioning/**'], ['**/features/**', '**/components', '**/components/**', 'react'], 'Setup has no user interface here.'),
   border(['src/libraries/**'], [...SHAREPOINT, '**/data/**', '**/features/**', 'react'], 'The library is a thin layer over the services.'),
-  border(['src/features/**'], [...SHAREPOINT, '**/data/**', '**/provisioning/SharePointProvisioner', '../../ai', '../../ai/**'], 'Screens use services through useServices().',
-    ['src/features/assistant/**', 'src/features/aiAdmin/**']),
-  border(['src/features/{assistant,aiAdmin}/**'], [...SHAREPOINT, '**/data/**'], 'Screens use services through useServices().'),
+  border(['src/features/**'], [...SHAREPOINT, '**/data/**', '**/provisioning/SharePointProvisioner'], 'Screens use services through useServices().'),
   {
-    files: ['src/features/**', 'src/services/**', 'src/components/**', 'src/ai/**', 'src/rules/**', 'src/libraries/**'],
+    files: ['src/features/**', 'src/services/**', 'src/components/**', 'src/rules/**', 'src/libraries/**'],
     ignores: ['**/*.test.ts', '**/*.test.tsx'],
     rules: { 'no-restricted-globals': ['error', { name: 'fetch', message: 'Requests go through the host or a store.' }] }
   },

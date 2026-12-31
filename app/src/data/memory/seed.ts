@@ -1,6 +1,6 @@
 import type {
-  IAgent, IAiSession, IArticle, IArticleVersion, IAttachment, IAuditEntry, ICategory, IDocumentContent, IEmailEntry, IErrorEntry,
-  IInspectedSite, INotification, IPerson, IPublicThreadEntry, ISettingsMap, ISourceDocument, ISubCategory, ITicket, ITicketLink,
+  IAgent, IArticle, IArticleVersion, IAttachment, IAuditEntry, ICategory, IEmailEntry, IErrorEntry,
+  INotification, IPerson, IPublicThreadEntry, ISettingsMap, ISubCategory, ITicket, ITicketLink,
   IUserStateMap, Role
 } from '../../domain';
 import type { ISiteInfo, IStoredComment } from '../contracts';
@@ -43,21 +43,10 @@ export interface IMemorySeed {
   /** `recipientEmail` is empty for rows that are addressed to a role. */
   notifications?: (INotification & { recipientEmail: string })[];
   audit?: IAuditEntry[];
-  aiSessions?: IAiSession[];
-  aiConnection?: Record<string, unknown>;
-  appSettings?: Record<string, string>;
   emailLog?: (IEmailEntry & { byEmail: string; at: string })[];
   errorLog?: IErrorEntry[];
-  /** Other sites of the organization, for the choice of knowledge sources. */
-  otherSites?: IInspectedSite[];
-  /** Documents in their libraries. `readableBy` missing: everybody. */
-  otherDocuments?: ISeedDocument[];
   /** By e-mail address. */
   userState?: Record<string, Partial<IUserStateMap>>;
   site?: Partial<ISiteInfo>;
 }
 
-export interface ISeedDocument extends ISourceDocument, IDocumentContent {
-  /** E-mail addresses. */
-  readableBy?: string[];
-}

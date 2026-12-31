@@ -23,7 +23,7 @@ describe('menus', () => {
   });
 
   it('open the view for admins by its pages, keep it on shared pages, and never give it to others', () => {
-    expect(viewOf('supervisor', true, '/ai', 'supervisor')).toBe('admin');
+    expect(viewOf('supervisor', true, '/errors', 'supervisor')).toBe('admin');
     expect(viewOf('supervisor', true, '/tickets', 'admin')).toBe('admin');
     expect(viewOf('supervisor', true, '/analytics', 'admin')).toBe('admin');
     expect(viewOf('supervisor', true, '/tickets', 'supervisor')).toBe('supervisor');

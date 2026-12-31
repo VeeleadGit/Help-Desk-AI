@@ -34,7 +34,7 @@ Owner: SPFx expert (spfx). State: 26 December 2026. Covers `src/data/sharepoint`
 | Order | Groups, levels, lists closed for everybody but owners, columns, lookups, indexes, members, site access, content, and **last** the schema version. Until then the app stays closed |
 | People | `addPeople` adds members and agents without touching lists. A second `run` in the same window is refused (`setupRunning`) |
 | Repeat | Only differences are written. Lists, columns, choices and rows are never deleted |
-| Repair | Restores list settings, levels and permissions. Removes access that is not in the table, but keeps site owners and applications, so the grant of the AI backend stays (login name pattern: L4) |
+| Repair | Restores list settings, levels and permissions. Removes access that is not in the table, but keeps site owners. Applications with access to a list are removed too |
 | Lock-out | The direct access of the person who runs Setup is removed only if he or she is an owner anyway |
 | Wrong column type | Reported and left alone, because a change could destroy content |
 | Lists of an earlier helpdesk | **Refused before any change.** There, internal notes stand between public replies. Conversion is not part of release 1 (architecture, section 2, point 8) |

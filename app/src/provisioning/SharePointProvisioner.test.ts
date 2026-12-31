@@ -83,7 +83,7 @@ describe('Setup', () => {
     expect(can(world, AGENT, LIST.audit, PermissionKind.EditListItems)).toBe(false);
     expect(can(world, SUPERVISOR, LIST.audit, PermissionKind.EditListItems)).toBe(false);
     expect(can(world, AGENT, LIST.knowledge, PermissionKind.ApproveItems)).toBe(false);
-    // Knowledge belongs to the admins: the assistant answers from it.
+    // Knowledge belongs to the admins.
     [AGENT, SUPERVISOR].forEach(email => [LIST.knowledge, LIST.archive].forEach(name => {
       [PermissionKind.AddListItems, PermissionKind.EditListItems, PermissionKind.DeleteListItems, PermissionKind.ApproveItems]
         .forEach(kind => expect(can(world, email, name, kind)).toBe(false));
@@ -92,33 +92,15 @@ describe('Setup', () => {
     [REQUESTER, AGENT, SUPERVISOR].forEach(email => [LIST.tickets, LIST.comments, LIST.notes, LIST.links, LIST.notifications, LIST.audit]
       .forEach(name => expect(can(world, email, name, PermissionKind.DeleteListItems)).toBe(false)));
     expect(can(world, SUPERVISOR, LIST.categories, PermissionKind.DeleteListItems)).toBe(true);
-    expect(can(world, SUPERVISOR, LIST.aiConnection, PermissionKind.EditListItems)).toBe(false);
     [AGENT, SUPERVISOR].forEach(email => Object.values(LIST).forEach(name => expect(can(world, email, name, PermissionKind.ManageLists)).toBe(false)));
     Object.values(LIST).filter(name => ACCESS[name].requester && name !== LIST.knowledge && /Requester|Add Only/.test(ACCESS[name].requester ?? ''))
       .forEach(name => expect(world.server.list(name).settings).toMatchObject({ ReadSecurity: 2, WriteSecurity: 2 }));
-  });
-
-  it('shows the list of app settings to site owners only, filled with every name', async () => {
-    const world = new World();
-    await world.setUp();
-    [REQUESTER, AGENT, SUPERVISOR].forEach(email => {
-      world.as(email);
-      expect(can(world, email, LIST.appSettings, PermissionKind.ViewListItems)).toBe(false);
-    });
-    expect(can(world, OWNER, LIST.appSettings, PermissionKind.EditListItems)).toBe(true);
-    const { data } = world.as(OWNER);
-    await data.appSettings.write({ FunctionAppUrl: 'https://one.azurewebsites.net' });
-    expect(await data.appSettings.read()).toMatchObject({ FunctionAppUrl: 'https://one.azurewebsites.net', AskEndpoint: '' });
-    // A second setup keeps what is there.
-    await world.setUp();
-    expect((await world.as(OWNER).data.appSettings.read()).FunctionAppUrl).toBe('https://one.azurewebsites.net');
   });
 
   it('shows the columns of the lists that administrators open in SharePoint', async () => {
     const world = new World();
     await world.setUp();
     const shown = (name: string): string[] => world.server.list(name).viewFields;
-    expect(shown(LIST.appSettings)).toEqual(['SettingValue', 'SettingDescription']);
     expect(shown(LIST.emailLog)).toEqual(expect.arrayContaining(['RecipientEmail', 'EmailSent', 'EmailError']));
     expect(shown(LIST.errorLog)).toContain('ErrorMessage');
     expect(shown(LIST.tickets)).toEqual([]);
@@ -129,7 +111,6 @@ describe('Setup', () => {
     await world.setUp();
     Object.values(LIST).forEach(name => expect(world.server.list(name).settings.NoCrawl).toBe(name !== LIST.knowledge));
     expect(world.server.list(LIST.knowledge).settings).toMatchObject({ EnableModeration: true, EnableMinorVersions: true, DraftVersionVisibility: 2 });
-    expect(world.server.list(LIST.aiLog).settings.EnableVersioning).toBe(false);
   });
 
   it('admits only named people when "everyone" is not chosen', async () => {
@@ -196,11 +177,11 @@ describe('Setup', () => {
 });
 
 describe('Repair', () => {
-  it('removes foreign access, restores list settings and keeps the grant of the AI backend', async () => {
+  it('removes foreign access, restores list settings and removes an application', async () => {
     const world = new World();
     await world.setUp();
     const members = world.server.group('Helpdesk Members');
-    const backend = world.server.addUser('AI backend', '');
+    const backend = world.server.addUser('Foreign backend', '');
     backend.login = 'i:0i.t|ms.sp.ext|99999999-0000-4000-8000-000000000000@tenant';
     const tickets = world.server.list(LIST.tickets);
     const knowledge = world.server.list(LIST.knowledge);
@@ -212,11 +193,11 @@ describe('Repair', () => {
       { area: 'permission', name: 'HD_Tickets', problem: 'different' },
       { area: 'settings', name: 'ReadSecurity', problem: 'different', parent: 'HD_Tickets' }
     ]));
-    expect((await owner.provisioner.check()).some(finding => finding.name === LIST.knowledge)).toBe(false);
+    expect((await owner.provisioner.check()).some(finding => finding.name === LIST.knowledge)).toBe(true);
     expect((await world.setUp()).failed).toEqual([]);
     expect(tickets.assignments.some(item => item.principal === members.id)).toBe(false);
     expect(tickets.settings.ReadSecurity).toBe(2);
-    expect(knowledge.assignments).toContainEqual({ principal: backend.id, level: 1002 });
+    expect(knowledge.assignments.some(item => item.principal === backend.id)).toBe(false);
   });
 
   it('D7: reports and removes an application on a list of tickets', async () => {

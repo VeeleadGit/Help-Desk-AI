@@ -4,7 +4,6 @@
  */
 import { registerIcons, unregisterIcons } from '@fluentui/react';
 import * as React from 'react';
-import { ROBOT_HEAD } from './robotPictures';
 
 /** Path data only. `circle(x, y, r)` keeps round shapes readable here. */
 const circle = (x: number, y: number, r: number): string => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
@@ -109,15 +108,11 @@ const PATHS: Record<string, string> = {
   Help: `${circle(12, 12, 8.5)}M9.7 9.5a2.4 2.4 0 1 1 3.5 2.2c-.8.4-1.2.9-1.2 1.8M12 16.5h.01`,
   Video: `${rect(3, 6, 12, 12, 2)}M15 11l6-3v8l-6-3z`,
   Phone: `${rect(7, 3, 10, 18, 2)}M11 18h2`,
-  /** The assistant in the side menu, drawn like the icons beside it. */
-  Assistant: 'M10.5 4.5l1.6 4.6a2 2 0 0 0 1.2 1.2l4.7 1.7-4.7 1.7a2 2 0 0 0-1.2 1.2l-1.6 4.6-1.6-4.6a2 2 0 0 0-1.2-1.2L3 12l4.7-1.7a2 2 0 0 0 1.2-1.2zM19 3.5v4M17 5.5h4M19 17v3.5M17.2 18.8h3.6',
   Headset: `M5 14v-2a7 7 0 0 1 14 0v2${rect(3.5, 13, 4, 6, 1.8)}${rect(16.5, 13, 4, 6, 1.8)}M18.5 19c0 1.6-1.8 2.2-4 2.2`,
   Shield: 'M12 3.5l7.5 2.8v5.2c0 4.3-3 7.3-7.5 9-4.5-1.7-7.5-4.7-7.5-9V6.3z',
   Header2: 'M4 6v12M12 6v12M4 12h8M16 11a2 2 0 1 1 4 0c0 2-4 3-4 7h4'
 };
 const FILLED = ['PinnedSolid', 'Pinned'];
-/** The assistant is the same 3D robot everywhere outside the side menu, also at the size of an icon. */
-const ROBOTS = ['Robot', 'ChatBot'];
 
 let isDone = false;
 
@@ -127,8 +122,7 @@ export function useModernIcons(): void {
     if (!isDone) {
       isDone = true;
       const names = Object.keys(PATHS);
-      unregisterIcons([...names, ...ROBOTS]);
-      const robot = <img src={ROBOT_HEAD} alt="" draggable={false} style={{ display: 'block', width: '1.5em', height: '1.5em', margin: '-0.15em' }} />;
+      unregisterIcons(names);
       registerIcons({
         icons: names.reduce((all, name) => ({
           ...all,
@@ -138,7 +132,7 @@ export function useModernIcons(): void {
               <path d={PATHS[name]} />
             </svg>
           )
-        }), { Robot: robot, ChatBot: robot } as Record<string, React.ReactElement>)
+        }), {} as Record<string, React.ReactElement>)
       });
     }
   });

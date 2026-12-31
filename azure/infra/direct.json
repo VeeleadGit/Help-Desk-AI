@@ -1,5 +1,0 @@
-{
-  "comment": "Values of the direct link. apiAppId is the application ID of the publisher and equals the one in the app package; it is no secret. filesUrl is the folder of the published release with released-package.zip.",
-  "apiAppId": "3a1a5d11-162e-4176-9ddd-3b181e7453ea",
-  "filesUrl": "https://helpdeskhubsetup.blob.core.windows.net/files/2.0.0/"
-}

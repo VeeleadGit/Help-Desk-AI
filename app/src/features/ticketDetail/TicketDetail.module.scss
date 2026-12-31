@@ -116,22 +116,14 @@
   }
 }
 .description,
-.resolution,
-.assistant {
+.resolution {
   margin: 0 -20px;
   padding: 0 20px 16px;
   border-bottom: 1px solid var(--hd-border);
 }
-.assistant {
-  padding-top: 12px;
-}
 .resolution {
   padding-top: 16px;
   background: var(--hd-success-bg);
-}
-.assistant summary {
-  cursor: pointer;
-  font-weight: 600;
 }
 .plainText {
   white-space: pre-line;

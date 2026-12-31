@@ -4,7 +4,7 @@
  *
  * Header: [created (UTC), requester, 'Category/Sub-category', priority, type, title, description, options]
  * Options: source, key (name used by merge), raisedBy (the agent who created the ticket for the requester),
- *   confirms (the person's own copy of a ticket that an agent raised), ai (text the assistant showed before).
+ *   confirms (the person's own copy of a ticket that an agent raised).
  * Then the events in order. The second value is the working hours since the previous event, or an ISO time.
  *   ['start', h]                   work starts (InProgress)
  *   ['reply', h, text, flags]      public reply by the assigned agent
@@ -158,7 +158,7 @@ export const TICKETS = [
     ['user', 2, 'Found it and restored it.'], ['resolve', 0.5, 'Restored by the user from the recycle bin.'], ['close', 6, 5]),
   // --- November 2026 ---
   t('2026-11-02T08:20', 12, 'Network/VPN', 'High', 'Incident', 'VPN does not connect after the password change',
-    'I changed my password on Friday. Since then the VPN shows "sign-in failed".', { ai: 'Close the VPN client, open it again and sign in with your new password. [1]', source: 'Assistant' },
+    'I changed my password on Friday. Since then the VPN shows "sign-in failed".', {},
     ['start', 1], ['ask', 0.5, 'Did you sign out of the VPN client completely before you signed in again?'], ['user', 2, 'I only closed the window. After signing out it works.'],
     ['resolve', 0.5, 'Old password was still saved in the VPN client. Solved by signing out and in again.'], ['close', 1, 5]),
   t('2026-11-04T10:50', 17, 'Printing/Scanning', 'Medium', 'Incident', 'Scanned contracts are not searchable',
@@ -201,7 +201,7 @@ export const TICKETS = [
     ['start', 9], ['resolve', 16, 'Adjustable stand installed.'], ['close', 5, 5]),
   // --- December 2026 ---
   t('2026-12-01T09:25', 11, 'Software/Office Apps', 'Medium', 'Incident', 'Spreadsheet links show old values',
-    'Linked spreadsheets show last month\'s values until I press refresh twice.', { ai: 'The articles describe how to refresh linked data, but not why a second refresh is needed. [1]', source: 'Assistant' },
+    'Linked spreadsheets show last month\'s values until I press refresh twice.', {},
     ['start', 4], ['reply', 2, 'Please change the calculation setting to automatic: Formulas, then Calculation Options.'], ['user', 5, 'Now it is right the first time.'],
     ['resolve', 1, 'Calculation was set to manual in the template. Template corrected.'], ['close', 4, 5]),
   t('2026-12-03T10:10', 22, 'Network/Wi-Fi', 'High', 'Incident', 'Video calls freeze on the fourth floor',
@@ -238,7 +238,7 @@ export const TICKETS = [
     'Invoices print on plain paper instead of the paper with the payment slip.', {},
     ['start', '2026-12-21T09:30'], ['reply', 1, 'Could you please try the print queue "Invoices 2"? It is fixed to tray 2.'], ['user', '2026-12-22T16:25', 'Tray 2 is used now, but the text is a little too high.']),
   t('2026-12-21T08:55', 13, 'Email and Calendar/Mailbox', 'Medium', 'Request', 'Shared mailbox for job applications',
-    'We want one shared mailbox for job applications. Three people in HR need access.', { source: 'Assistant' },
+    'We want one shared mailbox for job applications. Three people in HR need access.', {},
     ['start', 5], ['ask', 1, 'Which name should the mailbox have? For security reasons we also need the date of the last access review.'],
     ['user', 6, 'Please name it "Applications". The last access review was in October.']),
   t('2026-12-21T09:12', 22, 'Network/Wi-Fi', 'High', 'Incident', 'No Wi-Fi in the training room',
@@ -268,7 +268,7 @@ export const TICKETS = [
   t('2026-12-23T10:40', 18, 'Other/General Question', 'Medium', 'Request', 'Which helpdesk hours apply between the holidays?',
     'Is somebody available on 29 and 30 December?', {}),
   t('2026-12-23T11:50', 12, 'Network/VPN', 'Medium', 'Incident', 'VPN shows a certificate warning',
-    'The VPN client shows a warning about a certificate that ends on 31 December. May I click Continue?', { source: 'Assistant' }),
+    'The VPN client shows a warning about a certificate that ends on 31 December. May I click Continue?', {}),
   t('2026-12-23T13:35', 16, 'Accounts and Access/Shared Folder Access', 'Low', 'Request', 'Access to the test results folder for a student trainee',
     'Our student trainee needs read access to the test results folder from 4 January.', {}),
 ];
