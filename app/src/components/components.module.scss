@@ -2755,8 +2755,17 @@ dl dd .priority {
   justify-content: space-between;
   gap: 8px 16px;
   margin-bottom: 8px;
+  // Links beside the way back look the same, but the arrow belongs to the way back only.
+  .commands a {
+    min-height: 34px;
+    padding: 0 14px;
+    &::before {
+      content: none;
+    }
+  }
   .commands :global(.ms-Button) {
     height: 34px;
+    min-height: 34px;
     font-size: 13px;
   }
 }

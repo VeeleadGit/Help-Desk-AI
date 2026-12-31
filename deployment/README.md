@@ -2,7 +2,7 @@
 
 | File | What |
 |---|---|
-| `HelpdeskHub-3.2.0.sppkg` | The current package for the SharePoint app catalog |
+| `HelpdeskHub-3.2.1.sppkg` | The current package for the SharePoint app catalog |
 | `THIRD-PARTY-NOTICES.txt` | License texts of the open-source software in the package. Pass it on together with the package |
 | `INSTALLATION-GUIDE.md` | What an environment needs, how to install, settings and roles |
 
